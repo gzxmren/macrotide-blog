@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解决一次 Python 程序依赖错误的过程</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2328; --soft:#5b636e; --line:#e7e4dd;
+    --accent:#b0472f; --accent2:#2b6cb0; --ok:#1b6b4a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85;
+    font-size:17px; padding:0 0 80px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 22px;}
+  header{padding:56px 0 28px; border-bottom:1px solid var(--line); margin-bottom:8px;}
+  .kicker{color:var(--accent); font-weight:700; font-size:13px; letter-spacing:1.5px; margin-bottom:14px;}
+  h1{font-size:31px; line-height:1.32; font-weight:800; letter-spacing:.3px;}
+  .dek{color:var(--soft); font-size:17px; margin-top:16px; line-height:1.7;}
+  .meta{color:#9aa1ac; font-size:13px; margin-top:20px;}
+  h2{font-size:22px; font-weight:800; margin:46px 0 14px; letter-spacing:.3px; line-height:1.35;}
+  h3{font-size:18px; font-weight:700; margin:28px 0 10px; color:#2c3038;}
+  p{margin:14px 0;}
+  .lead{font-size:18.5px;}
+  ul,ol{margin:14px 0 14px 4px; padding-left:22px;}
+  li{margin:9px 0;}
+
+  table{width:100%; border-collapse:collapse; margin:22px 0; font-size:15px; background:var(--card);
+        border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  th,td{padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:#f3f1ec; font-weight:700; font-size:14px;}
+  tr:last-child td{border-bottom:none;}
+  .tw{overflow-x:auto;}
+
+  pre{background:#f7f5f0; border:1px solid var(--line); border-radius:8px; padding:14px 16px;
+      overflow-x:auto; margin:18px 0; font-size:14px; line-height:1.7;
+      font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;}
+  code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.92em;
+       background:#f0ece4; padding:1px 5px; border-radius:4px;}
+  pre code{background:none; padding:0;}
+
+  blockquote{border-left:3px solid var(--accent); background:#faf7f3; margin:20px 0;
+             padding:14px 18px; color:#3a3f47;}
+  blockquote p{margin:8px 0;}
+
+  hr{border:none; border-top:1px solid var(--line); margin:44px 0;}
+  footer{margin-top:52px; padding-top:22px; border-top:1px solid var(--line);
+         color:#9aa1ac; font-size:14px; line-height:1.75;}
+  footer a{color:var(--accent2);}
+  a{color:var(--accent2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">排查手记</div>
+  <h1>解决一次 Python 程序依赖错误的过程</h1>
+  <p class="dek">Telegram 转发服务挂了。状态行写着启动太频繁，第一眼像是 Python 升级。真正缺的是 10 月 13 日被 <code>apt autoremove</code> 卸掉的 pytz。旧进程还在跑，所以拖到 20 日重启才爆。</p>
+  <div class="meta">2026-10-22 · 续 <a href="ubuntu_upgrade_python_venv_2026-10-12.html">10 月 12 日那篇</a></div>
+</header>
+
+<p class="lead">10 月 12 日升级到 Ubuntu 26.04 之后，这台机器的默认 <code>python3</code> 换成了 3.14。转发服务当时被单独钉在 Python 3.12 上，当晚是好的。10 月 22 日下午再看，服务是失败状态。</p>
+
+<h2>状态行看错了</h2>
+
+<p><code>systemctl status</code> 最显眼的是两句：<code>Start request repeated too quickly</code>，然后 <code>Failed to start</code>。旁边还有 12 日写的 drop-in，把启动命令从 <code>/usr/bin/python3</code> 改成了 <code>/usr/bin/python3.12</code>。升级疑云看起来很完整。</p>
+
+<blockquote>
+<p>这个判断错了。drop-in 还在，解释器路径没断。系统默认的 <code>python3</code> 确实是 3.14，但这个服务没有走那条链接。</p>
+</blockquote>
+
+<p>journal 里让进程退出的是这一句：</p>
+
+<pre><code>File "app/parser.py", line 2, in &lt;module&gt;
+    import pytz
+ModuleNotFoundError: No module named 'pytz'</code></pre>
+
+<p><code>Start request repeated too quickly</code> 是后话。单元写了 <code>Restart=always</code>、<code>RestartSec=60s</code>、<code>StartLimitBurst=5</code>。从 10 月 20 日 23:56 起大约每分钟崩一次，到 21 日 00:01 第五次，systemd 拒绝再拉。状态页把限流写成了头条。原因在上面几行 traceback 里。</p>
+
+<h2>缺的只有这一个包</h2>
+
+<p>复现时用的是单元里写死的那个二进制，不是 PATH 上的 <code>python3</code>。这台机器上，用户目录里的 <code>python3</code> 是 3.12，<code>/usr/bin/python3</code> 是 3.14。服务跑的是 <code>/usr/bin/python3.12</code>。</p>
+
+<p><code>requirements.txt</code> 里的包逐个导入。socks、telethon、dotenv、tqdm、yaml、pydantic、requests、fastapi、uvicorn，以及其余几个，都在。只有 pytz 不在。3.12 的用户 site-packages 里没有它的目录，3.14 的用户目录是空的。</p>
+
+<p>所以不是「升级把一整夹依赖弄丢了」。是这一个名字没了。</p>
+
+<h2>pip 这条路是堵的</h2>
+
+<p><code>python3.12 -m pip install --user pytz</code> 被 PEP 668 挡住，报 <code>externally-managed-environment</code>。<code>--user</code> 也过不去。系统解释器旁边放着 <code>EXTERNALLY-MANAGED</code>，不想用 <code>--break-system-packages</code> 往里面硬塞。</p>
+
+<p>3.12 的 <code>sys.path</code> 里有一条 <code>/usr/lib/python3/dist-packages</code>。Ubuntu 的纯 Python 包 <code>python3-pytz</code> 就装在这里，3.12 和 3.14 都能看见。仓库里的版本是 2025.2-5，和 12 日升级时装上、13 日被卸掉的是同一个版本。</p>
+
+<pre><code>sudo apt-get install -y python3-pytz
+sudo systemctl reset-failed tg-export.service
+sudo systemctl start tg-export.service</code></pre>
+
+<p>先 <code>reset-failed</code>。不然 start limit 还记着那五次失败，start 会被拒绝。起来之后，日志里是连上了 Telegram，Web 服务起来，进入 300 秒一轮的分发。到这里才算修好。apt 返回 0 不算。</p>
+
+<h2>为什么不是升级当天炸</h2>
+
+<p>升级早于 10 月 18 日。这个事实和报错日期对不上，所以不能把「升级」当成断裂点。包管理日志把三件事拆开了。</p>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>时间</th><th>实际发生的事</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10-12 19:28</td>
+      <td>升级过程里装上 <code>python3-pytz</code> 2025.2-5。同一天晚上把服务钉到 Python 3.12。</td>
+    </tr>
+    <tr>
+      <td>10-13 06:46</td>
+      <td>我跑了 <code>apt autoremove</code>。卸掉 <code>python3-pytz</code> 和过渡包 <code>python3-tz</code>，版本都是 2025.2-5。apt 认为没有别的 deb 还依赖它。</td>
+    </tr>
+    <tr>
+      <td>10-19 03:46</td>
+      <td>转发日志最后一条正常扫描。进程用的是已经 import 进内存的 pytz。磁盘上的文件删了，它也不知道。</td>
+    </tr>
+    <tr>
+      <td>10-19 20:40 至 10-20 23:55</td>
+      <td>这一次开机的 journal 里没有这个服务的记录。那 27 小时它没被拉起来，所以也没有新的报错。</td>
+    </tr>
+    <tr>
+      <td>10-20 23:56</td>
+      <td>重启后第一次拉起。新进程要重新 import，文件不在，于是 <code>ModuleNotFoundError</code>。五次之后撞上 start limit，一直死到 22 日下午。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>延迟不是升级潜伏了八天。13 号包就没了。正在跑的解释器不会因为磁盘上的模块被删而重新加载。要等这个进程被换掉，下一次 <code>import pytz</code> 才会爆。20 号晚上那次重启，就是这次换进程。</p>
+
+<h2>装回去会不会碰别的项目</h2>
+
+<p>不会。装的是同一个包、同一个版本，没有升级或替换其他 deb。文件只落在 <code>/usr/lib/python3/dist-packages/pytz</code> 和文档目录。用户目录里本来就没有另一份 pytz，没被覆盖。</p>
+
+<p>虚拟环境默认看不见系统的 dist-packages，除非创建时加了 <code>--system-site-packages</code>。3.12 和 3.14 都能导入这份 2025.2，这是 Ubuntu 对纯 Python 系统包的正常布局，和 12 号到 13 号之间的状态一样。</p>
+
+<p>当时伤到系统的是 13 号那次 <code>autoremove</code>，它顺手卸了一大批旧包。22 号只是把这一个包装回来。</p>
+
+<h2>下次 autoremove 还会卸它吗</h2>
+
+<p>这次不会。<code>apt-get install</code> 把它标成手动安装。<code>apt-mark showmanual python3-pytz</code> 能看到它，自动安装清单里没有它。装完之后模拟了一次：</p>
+
+<pre><code>$ sudo apt-get autoremove -s
+0 upgraded, 0 newly installed, 0 to remove and 26 not upgraded.</code></pre>
+
+<p><code>autoremove</code> 只卸两类东西：标成自动安装，而且已经没有任何已装 deb 依赖它。亲手装的包它不动。仍被别的包依赖的，它也不动。</p>
+
+<p>它看不见 <code>requirements.txt</code>，也看不见 systemd 单元。13 号的坑就是这个：转发服务不是 deb，apt 觉得 pytz 没人用。进程还活着，所以当时也没有报错。等重启，服务才死。</p>
+
+<p>以后真要清包，先看模拟：</p>
+
+<pre><code>sudo apt-get autoremove -s</code></pre>
+
+<p>名单里如果出现某个只有自己的服务在导入、apt 却觉得没用的包，先钉住再卸别的：</p>
+
+<pre><code>sudo apt-mark manual python3-pytz</code></pre>
+
+<p>这个包现在已经是手动安装，再标一次没有必要。要防的是下一次出现同样情况的别的包。12 日那篇里，Python 3.12 本身也做过同样的事：升级之后它被标成自动安装，不钉住的话，下一次清理会把解释器一起卸掉。</p>
+
+<h2>以后看这种挂法</h2>
+
+<ul>
+  <li>先读 <code>systemctl cat</code> 和 journal 里的 Python 异常。状态摘要里的 restart limit 是结果，不是原因。</li>
+  <li>用单元启动命令里的那个解释器做导入，不要用 <code>which python3</code> 的结果。</li>
+  <li>缺的如果是发行版包，而且解释器会搜 <code>/usr/lib/python3/dist-packages</code>，用 apt 装。别对系统 Python 用 <code>--break-system-packages</code>。</li>
+  <li>升级时间和报错时间对不上时，去对 <code>dpkg.log</code>、<code>/var/log/apt/history.log</code> 和 <code>journalctl --list-boots</code>。升级、卸包、下一次进程启动，是三件事。</li>
+</ul>
+
+<footer>
+  <p>写于 2026-10-22。文中的命令输出、数字和时间都来自当天的终端记录和系统日志；路径做了简化。续 <a href="ubuntu_upgrade_python_venv_2026-10-12.html">升级到 Ubuntu 26.04 之后，Python 虚拟环境的排查和修复记录</a>。</p>
+  <p>环境：Ubuntu 26.04，该服务固定使用 Python 3.12.3，系统默认 Python 3.14.4。</p>
+  <p><a href="index.html">← 返回目录</a></p>
+</footer>
+
+</div>
+</body>
+</html>

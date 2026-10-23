@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>AI 建设的钱从哪来</title>
+<style>
+
+  :root{
+  color-scheme: light;
+    --paper:#FAFBFC;
+    --panel:#EDF1F5;
+    --panel-warm:#F5F1EC;
+    --ink:#15212E;
+    --muted:#5C6F82;
+    --accent:#0B5E7D;
+    --flag:#A34527;
+    --good:#1E6F4E;
+    --rule:#D5DEE6;
+    --rule-soft:#E6ECF1;
+    --serif:"Source Serif 4","Noto Serif SC",Georgia,"Songti SC",serif;
+    --sans:"Noto Serif SC","Source Serif 4",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:17px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:720px;margin:0 auto;padding:56px 24px 96px}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px;}
+  h1{font-family:var(--sans);font-weight:700;font-size:clamp(28px,5vw,40px);
+    line-height:1.24;letter-spacing:-.01em;text-wrap:balance;margin:0 0 16px;}
+  .standfirst{font-size:19px;line-height:1.7;color:var(--muted);margin:0 0 26px}
+  .byline{font-family:var(--mono);font-size:12px;color:var(--muted);
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:11px 0;margin:0 0 44px;}
+  .byline span{white-space:nowrap}
+  .byline i{font-style:normal;color:var(--rule);padding:0 8px}
+  h2{font-family:var(--sans);font-weight:700;font-size:24px;line-height:1.35;
+    text-wrap:balance;margin:56px 0 4px;padding-top:22px;border-top:2px solid var(--ink);}
+  h3{font-family:var(--sans);font-weight:600;font-size:18.5px;margin:34px 0 2px}
+  p{margin:14px 0}
+  a{color:var(--accent)}
+  strong{font-weight:600}
+  .lede{font-size:18.5px}
+  .pull{font-family:var(--sans);font-weight:600;font-size:20px;line-height:1.6;
+    border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:30px 0;}
+  .pull.flag{border-left-color:var(--flag)}
+  .scroll{overflow-x:auto;margin:26px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+  caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:11.5px;
+    font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 0 8px;}
+  th{font-family:var(--sans);font-weight:600;font-size:13.5px;text-align:left;color:var(--muted);
+    padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap;}
+  td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{font-family:var(--mono);font-size:14.5px;font-weight:500;white-space:nowrap}
+  td.lab{font-family:var(--sans);font-weight:600;font-size:14.5px}
+  .up{color:var(--good)}
+  .dn{color:var(--flag)}
+  .ledger{background:var(--panel);border:1px solid var(--rule);padding:22px 24px;margin:28px 0;
+    font-family:var(--mono);font-size:14.5px;line-height:2.05;font-variant-numeric:tabular-nums;}
+  .ledger .row{display:flex;justify-content:space-between;gap:16px}
+  .ledger .row.gap{border-top:2px solid var(--ink);margin-top:10px;padding-top:10px;
+    font-weight:600;color:var(--flag)}
+  .ledger .lbl{font-family:var(--sans);font-weight:400}
+  .ledger .in{color:var(--good)}
+  .ledger .out{color:var(--flag)}
+  .note{background:var(--panel-warm);border-left:3px solid var(--muted);padding:14px 18px;
+    margin:26px 0;font-size:15px;line-height:1.7;}
+  .note .tag{display:block;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .quote{font-family:var(--mono);font-size:14px;line-height:1.75;background:var(--panel);
+    border:1px solid var(--rule);padding:16px 18px;margin:22px 0;}
+  ul{margin:14px 0;padding-left:22px}
+  li{margin:7px 0}
+  footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);
+    font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--muted);}
+  .pair-cap{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;color:var(--muted);margin:26px 0 8px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:0 0 26px}
+  .side{border-top:3px solid var(--good);background:var(--panel);padding:12px 16px 6px}
+  .side.near{border-top-color:var(--flag);background:var(--panel-warm)}
+  .side-h{font-family:var(--sans);font-weight:700;font-size:16px;margin:0}
+  .side.far .side-h{color:var(--good)}.side.near .side-h{color:var(--flag)}
+  .side-n{font-size:13px;color:var(--muted);margin:2px 0 8px}
+  .side td{padding:7px 10px 7px 0;font-size:14.5px}
+  .side td.num{text-align:right;padding-right:0}
+  @media (max-width:640px){.pair{grid-template-columns:1fr;gap:18px}}
+  ::selection{background:#CFE3EC;color:var(--ink)}
+  @media (max-width:640px){
+    body{font-size:16.5px}.wrap{padding:36px 18px 72px}h2{font-size:21px}.pull{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker">AI 产业链 · 2026-10-23</p>
+
+<h1>AI 建设的钱从哪来</h1>
+
+<p class="standfirst">10 月 22 日纳指 100 跌了 2.9%，是四个月来最差的一天。当天流传的解释是油价、利率、AI 泡沫。
+我把那天的横截面数据和 Meta 前一晚交给证监会的文件对了一遍，发现市场卖的是另一件事：
+这一轮 AI 建设需要的钱，已经大到连现金最多的公司也要出去找了。
+这篇讲清楚那一天发生了什么、钱有哪几条来路，以及接下来两周几家大公司的财报里该看什么。</p>
+
+<p class="byline"><span>2026-10-23</span><i>·</i><span>数据截至 2026-10-22 美股收盘</span><i>·</i><span>约 6,500 字</span></p>
+
+<h2>那一天，跌的只是一条链</h2>
+
+<p class="lede">先看一个容易被指数掩盖的数字：<strong>10 月 22 日，等权重的标普 500 涨了 0.7%。</strong>
+标普 500 指数跌 1.2%，是因为跌的那些公司在指数里权重太大。按公司个数算，那天多数股票是涨的。</p>
+
+<p class="pair-cap">10/22 收盘涨跌（TradingView 收盘数据）</p>
+<div class="pair">
+<div class="side far"><p class="side-h">离 AI 建设远的</p><p class="side-n">多数在涨（能源例外）</p><table><tbody><tr><td>必需消费品板块</td><td class="num up">+3.3%</td></tr><tr><td>公用事业板块</td><td class="num up">+2.1%</td></tr><tr><td>20 年以上美国国债 ETF</td><td class="num up">+1.9%</td></tr><tr><td>医疗板块</td><td class="num up">+1.3%</td></tr><tr><td>苹果</td><td class="num up">+1.2%</td></tr><tr><td>金融板块</td><td class="num up">+1.1%</td></tr><tr><td>等权重标普 500</td><td class="num up">+0.7%</td></tr><tr><td>能源板块</td><td class="num dn">−0.9%</td></tr></tbody></table></div>
+<div class="side near"><p class="side-h">AI 建设链</p><p class="side-n">全部大跌</p><table><tbody><tr><td>GE Vernova（电网与燃机）</td><td class="num dn">−10.6%</td></tr><tr><td>CoreWeave（算力租赁）</td><td class="num dn">−10.1%</td></tr><tr><td>Vistra（数据中心供电）</td><td class="num dn">−9.8%</td></tr><tr><td>Vertiv（机房散热与供电）</td><td class="num dn">−7.8%</td></tr><tr><td>Arista（数据中心网络）</td><td class="num dn">−7.2%</td></tr><tr><td>Meta</td><td class="num dn">−7.0%</td></tr><tr><td>半导体 ETF（SMH）</td><td class="num dn">−6.0%</td></tr><tr><td>亚马逊 / 谷歌 / 微软</td><td class="num dn">−4.6% / −3.1% / −2.2%</td></tr></tbody></table></div>
+</div>
+
+<p>「AI 建设链」那一组，从芯片、网络、散热、电力，到买这些东西的云厂，再到借钱建机房的算力租赁商，正好是一座 AI 数据中心从里到外的供应链。
+另一组是和 AI 建设关系最远的东西：牙膏、电费、药、银行、国债。</p>
+
+<p class="pull">那天没有全市场恐慌。资金从「AI 建设」这一整条链撤出，搬去了离它最远的地方。</p>
+
+<h2>导火索：Meta 交给证监会的一份文件</h2>
+
+<p>前一晚 10 月 21 日，Meta 发了三季报。成绩单本身不差：三季度收入 646 亿美元，超出公司自己给的区间上限；
+四季度收入指引中点 745 亿美元，比市场预期高约 1%。盘后股价一度涨了 2% 左右。</p>
+
+<p>同一晚，Meta 宣布新设一类公开上市、没有投票权的 C 类股票，2027 年 1 月 19 日生效，每一股老股票送一股。
+扎克伯格的投票权不受影响。这件事的理由写在 Meta 当天提交的一份预备信息声明里（证监会文件编号 PRE 14C），大意是：</p>
+
+<div class="quote">谷歌、SpaceX 最近为同一轮 AI 增长完成了大额融资，Anthropic、OpenAI 预计很快也要融资，
+这让筹集资本的环境越来越难。公司眼下的资金够用，但在竞争者吸走市场上可用的资本之前提早行动，是审慎的做法。</div>
+
+<p>换成大白话：<strong>Meta 担心晚了就借不到、卖不出去了。</strong>一家单季经营现金流就有 328 亿美元的公司，
+在正式文件里把自己和 OpenAI、Anthropic 摆在同一个资本市场上抢钱，这是我在这一轮里第一次见到。</p>
+
+<p>同一份财报里还有两个数字，把这句话变得具体：</p>
+<ul>
+<li><strong>三季度自由现金流 −21 亿美元</strong>：经营现金流 328 亿，资本开支 349 亿。按《华尔街日报》的说法，这是 Meta 上市以来第一次转负。</li>
+<li><strong>未来支出承诺约 8,250 亿美元</strong>，7 月时还是约 7,000 亿（《华尔街日报》引述公司披露）。这是已经签下、还没付钱的租约和采购，不在资本开支指引里。</li>
+</ul>
+
+<p>第二天开盘前，Meta 的盘后涨幅已经掉光；收盘跌 7%，比纳指 100 ETF 多跌 4.1 个百分点。</p>
+
+<h2>为什么说不是油价，也不是利率</h2>
+
+<p>那天的新闻标题几乎都提到了油价：中东局势紧张，布伦特原油涨约 4%，收在 113 美元附近。油价确实是那天的背景，但如果它是主因，
+最先涨的应该是能源股、最先跌的应该是航空和消费。实际上<strong>能源板块跌了 0.9%</strong>，必需消费品反而涨了 3.3%。油价解释不了这个横截面。</p>
+
+<p>利率更有意思。过去一个多月，我一直把长端利率当作压在 AI 股上的头号外部力量：10 年期国债收益率在 5% 以上时，
+借钱建数据中心的成本跟着涨。但 10 月 22 日，<strong>10 年期收益率从 5.145% 跌到 4.952%，单日下降 19 个基点，是 2023 年 3 月地区银行危机以来最大的一天</strong>（《华尔街日报》引 Tradeweb）。
+利率大跌，AI 股照样大跌。那天推动股价的显然不是利率。</p>
+
+<p>反过来读更顺：市场担心 AI 建设的钱接不上、投资要放慢，放慢意味着经济降温、通胀压力减小，所以买国债。
+《华尔街日报》也提到，有分析师认为国债大涨主要是组合再平衡，不一定代表对经济的看法变了。两种读法我都记下，不在这里下结论。</p>
+
+<h2>黄仁勋那句话：卖芯片的人，为什么说买芯片的人缺钱</h2>
+
+<p>同一天早上，还有一个人说了几乎同样的话，而且他是这一轮 AI 建设里最大的受益者。</p>
+
+<h3>他说了什么</h3>
+
+<p>10 月 22 日美东时间清晨，英伟达 CEO 黄仁勋在柏林 GTC 大会场边接受 CNBC 采访，报道在美股开盘前三个半小时（美东 06:01）发出：</p>
+
+<div class="quote">「如果你看基本面，新兴算力云的需求高得离谱（off the charts）。」<br>
+「中间缺的是推动增长的流动资金……因为 AI 这么多领域都有这么多需求，资本变得稀缺。」<br>
+「对资本的需求远大于资本的供给。这个问题会得到解决。」</div>
+
+<p>「新兴算力云」指 CoreWeave、Nebius、IREN 这类公司：它们不像微软、谷歌那样有别的生意赚钱，买英伟达的 GPU 建机房、再把算力租给 AI 公司，钱主要靠借。</p>
+
+<p>前一天（10 月 21 日），他在雅虎财经的采访里还讲了另一段话，放在一起读才完整：英伟达的系统「能用八年甚至更久」，而不是投资人和放贷方通常假设的四年；随着 GPU 的现货和期货价格逐渐形成，这些设备会有很高的残值，可以作为贷款的抵押品。
+「给英伟达的计算资产放贷，风险是所有资产里最低的」，「但现在没有人为这一点给出信用」。多家媒体报道了这段话，把八年使用期和抵押价值直接连在一起：芯片能用得越久，作为抵押品就越值钱，借钱的条件就越好。</p>
+
+<h3>他为什么这样说</h3>
+
+<p>表面上很反常：一个卖芯片的人，公开说自己的客户缺钱。我能想到三种解释，它们不互相排斥，但各自预言的后续不一样：</p>
+
+<div class="scroll"><table>
+<thead><tr><th>解释</th><th>逻辑</th><th>如果是这样，接下来会看到</th></tr></thead>
+<tbody>
+<tr><td class="lab">把问题从「需求」挪到「资金」</td><td>新兴算力云的股价已经跌了几周。如果市场认定是需求不行，伤的是英伟达的估值；说成「需求极强、只是钱没跟上」，问题就变成了暂时的、能解决的</td><td>英伟达在财报和公开场合继续强调需求，回避谈客户的信用状况</td></tr>
+<tr><td class="lab">给自己的融资方案铺路</td><td>8 月 10 日英伟达宣布，和阿波罗、贝莱德、黑石、布鲁克菲尔德、高盛、KKR 六家合作建立独立的算力融资平台，「随时间推移动员超过 5,000 亿美元的第三方资本」用于 AI 基础设施建设。这 5,000 亿不是英伟达的钱，也不是一笔已经到位的承诺，公告写明合作「仍有待签署最终协议」。「资本稀缺」正是这套方案要解决的问题；前一天的「GPU 是最安全的抵押品」是在对放贷方喊话</td><td>更多以 GPU 为抵押的贷款、英伟达参与的融资结构、对客户的担保或入股</td></tr>
+<tr><td class="lab">问题已经藏不住</td><td>CoreWeave 2032 年的债券一个月里从 90 美分跌到 80 美分，信用市场早就看见了。与其被问，不如先说，并且附上「会得到解决」</td><td>无论他怎么说，算力债价格按自己的节奏走</td></tr>
+</tbody></table></div>
+
+<p>我的判断是前两种为主：前一天的「八年残值、最安全的抵押品」和第二天的「需求极强、只缺钱」，是同一套说法的两半，听众都是出钱的人。
+这也是为什么他特意在欧洲讲：英伟达这个月在欧洲承诺了近 100 亿美元投资，他同时在呼吁把稀缺的电力分给 Nebius、Mistral 这类本地公司。<strong>这是判断，不是事实</strong>，能证伪它的是下一条。</p>
+
+<p>不管目的是什么，有一件事是确定的：<strong>英伟达自己正在变成这条资金链的一部分。</strong>它投资客户（这个月在欧洲就承诺了近 100 亿美元），又牵头为客户的建设撮合资本。
+这意味着，以后读英伟达的收入时，要多问一句：这些客户买卡的钱，有多少直接或间接来自英伟达自己。</p>
+
+<h3>市场怎么理解</h3>
+
+<p>他的话有两半，市场只听进了后一半。富国银行当天的评论是这么说的：</p>
+
+<div class="quote">黄仁勋关于新兴算力云资金稀缺的说法「正在吓到市场，重新点燃了对信用市场的担忧：从风险偏好来看，信用市场已经装满了」。</div>
+
+<p>当天各家的标题也几乎都选了「缺钱」：Seeking Alpha 写「黄仁勋说资本稀缺拖住了新兴算力云的增长」，Benzinga 写「英伟达的 AI 警告」。「需求高得离谱」反倒成了副标题。</p>
+
+<p>原因不难理解。「需求很强」是英伟达过去两年一直在说的，市场早就计入了；「钱不够」是新的，而且出自最不该说这句话的人之口。新信息才会改变价格。</p>
+
+<h3>市场怎么反应</h3>
+
+<div class="scroll"><table>
+<caption>10/22，TradingView 收盘与 30 分钟线</caption>
+<thead><tr><th>标的</th><th class="num">全天</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>CoreWeave</td><td class="num dn">−10.1%</td><td>前一天收 61.83，开盘第一个半小时收 59.35（约 −4%），之后一路下行收 55.60；没有某一根 K 线突然大跌，是持续的卖出</td></tr>
+<tr><td>IREN / Nebius</td><td class="num dn">−8.4% / −7.2%</td><td>和 CoreWeave 同一类公司</td></tr>
+<tr><td>英伟达</td><td class="num dn">−4.4%</td><td>比半导体 ETF（−6.0%）少跌 1.6 个百分点</td></tr>
+<tr><td>CoreWeave 2032 年债券</td><td class="num">约 80 美分</td><td>比前一天只小跌（《华尔街日报》引 MarketAxess）</td></tr>
+</tbody></table></div>
+
+<p>这张表里有两个值得记下的细节。</p>
+
+<p><strong>第一，股票跌得多，债券跌得少。</strong>如果市场担心的是「这些公司会还不上钱」，债券应该跌得最狠。实际是股价跌一成、债券基本没动。我的读法是：股东担心的是「缺钱就得低价增发新股」，自己的那份会被稀释；债主排在股东前面，暂时还不慌。</p>
+
+<p><strong>第二，英伟达比整个半导体板块跌得少。</strong>说「客户缺钱」的人，自己的股票反而相对抗跌。一种读法是，市场暂时接受了「需求没问题」那一半，只是把风险定价在了客户身上。</p>
+
+
+<h2>钱从哪来：五条路</h2>
+
+<p>把这一轮 AI 建设的资金来源摊开看，大致有五条路。过去两年市场默认最主要的是第一条，这个月发生的事集中在后面四条。</p>
+
+<div class="scroll"><table>
+<caption>AI 建设的资金来源（截至 2026-10-22，我按公开信息整理）</caption>
+<thead><tr><th>来路</th><th>这个月的例子</th><th>说明了什么</th></tr></thead>
+<tbody>
+<tr><td class="lab">自己赚的现金</td><td>Meta 三季度经营现金流 328 亿，资本开支 349 亿</td><td>最大的几家也已经花得比赚得多。四大云厂的资本开支全部超过了各自的经营现金流</td></tr>
+<tr><td class="lab">发股票</td><td>Meta 新设 C 类股，文件写明第一条用途是为增长融资</td><td>大云厂开始为「发股融资」专门准备工具，虽然公司说眼下没有具体融资计划</td></tr>
+<tr><td class="lab">借债</td><td>甲骨文债务超过 1,300 亿美元，评级在投资级最低一档；CoreWeave 2032 年到期的债券约 80 美分，上个月约 90 美分</td><td>靠借钱扩张的公司，借钱的价格在变贵</td></tr>
+<tr><td class="lab">卖掉再租回</td><td>亚马逊拟把约 80 亿美元在用的 GPU 卖给一家特殊目的公司再租回来（10 月初报道）</td><td>信用评级很高、本可以直接发债的公司，选了让资产离开报表的方式</td></tr>
+<tr><td class="lab">租别人的算力</td><td>谷歌每年约 110 亿美元向 SpaceX 租算力（SpaceX 三季报披露）</td><td>这笔钱不算在谷歌的资本开支里。只看资本开支指引，会低估大云厂真实的算力投入</td></tr>
+</tbody></table></div>
+
+<p>五条路摆在一起，有一个规律：<strong>越往下，钱越不容易在资本开支数字里被看到。</strong>
+过去两年，大家盯着四大云厂的资本开支指引判断 AI 建设的力度。现在越来越多的钱绕开了这个数字：
+有的在承诺里（Meta 的 8,250 亿），有的在租约里（谷歌租 SpaceX），有的在别人的资产负债表上（亚马逊的特殊目的公司）。</p>
+
+<h2>两类公司之间的那条线，在变模糊</h2>
+
+<p>我之前看 AI 建设，一直把出钱的公司分成两类：</p>
+<ul>
+<li><strong>自己有现金流的</strong>：微软、谷歌、亚马逊、Meta。广告、搜索、企业软件、电商每年产生大量现金，可以自己掏钱建机房。</li>
+<li><strong>靠借钱扩张的</strong>：甲骨文、CoreWeave 这类算力租赁商，还有 OpenAI 这样的前沿实验室。它们的扩张速度取决于能借到多少钱、借钱贵不贵。</li>
+</ul>
+
+<p>这个分法的潜台词是：利率高、信用紧的时候，先受伤的是第二类，第一类可以靠现金流扛过去。
+10 月初 OpenAI 收入被下修那次，股价的分层也确实是这样：离 OpenAI 付款越近的公司跌得越多，自己有现金流的云厂几乎没动。</p>
+
+<p>10 月 22 日的分层不一样。Meta 跌 7%，和 CoreWeave、半导体、电力设备一起跌。
+Meta 自己的文件说的是：它要和 OpenAI、Anthropic 去同一个池子里抢钱。<strong>第一类公司开始需要第二类公司的融资方式</strong>，两类之间的那条线在变模糊。</p>
+
+<p>联博一位基金经理在《华尔街日报》的报道里说得更直接：「过去三四个月，融资约束变成了真的，它会成为从 2026 年进入 2027 年的增长阻力。」</p>
+
+<h2>这改变了我看 AI 叙事的顺序</h2>
+
+<p>我维护着一份「AI 叙事还成不成立」的检查清单，按需求、赚钱能力、融资三个方向排了十几个指标。
+到上周为止，排在最前面的是需求（四大云厂资本开支指引、英伟达数据中心收入）和利率；融资那一组排在后面，
+而且其中最快的「新发算力债的利差」一直写着「没有可用数据源」。</p>
+
+<p>这一天之后，我打算把顺序改成这样：</p>
+<ul>
+<li><strong>升到最前：资金来源。</strong>每一家大云厂的钱，有多少来自自己的现金，多少来自债、股、卖掉再租、租别人的算力。原来只对甲骨文这样拆，现在要对五家都拆。</li>
+<li><strong>升到最前：算力债的价格。</strong>CoreWeave 债券从 90 美分到 80 美分，这个数在新闻里就能拿到。先每周手工记一次，比「没有数据源」强。</li>
+<li><strong>降一级：长端利率。</strong>它仍然重要，但 10 月 22 日证明「利率涨、AI 股跌」不是唯一的形状。利率跌、AI 股照样跌的时候，问题出在钱的数量上，不在钱的价格上。</li>
+<li><strong>不变：资本开支指引。</strong>它仍是最终的打分项，但真正的判决要等 2027 年 1 月那一轮全年指引。土地、电力、芯片都是提前一两年锁定的，指引要拖两三个季度才会反映收缩。</li>
+</ul>
+
+<h2>接下来两周，财报里看什么</h2>
+
+<p>10 月 27 日到 11 月 3 日，AI 链上的大公司几乎全部发财报，中间还夹着美联储和日本央行的利率决议。
+按这篇的主线，每一场我都会多问一个问题：<strong>钱从哪来。</strong></p>
+
+<div class="scroll"><table>
+<caption>日期按美东时间，都是收盘后发布</caption>
+<thead><tr><th>日期</th><th>公司 / 事件</th><th>要看的</th></tr></thead>
+<tbody>
+<tr><td class="num">10/27</td><td class="lab">泰瑞达</td><td>四季度指引。它测试 AI 芯片，是芯片出货最近的读数；如果融资收紧已经传到订单上，这里最先看到</td></tr>
+<tr><td class="num">10/28</td><td class="lab">美联储决议</td><td>市场原本押加息的概率不低（10 月 14 日时约 46%，之后我没再更新）。国债这一跌之后，市场预期怎么变，决议怎么说</td></tr>
+<tr><td class="num">10/28</td><td class="lab">微软</td><td>Azure 增速之外，看两件事：有没有给 2027 财年资本开支的数字；租用外部算力（包括向算力租赁商租）的规模有没有被单独提到</td></tr>
+<tr><td class="num">10/28</td><td class="lab">谷歌</td><td>Meta 的文件点名谷歌「最近完成了大额融资」，具体方式文件没写，我也没查到细节，电话会上会不会讲？再看向 SpaceX 等外部租用的算力有没有在资本开支之外单独披露</td></tr>
+<tr><td class="num">10/28</td><td class="lab">科磊</td><td>和泛林、泰瑞达一起看设备订单。泛林 10 月 21 日说 2027 年全行业设备投资超过 2,000 亿美元，股价第二天仍跌了 12%</td></tr>
+<tr><td class="num">10/29</td><td class="lab">亚马逊</td><td>四家里资本开支相对经营现金流最高的一家。看那笔 GPU 卖掉再租回的交易进了报表没有：卖设备收到的现金如果算进了自由现金流，自由现金流就是被抬高的</td></tr>
+<tr><td class="num">10/29</td><td class="lab">英特尔</td><td>代工业务的客户和融资，和这条主线关系较远，只做记录</td></tr>
+<tr><td class="num">10/29–30</td><td class="lab">日本央行</td><td>日元套息交易。全球资金松紧的另一个开关</td></tr>
+<tr><td class="num">11/2</td><td class="lab">苹果</td><td>反面对照。苹果没有参与这轮 AI 建设军备竞赛，10 月 22 日涨了 1.2%。看内存涨价对毛利率的压力有多大</td></tr>
+<tr><td class="num">11/3</td><td class="lab">AMD</td><td>数据中心收入和客户结构，客户里有多少是靠借钱扩张的那一类</td></tr>
+<tr><td class="num">11/17 前后</td><td class="lab">英伟达</td><td>这一轮的总账。客户里自己有现金的和靠融资的各占多少；英伟达对客户的投资、担保、残值承诺有没有继续扩大；10 月说的「资本稀缺」「会得到解决」，到财报时给出了什么具体办法</td></tr>
+</tbody></table></div>
+
+<p>三家卖云的公司（微软、谷歌、亚马逊）里，如果有两家以上在电话会上主动谈到外部融资、卖掉再租、租用外部算力，
+那 Meta 文件里写的就是整个行业的状态，不只是它一家的选择。如果三家都只谈需求、只谈产能不够，Meta 的情况就更像它自己的事。</p>
+
+<h2>如果我判断错了，会看到什么</h2>
+
+<ul>
+<li><strong>AI 股在一周内收复 10 月 22 日的跌幅</strong>，而 CoreWeave 债券价格没有继续下跌。那说明这次只是一次情绪事件，市场对 Meta 的文件反应过度。</li>
+<li><strong>微软、谷歌、亚马逊都没有提外部融资</strong>，资本开支照常上调、自由现金流还是正的。那说明「钱不够」只是 Meta 一家的问题，它的竞争对手手里有的是钱。</li>
+<li><strong>国债收益率很快回到 5% 以上，AI 股同步下跌。</strong>那说明利率仍是主导力量，我把它降一级是降早了。</li>
+</ul>
+<h2>小结</h2>
+
+<p>Meta 的成绩单是好的，股价跌了 7%，原因写在它自己的文件里：钱的竞争变激烈了，要提早去找。
+同一天早上，卖芯片的黄仁勋也说了「需求高得离谱，但资本稀缺」，市场只听进了后一半。买家和卖家各自说出同一件事，市场把整条 AI 建设链一起卖了，钱搬去了国债和必需消费品。油价和利率都在新闻里，但那天的横截面不支持用它们解释。</p>
+
+<p>过去两年，问「AI 有没有需求」就够了。从这周起，我会多问一句：<strong>这么大的需求，钱从哪来。</strong>
+接下来两周的财报会给出第一批回答。</p>
+
+<p>相关的上一篇：<a href="ai_investment_payback_2026-10-01.html">《这一轮 AI 投资要多少收入才撑得起》</a>。</p>
+
+<footer>
+生成于 2026-10-23（日本时间）<br>
+数据来源：TradingView 收盘行情（板块 ETF 与个股，10/22）；Meta 三季度新闻稿与预备信息声明 PRE 14C（2026-10-21，证监会）；《华尔街日报》2026-10-22 报道（国债收益率引 Tradeweb，CoreWeave 债券价格引 MarketAxess，Meta 未来支出承诺）；Stocktwits 收盘综述（布伦特原油收盘价）；CNBC 2026-10-22 黄仁勋采访报道（原话）；雅虎财经 2026-10-21 黄仁勋采访（GPU 使用年限与残值，据 Benzinga 等多家媒体报道）；英伟达 2026-08-10 新闻稿（与六家机构建立算力融资平台）；Stocktwits 引富国银行评论；TradingView 30 分钟线（CoreWeave 盘中走势）；SpaceX 三季报（谷歌租用算力）；我此前整理的甲骨文资金来源与亚马逊售后回租资料。<br>
+PRE 14C 的引文经检索摘要读取，为意译，非逐字引用；该文件为预备版本，措辞可能变更。<br>
+资金来源分类、指标优先级调整与「判断错了会看到什么」为个人判断。<br>
+本文记录个人研究过程，不构成投资建议。文中不含任何持仓、成交或收益数据。
+</footer>
+
+</div>
+</body>
+</html>

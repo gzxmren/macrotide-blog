@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出门只带手机，让 AI 去点家里那台 Linux 的鼠标</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2328; --soft:#5b636e; --line:#e7e4dd;
+    --accent:#b0472f; --accent2:#2b6cb0; --ok:#1b6b4a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85;
+    font-size:17px; padding:0 0 80px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 22px;}
+  header{padding:56px 0 28px; border-bottom:1px solid var(--line); margin-bottom:8px;}
+  .kicker{color:var(--accent); font-weight:700; font-size:13px; letter-spacing:1.5px; margin-bottom:14px;}
+  h1{font-size:31px; line-height:1.32; font-weight:800; letter-spacing:.3px;}
+  .dek{color:var(--soft); font-size:17px; margin-top:16px; line-height:1.7;}
+  .meta{color:#9aa1ac; font-size:13px; margin-top:20px;}
+  h2{font-size:22px; font-weight:800; margin:46px 0 14px; letter-spacing:.3px; line-height:1.35;}
+  h3{font-size:18px; font-weight:700; margin:28px 0 10px; color:#2c3038;}
+  p{margin:14px 0;}
+  .lead{font-size:18.5px;}
+  ul,ol{margin:14px 0 14px 4px; padding-left:22px;}
+  li{margin:9px 0;}
+
+  table{width:100%; border-collapse:collapse; margin:22px 0; font-size:15px; background:var(--card);
+        border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  th,td{padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:#f3f1ec; font-weight:700; font-size:14px;}
+  tr:last-child td{border-bottom:none;}
+  .tw{overflow-x:auto;}
+
+  pre{background:#f7f5f0; border:1px solid var(--line); border-radius:8px; padding:14px 16px;
+      overflow-x:auto; margin:18px 0; font-size:14px; line-height:1.7;
+      font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;}
+  code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.92em;
+       background:#f0ece4; padding:1px 5px; border-radius:4px;}
+  pre code{background:none; padding:0;}
+
+  blockquote{border-left:3px solid var(--accent); background:#faf7f3; margin:20px 0;
+             padding:14px 18px; color:#3a3f47;}
+  blockquote p{margin:8px 0;}
+  .me{border-left-color:var(--accent2); background:#f4f7fb;}
+  .me .who{font-size:13px; color:var(--accent2); font-weight:700; margin-bottom:6px;}
+
+  hr{border:none; border-top:1px solid var(--line); margin:44px 0;}
+  footer{margin-top:52px; padding-top:22px; border-top:1px solid var(--line);
+         color:#9aa1ac; font-size:14px; line-height:1.75;}
+  footer a{color:var(--accent2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">与 AI 协作</div>
+  <h1>出门只带手机，让 AI 去点家里那台 Linux 的鼠标</h1>
+  <p class="dek">读到一篇文章，原作者用 PiKVM 加 SSH，让 AI 助手直接看屏幕、动鼠标、敲键盘，操作家里正在用的 Linux 桌面。这篇记下它的做法、踩过的坑，以及我觉得最值得借鉴的几条约定。</p>
+  <div class="meta">2026-11-14</div>
+</header>
+
+<p class="lead">原文在这里：<a href="https://kvm-ai-linux-yl65.pages.grok.bot/">用硬件 KVM，让 AI 助手操作自家 Linux 桌面</a>。思路挺实在，坑也写得很细，下面是我整理的要点和一些自己的想法。</p>
+
+<h2>起因</h2>
+
+<p>原作者经常不在家，出门时手上往往只有一部手机，而家里那台 Linux 是办公主力。以前要处理点事，就得在手机上开远程桌面，在那块小屏幕上自己点、自己敲。</p>
+
+<p>现在他换了个分工：在对话里把任务交代给助手，助手去操作那台电脑，做完有意义的一步就截一张图发回同一条对话。手机只负责下任务和看截图。</p>
+
+<p>我觉得这个分工找得很准。远程桌面解决了“够得着那台电脑”，可在手机上点小按钮这件事本身就够折腾。把动手的那一方换成助手，人只管看结果，省事就省在这里。</p>
+
+<h2>两条通路</h2>
+
+<p>图形界面走硬件 KVM。PiKVM 接在电脑的屏幕输出和 USB 上，在电脑看来，它就是一台显示器加一套键盘鼠标。助手看的是采集下来的画面，发出去的是 USB 键鼠信号，鼠标按绝对坐标移动。被控的电脑不用先装远程控制软件，也不用开远程桌面。</p>
+
+<p>问题在中文。KVM 模拟的键盘只能打英文和符号，进不了输入法。所以原作者另开了一条 SSH，经家里一台跳板机进到办公电脑，用 <code>tmux send-keys -l</code> 把中文直接送进终端会话。要核对命令有没有跑完，也走这条路，直接读 tmux 窗格的内容，比盯着截图认字靠谱。</p>
+
+<pre><code>ssh workstation 'tmux send-keys -t work:1 -l "你好，请看一下上面的输出。"'
+ssh workstation 'tmux send-keys -t work:1 Enter'</code></pre>
+
+<p><code>-l</code> 表示后面是字面文本，tmux 不会把它当按键名解析。回车要单独再发一次。</p>
+
+<p>两条路怎么分，原作者的规则很简单：点按钮、开浏览器、解锁桌面，走 KVM；中文和命令，走 SSH；能用命令做完的，就别硬走图形界面。</p>
+
+<h2>为什么不用浏览器插件，或者干脆给助手一台电脑</h2>
+
+<p>这是我读的时候第一个冒出来的疑问，原文也专门讨论了。</p>
+
+<p>浏览器插件和浏览器 MCP 能读到页面结构，点网页比看截图找坐标准得多。可它们只管浏览器这一个程序，锁屏、文件管理器、桌面上别的窗口、终端里的输出，都碰不到。</p>
+
+<p>助手自己的电脑也一样。原作者这套方案里助手确实跑在单独一台机器上，但那台机器上没有他的登录状态、没有他的文件，也没有 tmux 里挂着的会话。</p>
+
+<p>他要动的就是家里那台正在用的桌面。代价他也写明了：没有页面结构，只能靠截图判断坐标；中文进不了图形程序的输入框。这几种做法互不替代，只在网页里完成的事用插件更合适，在助手自己的电脑上能做完的也没必要绕回家里。</p>
+
+<p>我挺认同这种写法。很多类似的分享会把自己的方案说成万能的，这篇老老实实划了边界。</p>
+
+<h2>四台机器怎么连</h2>
+
+<ul>
+  <li>办公电脑：开着图形界面和 SSH，终端用 tmux 保持会话。</li>
+  <li>PiKVM：接屏幕和 USB，在本机通过 Unix 套接字 <code>/run/kvmd/kvmd.sock</code> 提供截屏和键鼠接口，管理页面不暴露到公网。助手先 SSH 登上 KVM，再在上面用 <code>curl --unix-socket</code> 调接口。</li>
+  <li>跳板：家里一台常年在线的小机器，外面再套一层反向端口映射的中继。</li>
+  <li>助手电脑：用 Tailscale 组网，同时能到 KVM 和跳板。</li>
+</ul>
+
+<p>有个设计我觉得很值得学：办公电脑的 SSH 走跳板和中继，不经过 KVM。这样 KVM 或者组网暂时出问题，命令通道照样能用，两条路不会一起断。</p>
+
+<p>另一个细节是助手电脑重启之后，系统里的组网服务不一定还在。原作者把 Tailscale 放在用户目录里，用 userspace 模式跑，再在 SSH 的 <code>ProxyCommand</code> 里写一个脚本：连 KVM 之前先检查组网客户端，没在跑就拉起来。重启后不用手工再配一遍。</p>
+
+<p>截屏和打英文的调用大概是这样：</p>
+
+<pre><code># 截屏
+curl -s --unix-socket /run/kvmd/kvmd.sock \
+  http://localhost/streamer/snapshot -o /tmp/shot.jpg
+
+# 注入英文文本，limit=0 表示不截断
+printf 'tmux new -s work\n' | curl -s -X POST \
+  --unix-socket /run/kvmd/kvmd.sock \
+  'http://localhost/hid/print?limit=0' --data-binary @-</code></pre>
+
+<p>走本机套接字时，路径里没有网页 API 常见的 <code>/api</code> 前缀。</p>
+
+<h2>真用起来才会撞上的坑</h2>
+
+<p>这部分是我觉得原文最有价值的地方：</p>
+
+<ul>
+  <li>屏幕熄灭时，截屏接口返回 503，拿到的不是一张黑图。所以“截不到屏”多半是显示器进了节能。只做相对移动叫不醒它，要先发一个绝对坐标，再按一下 Shift。</li>
+  <li>电脑开着拼音输入法时，KVM 打出去的英文会被当成拼音吃掉。<code>Super+Space</code> 经过这套键鼠通道经常切不过去，用鼠标去点顶栏的输入法图标更稳。</li>
+  <li>有一次 Caps Lock 被带上了，命令变成全大写，系统提示找不到命令。打英文之前可以查一下 <code>/hid</code> 返回的 caps 灯状态。</li>
+  <li>修饰键偶尔会卡住，像是 Ctrl 或 Alt 没松开。这时别继续叠着按，先调 <code>/hid/reset</code> 把键鼠通道重置掉。</li>
+  <li>SSH 的 ControlMaster 在重启或对端断开后会留下旧的控制套接字，报 Broken pipe。删掉 <code>~/.ssh/cm/</code> 里对应的文件再连就好。</li>
+  <li>浏览器一全屏就会把终端挡住，得先切回去。</li>
+</ul>
+
+<p>原作者还提醒了一句：他的 tmux 前缀键改成了 <code>Ctrl+a</code>，换一台电脑要先看人家的设置，别照抄快捷键。这种提醒很朴素，但恰好是 AI 助手最容易犯错的地方，它会默认按“通常的”配置去按键。</p>
+
+<h2>给助手定的规矩</h2>
+
+<p>技术之外，原作者和助手有几条约定：看屏幕和动手之前先征得同意，不默认一直盯着屏幕；做完有意义的一步就截图发回对话；如果任务开始时说好全自动，就在约定范围内自己做完，拿不准或做不下去了再汇报。桌面上开着的终端和浏览器标签不能随便关。机器的时区、网络出口是有意设的，别当成故障去改。解锁密码存在对话之外的安全输入里，不进聊天记录。</p>
+
+<p>我觉得这几条比前面的配置更值得抄。给一个能动你鼠标键盘的助手开权限，技术上打通只是第一步，划清楚它能碰什么、什么时候该停下来问人，才决定你敢不敢真的放手。尤其“别把有意的设置当故障修”这一条，用过 AI 助手的人应该都有体会，它们很爱顺手“修”东西。</p>
+
+<h2>目前能做到哪</h2>
+
+<p>原作者实测过的有：解锁桌面、打开终端、运行和分屏终端会话、用浏览器打开网页，以及在桌面上用中文跟已经开着的编程助手对话。</p>
+
+<p>文件管理器他没有单独测，所以原文也没展开单击还是双击、右键菜单怎么用。浏览器和图形程序输入框里打中文，目前还没解决。</p>
+
+<p>我自己最好奇的就是最后这一点。中文进不了图形输入框，意味着在网页上用中文搜索、填表这类事还得绕开。如果后面有人找到办法，比如经剪贴板中转，这套方案能用的地方会多很多。</p>
+
+<footer>
+  <p>写于 2026-11-14。内容整理自原文 <a href="https://kvm-ai-linux-yl65.pages.grok.bot/">用硬件 KVM，让 AI 助手操作自家 Linux 桌面</a>；文中主机名、会话名均为原文使用的虚构示例。观点部分为个人看法。</p>
+  <p><a href="index.html">← 返回目录</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一台 AI 机柜的十二站 — LearnInvest 3D 供应链拆解整理笔记</title>
+<style>
+:root {
+  --paper: #fbfaf7;
+  --ink: #23231f;
+  --muted: #6f6d64;
+  --line: #dedbd2;
+  --accent: #8c3a2e;
+  --accent-soft: #f6ece8;
+  --card: #f4f2ec;
+  --blue: #2c5a7a;
+  --blue-soft: #eaf0f4;
+  --green: #3d6b47;
+  --green-soft: #edf3ed;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+.layout { display: flex; max-width: 1200px; margin: 0 auto; }
+nav {
+  width: 230px; flex: none; position: sticky; top: 0; height: 100vh;
+  overflow-y: auto; padding: 36px 22px 40px 0; border-right: 1px solid var(--line);
+}
+nav .nav-title { font-size: 12px; letter-spacing: .12em; color: var(--muted); margin-bottom: 18px; }
+nav a { display: block; color: var(--muted); text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; line-height: 1.5; }
+nav a:hover { background: var(--card); color: var(--ink); }
+nav a.sub { padding-left: 24px; font-size: 12px; }
+nav .group { margin-top: 20px; font-size: 11px; letter-spacing: .1em; color: #9b988e; padding-left: 10px; }
+main { flex: 1; min-width: 0; padding: 56px 0 100px 56px; }
+section { max-width: 760px; margin: 0 auto 72px; scroll-margin-top: 30px; }
+h1 { font-size: 34px; line-height: 1.35; margin: 0 0 14px; font-weight: 600; }
+h2 { font-size: 24px; line-height: 1.45; margin: 0 0 8px; font-weight: 600; }
+h3 { font-size: 17px; margin: 34px 0 10px; font-weight: 600; }
+p { margin: 0 0 16px; }
+.kicker { font-size: 12px; letter-spacing: .14em; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+.lead { font-size: 17px; color: #4a4841; line-height: 1.9; }
+.small { font-size: 13px; color: var(--muted); }
+.cover { padding: 80px 0 60px; border-bottom: 1px solid var(--line); margin-bottom: 60px; }
+.cover h1 { font-size: 42px; }
+.cover .sub { font-size: 18px; color: var(--muted); margin-top: 18px; }
+.rule { height: 1px; background: var(--line); margin: 36px 0; }
+.cards { display: grid; gap: 12px; margin: 22px 0; }
+.card { background: var(--card); border-left: 3px solid var(--accent); padding: 16px 20px; border-radius: 0 8px 8px 0; }
+.card p:last-child { margin-bottom: 0; }
+.note { background: var(--blue-soft); color: #274a63; padding: 14px 18px; border-radius: 8px; font-size: 13px; line-height: 1.75; margin: 20px 0; }
+.limit { background: var(--green-soft); color: #34553b; padding: 14px 18px; border-radius: 8px; font-size: 13px; line-height: 1.75; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .04em; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+ul, ol { margin: 0 0 18px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+.q { font-size: 13px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 14px; margin: 18px 0; }
+.q strong { color: var(--ink); }
+.oneline { font-weight: 600; color: var(--accent); margin: 22px 0; padding: 12px 16px; background: var(--accent-soft); border-radius: 8px; }
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0; }
+.map div { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+.map b { color: var(--accent); margin-right: 8px; }
+.map .future { opacity: .55; }
+.src { font-size: 12px; color: #8b8880; margin-top: 8px; }
+footer { max-width: 760px; margin: 60px auto 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+a { color: var(--blue); }
+@media (max-width: 900px) {
+  nav { display: none; }
+  main { padding: 30px 20px 60px; }
+  .cover h1 { font-size: 30px; }
+  .map { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 20mm 18mm 18mm; }
+  nav { display: none; }
+  main { padding: 0; }
+  section { max-width: none; margin-bottom: 0; page-break-after: always; }
+  .cover { page-break-after: always; padding-top: 100px; }
+  h1, h2 { page-break-after: avoid; }
+  table, .card, .note, .limit, .oneline { page-break-inside: avoid; }
+  body { font-size: 10.5pt; line-height: 1.7; background: white; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="nav-title">目录</div>
+  <a href="#cover">封面</a>
+  <a href="#preface">前言 · 怎么读这本书</a>
+  <a href="#map">十二站地图</a>
+  <div class="group">第一程 · 从机柜钻到芯片</div>
+  <a href="#ep1">01 整柜 · 订单在，瓶颈是钱和电</a>
+  <a href="#ep2">02 芯片 · 两颗邮票拼一颗</a>
+  <a href="#ep3">03 钻穿 HBM · 打孔机的生意</a>
+  <a href="#ep4">04 填满 HBM · 最贵却非最赚</a>
+  <a href="#ep5">05 先进封装 · 卡住的那一环</a>
+  <a href="#ep6">06 载板 · 缺货与过剩之间</a>
+  <div class="group">第二程 · 从机柜走到电网</div>
+  <a href="#ep7">07 铜与网络 · 柜内铜柜外光</a>
+  <a href="#ep8">08 自研芯片 · 客户即对手</a>
+  <a href="#ep9">09 液冷接头 · 水怎么降温</a>
+  <a href="#ep10">10 热 · 预告</a>
+  <a href="#ep11">11 供电 · 预告</a>
+  <a href="#ep12">12 电网 · 预告</a>
+  <div class="group">附录</div>
+  <a href="#appendix-a">A · 三本账</a>
+  <a href="#appendix-b">B · 口径与局限</a>
+  <a href="#appendix-c">C · 公司索引</a>
+</nav>
+<main>
+
+<section id="cover" class="cover">
+  <div class="kicker">个人学习整理 · 非投资建议</div>
+  <h1>一台 AI 机柜的十二站</h1>
+  <div class="sub">LearnInvest「3D AI 供应链拆解」系列整理笔记</div>
+  <div class="rule"></div>
+  <p class="lead">把一台 NVIDIA GB300 机柜拆开，从芯片走到电网。十二个站点，十二个问题，一条贯穿全书的账：钱流向哪里，谁在赚钱，谁在付钱，什么会让它慢下来。</p>
+  <p class="small">整理日期：2026 年 11 月 27 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 已上线 9 集，后 3 集按官方公布标题与问题写成预告。</p>
+  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（28 页）</a></p>
+  <div class="note">这本书是对原系列的<strong>归纳整理</strong>，不是原文复制。每章数据尽量保留原始出处与口径，凡是原作者标注为估算的，这里同样标注。原文为会员内容，公开部分为免费预览；未公开的分析不在此书中。原始版权归 LearnInvest 所有，此版本仅供个人学习阅读。</div>
+</section>
+
+<section id="preface">
+  <div class="kicker">前言</div>
+  <h2>怎么读这本书</h2>
+  <p>这套系列的做法很特别：它不讲"AI 很火"这种话，而是挑一台具体的机器——NVIDIA GB300 NVL72 机柜，一个柜子里塞了 72 颗 GPU——然后把它拆成十二站，每一站只问几个具体问题。</p>
+  <p>为什么这么做？因为 AI 热潮最后落到一个物理实体上：一台接一台的机柜。四大云厂商今年加起来超过 7000 亿美元的资本开支，很大一部分就是在买这种整柜。但"买了多少"不是最重要的问题，重要的是"钱被谁拿走、产能被什么卡住、这波能持续多久"。</p>
+  <p>原作者在每一集里都同时做两件事：用 3D 让你看懂这东西长什么样、在机柜的哪个位置；再用长文把这一站的账算清楚。这本书只保留第二件事，并按统一的格式重新整理。每章的结构是：</p>
+  <ul>
+    <li><strong>三句话结论</strong>——这一站最值得记住的三件事</li>
+    <li><strong>这一站在讲什么</strong>——用大白话解释机制和为什么重要</li>
+    <li><strong>算账</strong>——关键数字、来源、假设和局限</li>
+    <li><strong>该盯什么</strong>——后面验证这套判断要看的信号</li>
+  </ul>
+  <p>有两点要先说清楚。第一，原系列每集都是"免费预览 + Pro 全文"，这本书整理的是公开可见的预览部分，所以有些章节只能看到前半段的推理，后半段的完整推演拿不到。第二，书里大量数字来自分析师估算和原作者自己的计算，这类数字我都标了出来，别把它们当成公司披露的确定值。</p>
+</section>
+
+<section id="map">
+  <div class="kicker">导读</div>
+  <h2>十二站地图</h2>
+  <p>原作者借用黄仁勋的"五层蛋糕"说法：最底下是能源，往上是芯片，再往上是基础设施（机房和机柜），然后是模型和应用。这套系列拆的是底下三层，它自己叫"硬件账本"。</p>
+  <div class="map">
+    <div><b>01</b> 整柜 · 为什么把 72 颗 GPU 锁进一个柜子</div>
+    <div><b>02</b> 芯片 · 为什么顶级 GPU 是两颗裸晶拼的</div>
+    <div><b>03</b> 钻穿 HBM · 在 12 层里打几千个孔</div>
+    <div><b>04</b> 填满 HBM · 芯片里最贵的部分</div>
+    <div><b>05</b> 先进封装 · 上万条连接把芯片和内存接起来</div>
+    <div><b>06</b> 载板 · 芯片底下那栋二十层楼</div>
+    <div><b>07</b> 铜与网络 · 柜子背后为什么没有光纤</div>
+    <div><b>08</b> 自研芯片 · 大客户同时是对手</div>
+    <div><b>09</b> 液冷接头 · 没漏水，芯片为什么变慢</div>
+    <div class="future"><b>10</b> 热 · 热和水最后去哪（未上线）</div>
+    <div class="future"><b>11</b> 供电 · 喂一台机柜，电流为什么降（未上线）</div>
+    <div class="future"><b>12</b> 电网 · 芯片买了，为什么插不上电（未上线）</div>
+  </div>
+  <p>前六站是"往里钻"：整柜 → 芯片 → 内存 → 封装 → 载板。后六站是"往外走"：网络 → 自研芯片 → 液冷 → 散热 → 供电 → 电网。钱在其中分配得极不均匀——大部分流向芯片，台系公司强在组装、供电、散热、滑轨和板材，赚的是量和人工。</p>
+  <div class="oneline">读这套系列，要同时记三本账：钱账（谁付钱、还能付多久）、量账（每月出多少柜、谁的收入跟着涨）、时间账（机房和电力能不能按时到位）。</div>
+</section>
+
+<section id="ep1">
+  <div class="kicker">第 01 站 · 2026/11/12</div>
+  <h2>整柜：订单都在，瓶颈是钱和电</h2>
+  <p class="small">为什么把 72 颗 GPU 锁进一个柜子 · 涉及 NVIDIA、鸿海、广达、纬颖、Wiwynn</p>
+  <div class="cards">
+    <div class="card"><strong>钱去哪了：</strong>一台机柜的毛利，NVIDIA 留下的约是台系组装厂的 16 倍。</div>
+    <div class="card"><strong>谁在付钱：</strong>四大云厂三季度合计自由现金流转负，约 −264 亿美元；表外还有约 1.3 万亿美元已签未起租的数据中心租约，是表内借款的两倍多。</div>
+    <div class="card"><strong>什么会拖慢：</strong>机房供电和地方许可。选举后，约 40% 的规划产能落在州长主张暂停新建数据中心的州。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>开篇从一个小地方说起。美国中期选举当天，北达科他州一个叫 Harwood 的小镇投票决定是否对大型开发项目增加独立审查，约 75% 的人投了反对。镇上正在建 Applied Digital 约 30 亿美元的 AI 数据中心园区，最终客户是 Oracle。那天全美四十多项跟数据中心有关的地方公投，只有 Harwood 这一项顺着数据中心的意思。</p>
+  <p>但 Harwood 是例外。机柜订单还在，出货还在加速。真正卡住的是三件事：买家怎么付钱、机房的电从哪来、以及越来越多不想家门口有机房的居民。</p>
+  <p>一台 GB300 NVL72 里有什么？18 个计算托盘，每个 4 颗 GPU 加 2 颗 Grace CPU，合计 72 GPU、36 CPU；9 个 NVLink 交换托盘，让 72 颗 GPU 像一颗大芯片那样交换数据；供电架和铜排，满载约 130–140 kW；还有液冷管路，每颗芯片上盖一块冷板。柜子背后用约 5000 根铜缆把 72 颗 GPU 连成一体——这种连接只在同一个柜子里存在。</p>
+  <p>所以采购单位从"一台服务器"变成了"一整柜"。Counterpoint 估计今年 NVIDIA 的 AI 服务器超过 70% 以整柜形式出货。组装厂的活也变了：从一台台装服务器，变成装整柜、接水电、测试完再出货。</p>
+  <h3>算账</h3>
+  <p>摩根士丹利拆过一台 GB300 的成本：NVIDIA 的 GPU 和相关部件约 57%，内存约 15%，网络约 8%，其余约 19%。NVIDIA 自己的财报显示上季度营收 962 亿美元，其中数据中心 890 亿，毛利率约 75%。</p>
+  <table>
+    <tr><th>项目</th><th>金额 / 比例</th><th>口径</th></tr>
+    <tr><td>一台 GB300 售价</td><td class="num">约 400 万美元</td><td>Morgan Stanley 估算</td></tr>
+    <tr><td>NVIDIA 毛利</td><td class="num">约 171 万美元</td><td>售价 × 57% × 75%，LearnInvest 估算</td></tr>
+    <tr><td>组装厂毛利</td><td class="num">约 10.8 万美元</td><td>售价 × 2.7%，Morgan Stanley 估算</td></tr>
+    <tr><td>差距</td><td class="num">约 16 倍</td><td>按成本拆分口径的保守估计</td></tr>
+    <tr><td>10 月全球 GB 系列出货</td><td class="num">约 7500 柜，环比 +16%</td><td>80% 以上由鸿海、广达、纬颖完成</td></tr>
+  </table>
+  <p>有一个容易读错的地方：组装厂毛利率会被"客户自购 GPU"的做法抬高。如果 GPU 由客户自己买、而组装厂赚的钱不变，毛利率会从 2.7% 跳到约 6.3%。所以看组装厂要看出货柜数和营业利益，不能只看毛利率。</p>
+  <p>买家的钱也越来越紧。四大云厂三季度自由现金流 −264 亿美元；五家最大云公司今年发了 2960 亿美元债券；表外还有约 1.3 万亿美元已签未起租的租约。NVIDIA 的回款天数从一年前约 54 天拉长到约 60 天。</p>
+  <div class="limit"><strong>原作者标注的假设与局限：</strong>2.7% 和 1.9%（下一代）都是分析师的估算；NVIDIA 卖给客户的 GPU 模块已含 HBM，所以按成本拆分算出的 16 倍是保守值，若按 GPU 含 HBM 的口径约为 17 倍；9 万柜是由托盘数量换算，实际整柜可能更少。这些数字只用来看数量级，不是预测。</div>
+  <h3>该盯什么</h3>
+  <ul>
+    <li>机房延误导致钱花不出去（微软已经出现过一次）</li>
+    <li>NVIDIA 回款是否继续变慢——11 月 17 日财报是第一个检验点</li>
+    <li>明年 1 月新州长上任后，哪些数据中心项目被挡下来，影响的是哪一年的出货</li>
+  </ul>
+  <p class="src">来源：Morgan Stanley、NVIDIA 财报、Counterpoint、Learning Invest 估算。原文：<a href="https://learninvest.co/ai-chain/20261112-ep01">learninvest.co/ai-chain/20261112-ep01</a></p>
+</section>
+
+<section id="ep2">
+  <div class="kicker">第 02 站 · 2026/11/18</div>
+  <h2>芯片：两颗邮票拼成一颗</h2>
+  <p class="small">为什么顶级 GPU 是两颗裸晶 joined · 涉及 NVIDIA、TSMC、ASML</p>
+  <div class="cards">
+    <div class="card"><strong>钱去哪了：</strong>每卖出一颗 B200，NVIDIA 留存的毛利约为 TSMC 从晶圆上赚到的 50 倍。</div>
+    <div class="card"><strong>谁在守门：</strong>TSMC 负责打印芯片，ASML 卖曝光机，检测公司找缺陷。各方只拿很小份额，却最难被替代。</div>
+    <div class="card"><strong>该看什么：</strong>TSMC 的毛利率指引，以及设备市场预测往哪个方向修。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>芯片做不大，不是因为设计不出来，而是因为"印章"太小。曝光机一次最多只能打印一个邮票大小的区域——26 × 33 mm，约 858 mm²。一颗 B200 裸晶约 800 mm²，已经用掉这个上限的 93%。要再做更大，只能把两颗裸晶拼在一起，中间用 10 TB/s 的链路连接。</p>
+  <div class="q"><strong>问：High-NA 不是更先进吗，为什么一次打印面积反而更小？</strong><br>为了画更细的线，它把某个方向的缩小比例从 4 倍改成 8 倍，单次曝光变成 26 × 16.5 mm，正好是当前的一半。结论是：线更细，但 field 更小。更大的光罩要等到 2031 年试产、约 2033 年量产。</div>
+  <p>一片 12 英寸空白晶圆约 100 美元，TSMC 用 4NP 工艺加工后约值 17,000 美元，是空白片的 170 倍。但裸晶太大，边缘浪费多，一片只能切约 65 颗；大裸晶又容易被尘埃毁掉，良率约 60%，最后可用约 39 颗。摊到每颗好裸晶，晶圆成本约 436 美元，两颗约 872 美元——和 Epoch AI 给的约 900 美元对得上。</p>
+  <h3>算账</h3>
+  <table>
+    <tr><th>项目</th><th>金额 / 比例</th><th>口径</th></tr>
+    <tr><td>B200 售价（测算用）</td><td class="num">约 35,000 美元</td><td>公开估计区间 30,000–40,000</td></tr>
+    <tr><td>制造总成本</td><td class="num">约 6,400 美元</td><td>Epoch AI 估算</td></tr>
+    <tr><td>NVIDIA 毛利</td><td class="num">约 29,000 美元</td><td>占售价 80% 以上</td></tr>
+    <tr><td>两颗裸晶的晶圆成本</td><td class="num">约 900 美元</td><td>约占售价 2.5%</td></tr>
+    <tr><td>TSMC 每颗 B200 的晶圆毛利</td><td class="num">约 575 美元</td><td>按 66% 毛利率估算</td></tr>
+    <tr><td>NVIDIA / TSMC 毛利差距</td><td class="num">约 50 倍</td><td>售价 3–4 万美元下约 41–58 倍</td></tr>
+  </table>
+  <p>把每 100 美元售价拆开看：晶圆约拿 2.5 美元，NVIDIA 毛利约 83 美元。再放回整柜看，一台机架有 144 颗计算裸晶（72 GPU × 2），约需 3.7 片 4NP 晶圆，TSMC 在这台柜的 GPU 晶圆上毛利约 4 万美元；而整柜组装厂毛利用约 10.8 万美元、收入却是 400 万美元。两种生意完全不是一回事。</p>
+  <div class="limit"><strong>局限：</strong>TSMC 4NP 的实际毛利率未公开，这里用公司整体 66% 代替；其他机构对加工后晶圆的估价在 16,000–21,000 美元之间，良率估计在 40%–70% 之间，每颗好裸晶的晶圆成本因此落在 350–810 美元。原文特别提醒：B300 随整机销售、没有公开成本拆解，所以仍用 B200 计算，两者晶圆层面相近，最大差异是内存（192 GB → 288 GB）。</div>
+  <h3>该盯什么</h3>
+  <ul>
+    <li>TSMC 12 月营收、1 月财报电话会上的毛利率指引</li>
+    <li>SEMI 等设备市场预测的修正方向</li>
+    <li>NVIDIA 库存占营收的比例——这是判断 2027 年节奏的第一个信号</li>
+  </ul>
+  <p class="src">来源：ASML、TSMC、NVIDIA 公开资料，Epoch AI 估算，LearnInvest 估算。原文：<a href="https://learninvest.co/ai-chain/20261118-ep02">learninvest.co/ai-chain/20261118-ep02</a></p>
+</section>
+
+<section id="ep3">
+  <div class="kicker">第 03 站 · 2026/11/18</div>
+  <h2>钻穿 HBM：打孔机的生意有多大</h2>
+  <p class="small">在 12 层内存里打几千个孔 · 涉及 Lam Research、东京电子、应用材料、Disco</p>
+  <div class="cards">
+    <div class="card"><strong>专用设备：</strong>HBM 专用设备按分析师口径约每年 30–40 亿美元，只占存储设备支出的个位数百分比。</div>
+    <div class="card"><strong>钱其实在哪：</strong>HBM 吃掉一半以上的新增 DRAM 产能，整轮存储扩产都由它带动；存储设备支出两年翻倍以上。</div>
+    <div class="card"><strong>风险在哪：</strong>设备是周期生意。长约锁的是存储产量，不是设备订单。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>7 月底 Lam Research 管理层在财报会上说 HBM 帮了大忙，因为它是 TSV（硅通孔）刻蚀和电镀的行业龙头。两个月后，一组分析师估算说 HBM 只占 Lam 今年营收的约 2%。两句话都对。</p>
+  <p>打孔这件事很关键，但本身就是个小生意。设备厂真正赚到的是 HBM 引发的整轮内存扩产。</p>
+  <p>打一个孔要走四步。刻蚀：机械钻头不够细，只能用气体一层层"咬"，而且气体会横向咬出个大肚子的废孔，解决办法是 Bosch 工艺——咬一点、在孔壁铺保护膜、只突破孔底、重复几百次。孔径只有 2–5 µm，比头发细十几倍。沉积：在孔壁铺绝缘层和阻挡层，防止铜漏电或渗进硅里。电镀：把铜填进去。研磨：把芯片背面磨薄，让铜柱尖露出来，像从背面砂纸磨木板直到钉子尖冒头——每层磨到 30–50 µm，是复印纸厚度（约 100 µm）的三分之一到一半。</p>
+  <p>最后 12 层逐层堆叠、对齐、键合，每一处键合都可能失败。</p>
+  <h3>算账</h3>
+  <p>一组分析师给的换算：每增加 10 万片/月的 HBM 产能，需要约 20 亿美元设备。另一组估计 HBM 级晶圆产能从 2025 年底 39 万片/月增到 2028 年底 93 万片/月，三年增加 54 万片。相乘再摊平：</p>
+  <div class="oneline">54 万 ÷ 10 万 × 20 亿美元 ≈ 108 亿美元，平均每年约 36 亿美元，约占存储设备支出的 3%–6%。</div>
+  <p>但只看后段专用设备会低估 HBM 的影响。美光在 8 月 Hot Chips 上说，同样容量下 HBM3E 用的硅片约为普通 DDR5 的 3 倍。分析师估计 2025–2028 年新增 DRAM 产能中约 58% 给了 HBM；到 2028 年 HBM 占 DRAM 晶圆约 45%，但只占 bit 数约 17%。</p>
+  <table>
+    <tr><th>公司</th><th>HBM 占今年营收</th><th>存储占营收</th></tr>
+    <tr><td>Camtek（检测）</td><td class="num">约 24%</td><td>—</td></tr>
+    <tr><td>Onto Innovation（检测）</td><td class="num">约 16%</td><td>—</td></tr>
+    <tr><td>Teradyne（测试）</td><td class="num">约 4.5%</td><td>—</td></tr>
+    <tr><td>Lam Research</td><td class="num">约 2%</td><td>约 32%（系统收入 46%）</td></tr>
+    <tr><td>应用材料</td><td class="num">约 1.5%</td><td>约 25%（DRAM 占系统收入 33%）</td></tr>
+    <tr><td>东京电子</td><td class="num">—</td><td>约 33%，下半年预期 35%</td></tr>
+  </table>
+  <div class="limit"><strong>原文标注的局限：</strong>20 亿美元具体包含哪些机器没有说明，是否含前段设备也不清楚；两组分析师估算定义不完全一致；同一家机构自己给的 HBM 设备支出图（2026 年约 28 亿、2027 年约 40 亿美元）与这里的计算数量级一致，但同源，不算独立验证。存储设备支出预测分歧很大：一组给 2027 年 890 亿美元，另一组 10 月版给 1290 亿（6 月版约 920 亿），SEMI 给 2027 年 300mm 存储设备约 570 亿——定义和时间不同，只能当保守端看。</div>
+  <h3>该盯什么</h3>
+  <ul>
+    <li>设备订单和长约的关系——长约锁产量不锁订单，这是周期股的关键差别</li>
+    <li>存储厂资本开支占营收比例是否回到历史水平</li>
+  </ul>
+  <p class="src">来源：Lam Research、应用材料、东京电子、美光公开资料，SemiAnalysis、SEMI、分析师估算，LearnInvest 估算。原文：<a href="https://learninvest.co/ai-chain/20261118-ep03">learninvest.co/ai-chain/20261118-ep03</a></p>
+</section>
+
+<section id="ep4">
+  <div class="kicker">第 04 站 · 2026/11/18</div>
+  <h2>填满 HBM：最贵的部分，为什么不是最赚的</h2>
+  <p class="small">12 层之间那条 7 微米的缝 · 涉及 SK 海力士、三星、美光</p>
+  <div class="cards">
+    <div class="card"><strong>怎么填：</strong>12 层之间的缝只有约头发丝十分之一宽，必须填满。三星和美光用薄膜，SK 海力士用液态树脂，各有取舍。</div>
+    <div class="card"><strong>钱去哪了：</strong>HBM 占掉 DRAM 晶圆 20% 以上，却产出不到 10% 的容量；普通 DRAM 因此缺货涨价，HBM 得跟着大涨才守得住产能。</div>
+    <div class="card"><strong>胜负手：</strong>SK 海力士曾靠填缝技术拿下约 60% 份额；接下来决定三家命运的是谁有晶圆、谁的 base die 更好。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>今年 3 月，美光 CEO 在财报电话会上说了一件内存行业很少听到的话：普通内存的利润率现在比 HBM 高。6 月，TrendForce 算了一遍：从今年一季度起，一片用来做服务器 DDR5 的晶圆，收入和利润都高于做 HBM 的晶圆。</p>
+  <p>HBM 是 NVIDIA AI 芯片里最贵的部分，制造成本估计是旁边两颗计算裸晶的三倍。为什么最贵的东西却不是最赚钱的？答案在晶圆上：HBM 吃掉了太多晶圆，把普通 DRAM 挤缺了，而普通 DRAM 涨价涨得比 HBM 还快。</p>
+  <p>具体看那条缝。HBM 是 12 层 DRAM 堆在一颗基础逻辑裸晶上。上一集讲了每层打几千个孔、填铜，让数据上下通行。这集讲层与层之间怎么贴上去：用一排排极小的焊料凸点连接，凸点撑开的空间就是层间缝隙。三星 2024 年 2 月宣布 12 层 HBM3E 时说把缝压到了 7 µm，是行业最小；头发约 70 µm，所以这条缝是头发丝的十分之一。12 层加一颗 base die，一个堆栈里有 12 条这样的缝。</p>
+  <p>填法两家。三星和美光用薄膜法（TC-NCF）：每叠一层就放一张非导电膜，用热压头加热压下；SK 海力士用液态树脂法（MR-MUF）：先把 12 层全叠好一次焊完，再注入液态封装材料流进每条缝。</p>
+  <div class="q"><strong>问：薄膜和树脂到底哪个更好？</strong><br>没有谁完胜。SK 海力士自己今年 8 月在 Hot Chips 上的对比材料说：薄膜法生产率高、热阻低，但对芯片翘曲敏感；液态树脂在芯片磨得很薄时翘曲控制更好，代价是热阻更高、填缝的工艺窗口更窄。这跟它 2024 年说的"树脂导热约两倍于薄膜"并不完全一致。<strong>原作者的解读是：</strong>海力士赢在液态树脂做到了高量产良率和翘曲控制，不是材料本身一定更好。</div>
+  <h3>算账</h3>
+  <p>Epoch AI 拆过一颗 B200 的制造成本（美元，估算）：8 个 HBM3E 堆栈共 192 GB 约 2,900；两颗计算裸晶（TSMC 4NP）约 900；先进封装约 1,100；封装良率损失约 1,000；其他约 480。官方给出的总计约 6,400——注意各项相加并不精确等于这个数。单看 HBM 就超过总成本 40%，是两颗计算裸晶的三倍多。</p>
+  <table>
+    <tr><th>机柜代际</th><th>GPU 占比</th><th>内存占比</th><th>口径</th></tr>
+    <tr><td>GB300 NVL72</td><td class="num">约 57%</td><td class="num">约 15%</td><td>某分析师 10 月估算</td></tr>
+    <tr><td>Vera Rubin（54 TB 满配）</td><td class="num">约 47%</td><td class="num">约 29%</td><td>同上</td></tr>
+    <tr><td>Vera Rubin（28 TB）</td><td class="num">—</td><td class="num">约 21%</td><td>同为 HBM，差在 CPU 旁的普通 DRAM</td></tr>
+  </table>
+  <p>同一代机柜里，光是装多少普通 DRAM 就能让内存占比差 8 个百分点。不同机构口径差得更多：同一家 5 月的报告把 GB300 只算 9%、Vera Rubin 算 26%；另一家把 HBM 和 LPDDR 一起算，给出约 27% 和 31%。时间和范围不同，但方向一致——下一代内存占比明显更高。</p>
+  <div class="limit"><strong>为什么用 B200 而不是 GB300 算：</strong>公开资料里只有 B200 有可引用的成本拆解和单芯片价格；B300 多数随整机或整柜销售。B200 和 B300 同为 Blackwell 世代、同为 4NP、同为两颗 reticle-limit 裸晶，晶圆层面相近。最大差异是 B200 的 192 GB / 8 层升到 B300 的 288 GB / 12 层，新增部分主要流向内存厂。</div>
+  <h3>该盯什么</h3>
+  <ul>
+    <li>普通 DRAM 价格是否先转向——原作者把这看作这波行情最先出现的 downturn 信号</li>
+    <li>新晶圆厂开始出片的时点</li>
+    <li>12 月美光财报与 Counterpoint 三季度份额、1 月三星和 SK 海力士电话会、2 月 NVIDIA 财报</li>
+  </ul>
+  <p class="src">来源：Samsung、SK hynix、Micron 公告，TrendForce、Epoch AI、Hot Chips，ServeTheHome。原文：<a href="https://learninvest.co/ai-chain/20261118-ep04">learninvest.co/ai-chain/20261118-ep04</a></p>
+</section>
+
+<section id="ep5">
+  <div class="kicker">第 05 站 · 2026/11/19</div>
+  <h2>先进封装：卡住的那一环</h2>
+  <p class="small">上万条连接把芯片和内存接起来 · 涉及 TSMC、日月光、Amkor</p>
+  <div class="cards">
+    <div class="card"><strong>卡在哪：</strong>一颗 AI 芯片要通过数万个接触点连到 8 个 HBM 堆栈，这一步主要由 TSMC 的 CoWoS 完成。从 Blackwell 起改用 CoWoS-L，只在芯片和内存相接的地方放小硅桥。</div>
+    <div class="card"><strong>值多少钱：</strong>一片 CoWoS 晶圆约一万美元出头，摊到每颗 GPU 只有售价的约 2%；TSMC 的 CoWoS 年收入约 100 亿美元出头。</div>
+    <div class="card"><strong>缺多久：</strong>产能 2026、2027 仍在猛增，缺口预计收窄，但供应链消息说价格还在涨。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>2023 年 9 月，TSMC 董事长刘德音说缺的不是 AI 芯片，是 CoWoS 产能。分析师估计 TSMC 的年产能从 2023 年 14.4 万片增到 2026 年 127.5 万片，接近九倍。产能涨了九倍还被叫做最大瓶颈，这一站算的就是它。</p>
+  <p>普通的电路板接不了那么密的点。早期 HBM2 每个堆栈下方约 3,990 个微凸点，间距 55 µm；近年的 HBM 约 40 µm。而普通主板走线间距是几百 µm 到 1 mm。所以在芯片和主板之间要垫一层"转接板"，行业叫 interposer：上面的细密接点对齐芯片和 HBM，下面的粗疏接点对齐载板。</p>
+  <div class="q"><strong>问：CoWoS、CoWoS-L、CoWoS-S 有什么区别？</strong><br>名字是 Chip-on-Wafer-on-Substrate 的缩写，描述工序顺序：先把裸晶和 HBM 贴到 interposer 晶圆上（CoW），切开来再把每片贴到载板上（oS）。S 是整片硅，布线最细但上限约 3.3 个 reticle；R 只用有机重布线层，便宜但线粗；L 是混合，主体用有机材料，只在芯片和内存交界处嵌小硅桥，能做到 5.5 个 reticle 以上。从 Blackwell 起 NVIDIA 全部用 L；Google 的 TPU 和联发科的项目 2027 年还大量用 S。</div>
+  <p>TSMC 的路线图：CoWoS-L 2024 年 3.5 个 reticle，2026 年 5.5 个且良率 98% 以上，下一步 9.5，2028 年 14，再往后是整片晶圆大小的系统（SoW-X），约 40 个 reticle。能装的 HBM 堆栈也从 8、12 增到 20 以上。</p>
+  <h3>算账</h3>
+  <p>TSMC 不公布 CoWoS 报价。一家分析师的模型假设 2025 年约 10,000 美元/片、2026 年 11,000、2027 年起 12,100；供应链报道也在 10,000 美元上下，接近 7nm 晶圆的水平。一片能做多少个封装？分析师对 B300 给 14 个；原作者按几何排布算上限约 16 个。</p>
+  <div class="oneline">每颗 GPU 的 CoWoS 成本 = 11,000 ÷（14～16 × 98%）≈ 700～800 美元，占 3～4 万美元售价的 1.8%～2.7%。</div>
+  <p>一台 GB300 用 4.6～5.2 片 CoWoS，约 5～6 万美元，占 400 万美元机柜的 1.3%～1.4%。</p>
+  <div class="limit"><strong>局限：</strong>晶圆价是分析师假设，不是 TSMC 报价；B300 售价未公开，用 B200 代替；只算 TSMC 的 CoWoS，不含封测厂后段、测试与载板；封装报废损失另计（Epoch AI 给 B200 约 1,000 美元/颗）。98% 的良率看着高，但封装失败时两颗裸晶和 8 个 HBM 堆栈一起报废，每个百分点都很贵。</div>
+  <table>
+    <tr><th>项目</th><th>数值</th><th>口径</th></tr>
+    <tr><td>TSMC CoWoS 出货量 2026</td><td class="num">约 119.7 万片</td><td>分析师估算</td></tr>
+    <tr><td>TSMC CoWoS 年收入 2026</td><td class="num">约 130 亿美元（上限）</td><td>出货量含 WMCM，偏高</td></tr>
+    <tr><td>占 TSMC 营收</td><td class="num">约 7%（上限）</td><td>公司全年营收约 1,870 亿美元</td></tr>
+    <tr><td>NVIDIA 占 CoWoS</td><td class="num">约 55%～57%</td><td>另一家机构算全球需求 2026 年约 56%</td></tr>
+    <tr><td>Google TPU 占 CoWoS</td><td class="num">2025 约 14% → 2027 约 26%</td><td>分析师估算</td></tr>
+  </table>
+  <h3>该盯什么</h3>
+  <ul>
+    <li>客户有没有把最大的封装挪给别人——这是"这一站撑得住"的反面证据</li>
+    <li>2027 年下半年起找转向信号；TSMC 1 月电话会、日月光与 Amkor 2 月财报</li>
+  </ul>
+  <p class="src">来源：TSMC 技术论坛、TrendForce、分析师估算，LearnInvest 估算。原文：<a href="https://learninvest.co/ai-chain/20261119-ep05">learninvest.co/ai-chain/20261119-ep05</a></p>
+</section>
+
+<section id="ep6">
+  <div class="kicker">第 06 站 · 2026/11/23</div>
+  <h2>载板：又缺了，这次会不会过剩</h2>
+  <p class="small">芯片底下那栋二十层楼 · 涉及味之素、日东纺、Ibiden、欣兴</p>
+  <div class="cards">
+    <div class="card"><strong>缺货是真的：</strong>日东纺上半年营业利润同比 +72%，年内第二次上调全年预测，说 AI 芯片用的特种玻纤布缺货、产线满负荷。</div>
+    <div class="card"><strong>股价在问另一件事：</strong>11 月 16 日日东纺股价较 5 月高点低 60%；欣兴 10 月营收 189.86 亿新台币、同比 +67.6% 创纪录，股价却较 10 月高点跌超 40%。市场担心的是 2027、2028 新产能会不会重演 2023 年的过剩。</div>
+    <div class="card"><strong>钱很小，卡得很死：</strong>一片 GPU 载板约 100 美元，占 400 万美元机柜的 0.28%，交期却从正常约 12 周拉到 48～56 周。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>最高级的载板有约 20 层线路，每两层之间夹一张绝缘膜，叫 ABF（味之素 buildup film）。它要绝缘、受热几乎不膨胀、还要能被激光打孔并直接镀铜。味之素在这张膜上的份额超过 95%，最接近的对手积水化学只有低个位数。</p>
+  <div class="q"><strong>问：味之素不是做味精的吗？</strong><br>是。它从 1970 年代把做味精的化学用到树脂上，1996 年一家 CPU 厂找它做绝缘膜，1999 年被一家大厂首次采用。今天几乎所有高端 CPU 和 GPU 的载板都用它的膜。</div>
+  <p>载板越做越大。分析师估计 GPU 载板面积从 Hopper 约 3,200 mm² 到 Blackwell 约 5,900、Rubin 约 8,050 mm²；Ibiden 的路线图是 2026 年边长 90 mm、2028 年 110 mm、2030 年起 130 mm。但有机载板边长超过约 120 mm 就很难保持平整。所以中间那层 core 要掺进热膨胀系数极低的特种玻纤布，行业叫 T-glass：普通 E-glass 是 5.6 ppm/°C，T-glass 是 2.8。TrendForce 估计日东纺占 T-glass 约 90%，新产能最早 2027 年中才到。</p>
+  <h3>算账</h3>
+  <table>
+    <tr><th>项目</th><th>数值</th><th>口径</th></tr>
+    <tr><td>单片 GPU 载板（Blackwell）</td><td class="num">约 100 美元</td><td>分析师估算；Rubin 约 200 美元</td></tr>
+    <tr><td>一台 GB300 的 ABF 载板</td><td class="num">约 11,200 美元</td><td>Vera Rubin 约 20,300，+82%</td></tr>
+    <tr><td>占机柜价格</td><td class="num">约 0.28%</td><td>下一代约 0.26%</td></tr>
+    <tr><td>ABF 膜涨价</td><td class="num">约 30%</td><td>味之素 5 月通知，三季度生效</td></tr>
+    <tr><td>成品载板相应涨价</td><td class="num">约 3%～6%</td><td>行业估计</td></tr>
+    <tr><td>全球 ABF 载板产值 2025</td><td class="num">约 77.2 亿美元</td><td>TPCA / 工研院，同比 +18.6%</td></tr>
+    <tr><td>台厂份额</td><td class="num">41.3%</td><td>按公司总部所在地统计</td></tr>
+  </table>
+  <p>一台柜里不只有 GPU 坐在 ABF 载板上，CPU、交换芯片、网络芯片也坐。72 颗 GPU 的载板约 7,200 美元，剩下约 4,000 美元是其他芯片的。</p>
+  <p>10 月 21 日，NVIDIA 宣布与 Ibiden、三星电机、欣兴达成协议，三家合计载板产能在三年内提升到 2.5 倍，并给 Ibiden 一笔"数十亿美元"的产能预留预付款。注意是三家合计，不是每家。</p>
+  <div class="limit"><strong>这集的关键张力：</strong>短缺和利润是真实的，但股价问的是更远的事——新产能是否又在 2027、2028 年造成过剩。原作者把这段写进 Pro 全文（"上一轮周期里，载板股的高点和低点分别落在营收周期的哪个月"），公开预览里只能看到问题、看不到答案。</div>
+  <h3>该盯什么</h3>
+  <ul>
+    <li>载板厂和材料厂今年把多少营收投进扩产</li>
+    <li>2.5 倍产能换成越来越大的 GPU 载板后，到底够不够</li>
+    <li>三种 2027 情景下最先出现的信号，以及台系载板厂和玻纤布厂各在哪个位置</li>
+  </ul>
+  <p class="src">来源：Nittobo、欣兴、Ibiden、味之素公开资料，TPCA、工研院、TrendForce、Tom's Hardware、Digitimes。原文：<a href="https://learninvest.co/ai-chain/20261123-ep06">learninvest.co/ai-chain/20261123-ep06</a></p>
+</section>
+
+<section id="ep7">
+  <div class="kicker">第 07 站 · 2026/11/24</div>
+  <h2>铜与网络：柜内用铜，柜外用光</h2>
+  <p class="small">为什么柜子背后没有光纤 · 涉及 Amphenol、Innolight、Eoptolink</p>
+  <div class="cards">
+    <div class="card"><strong>为什么是铜：</strong>铜缆本身不耗电，但信号每走一米功率掉到约十分之一，所以只适合柜内几米；光模块两端都要有收发器，既费钱又费电。</div>
+    <div class="card"><strong>替代方案：</strong>有源电缆（AEC）在接头里放芯片把失真的信号重整，可到约 7 米；1.6T 速率下批发价约 225 美元，而 EML 激光光模块约 700 美元，CPO 约 150 美元/端口。</div>
+    <div class="card"><strong>这一站多大：</strong>AI 网络市场 2027 年约 2,800 亿美元，交换机、光模块、网卡拿走近九成；NVIDIA 单季网络收入已超 210 亿美元。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>如果这台柜子的 NVLink 用光，约 1,300 个光模块会多耗约 20 千瓦。这就是柜内用铜的直接原因。</p>
+  <p>光模块还有一个可靠性问题：2025 年 Cisco 光部门负责人说，他们测了 20 款 100G 和 400G 光模块，没有一款通过压力测试。同步训练时只要一条连接闪一下，整组 GPU 都得停下来等。</p>
+  <div class="q"><strong>问：光模块里有什么？</strong><br>激光器、把电信号变成光的调制器、接收光的光探测器、以及把信号整形的 DSP 芯片。一家机构对 800G 光模块的成本拆解：DSP 约 30%，激光芯片略高于 20%，剩下是光学、电路板和外壳。所以除了模块厂，卖 DSP 的 Broadcom、Marvell 和激光厂在这一站也分到钱。</div>
+  <p>柜内的 8% 还不包括柜外的网络。每颗 GPU 有一张 800G 网卡连到柜外交换机，交换机再往上连两层，每段都要光模块。</p>
+  <h3>算账</h3>
+  <div class="oneline">一家机构估 2026 年每颗 AI 芯片平均配 6.1 个光模块（2024 年 2.9、2025 年 4.5）；800G 均价约 395 美元 → 每颗 GPU 约 2,400 美元；72 颗约 17 万～32 万美元，占 400 万美元机柜的 4%～8%。</div>
+  <p>加上柜内约 32 万美元的网络成本，两个数字来自不同机构、区间可能重叠，只看数量级：网络约占一台机柜价格的 10%。</p>
+  <table>
+    <tr><th>NVIDIA 网络收入</th><th>金额</th><th>同比</th></tr>
+    <tr><td>2026 财年 Q1（2025/2–4）</td><td class="num">49.6 亿美元</td><td>—</td></tr>
+    <tr><td>2026 财年全年</td><td class="num">313.8 亿美元</td><td class="num">+142%</td></tr>
+    <tr><td>2027 财年 Q1</td><td class="num">148 亿美元</td><td class="num">+199%</td></tr>
+    <tr><td>2027 财年 Q3</td><td class="num">超 210 亿美元</td><td class="num">约为上年同期 2.5 倍</td></tr>
+  </table>
+  <p>TrendForce 估计 AI 网络与互连市场从 2024 年约 379 亿美元增到 2027 年约 2,798 亿美元。2027 年的结构：交换机约 38%、可插拔光模块约 30%、网卡和 DPU 约 20%、各类线缆约 5%。原作者提醒：TrendForce 的范围是否包含柜内 NVLink 铜缆没有说明，柜内铜缆目前只有一家机构给过整机柜估算。</p>
+  <div class="limit">6.1 个光模块是所有 AI 芯片的平均值，包含交换机之间的光模块；这里只算光模块，不含交换机、网卡和光纤。以上均为估算，只看数量级。</div>
+  <p class="src">来源：Credo、Cisco、NVIDIA 财报与电话会、TrendForce、Astera Labs、分析师估算。原文：<a href="https://learninvest.co/ai-chain/20261124-ep07">learninvest.co/ai-chain/20261124-ep07</a></p>
+</section>
+
+<section id="ep8">
+  <div class="kicker">第 08 站 · 2026/11/25</div>
+  <h2>自研芯片：大客户就是对手</h2>
+  <p class="small">为什么云巨头要自己做芯片 · 涉及 Broadcom、Marvell、Alchip、GUC</p>
+  <div class="cards">
+    <div class="card"><strong>背景：</strong>上季度 NVIDIA 数据中心收入约 56% 来自云巨头，而其中好几家也自己设计芯片。</div>
+    <div class="card"><strong>差距：</strong>Ironwood TPU 对 B300，算力与内存带宽差在 10% 以内，但 GPU 内存容量多 40%～50%，还支持 FP4 低精度。</div>
+    <div class="card"><strong>钱的去向：</strong>买 GPU，每 100 美元约 75 美元是 NVIDIA 毛利；自己做芯片，省下的是其中一部分，改付给设计伙伴和自己的团队。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>11 月 17 日，Anthropic 向 SEC 提交 IPO 注册声明第三次修订，11 月 19 日在纳斯达克上市（代码 ANT）。文件里有一份五年算力设备租约，主要建立在 TPU 上，出租方是 Broadcom，总租金约 1,612 亿美元，不含利息。同一份文件里，它还承诺到 2033 年至少在 Google Cloud 花 1,213 亿美元，另有一份通过 SpaceXAI 使用 NVIDIA 算力、上限约 1,205 亿美元的合同。</p>
+  <p>TPU 是 Google 为自己设计的 AI 芯片，Broadcom 是共同设计方。十年前它只在 Google 自家机房跑，现在设计它的人把算力租给别的 AI 公司。</p>
+  <h3>算账</h3>
+  <table>
+    <tr><th>指标（单芯片）</th><th>Google Ironwood TPU</th><th>NVIDIA B300</th></tr>
+    <tr><td>峰值算力 FP8</td><td class="num">4,614 TFLOPS</td><td class="num">约 5,000 TFLOPS</td></tr>
+    <tr><td>内存带宽</td><td class="num">7.37 TB/s</td><td class="num">8 TB/s</td></tr>
+    <tr><td>内存容量</td><td class="num">192 GB</td><td class="num">288 GB</td></tr>
+    <tr><td>低精度</td><td>最高 FP8</td><td class="num">FP4 达 15 PFLOPS</td></tr>
+    <tr><td>片间带宽</td><td class="num">1.2 TB/s</td><td class="num">1.8 TB/s</td></tr>
+    <tr><td>单芯片功耗</td><td>未公布</td><td class="num">最高 1,400 W</td></tr>
+  </table>
+  <div class="q"><strong>问：NVIDIA 不是说 FP8 有 10 PFLOPS 吗？</strong><br>那是"稀疏"数字，只有在每 4 个模型参数里固定 2 个为零、硬件可以跳过时才能达到。要跟 Google 的数字可比，得用非稀疏的 5 PFLOPS。</div>
+  <p>NVIDIA 上季度营收 1,158 亿美元，其中数据中心 1,076 亿，毛利率 74.8%，本季指引 71%～72%。按 CFO 的书面说明，云巨头类别约占数据中心收入 601 亿美元，即 56%。</p>
+  <p>Google 一边自研一边继续买：Q3 Google Cloud 收入 307 亿美元、同比 +103%，公司说 TPU 系统销售是重要贡献，接近 100 家客户在用 TPU；同时 Google 发言人 2025 年 11 月说 TPU 和 NVIDIA GPU 的需求都在加速，会同时支持两者。分析师估计第八代 TPU 的两颗芯片分别与 Broadcom 和联发科设计；联发科 9 月开始出货首款数据中心 AI 加速器，CEO 蔡力行说这类收入四季度约 25 亿美元。</p>
+  <div class="limit">原作者把最关键的账放进了 Pro 全文：TPU 每 token 成本究竟比 GPU 低多少、为什么两份测试结论相反、一颗芯片的钱里 Broadcom、台系设计服务公司和 TSMC 各拿多少。公开预览里只能看到"每 100 美元约 75 美元是 NVIDIA 毛利"这个起点。</div>
+  <p class="src">来源：Anthropic S-1/A、Alphabet 财报与电话会、Google Cloud 文档与博客、NVIDIA 财报、NVIDIA 技术博客、The Register。原文：<a href="https://learninvest.co/ai-chain/20261125-ep08">learninvest.co/ai-chain/20261125-ep08</a></p>
+</section>
+
+<section id="ep9">
+  <div class="kicker">第 09 站 · 2026/11/26</div>
+  <h2>液冷接头：没漏水，芯片为什么变慢</h2>
+  <p class="small">冷板、接头与滑轨 · 涉及 AVC、King Slide；预告中另提 Auras、Nan Juen、Delta、Jentech、鸿海</p>
+  <div class="cards">
+    <div class="card"><strong>视频的切入点：</strong>从一个变慢的托盘讲起——没有漏水，也没有报警。可能的原因之一：托盘背后的水接头没有插到底。</div>
+    <div class="card"><strong>拆开看：</strong>冷板、柜后的水管、快插接头，以及做冷板、接头和滑轨的台系公司。视频约 3 分钟，列出 9 家公司。</div>
+    <div class="card"><strong>文章补的账：</strong>快插接头的阀门怎么工作、没插到底会漏掉多少水、一台柜的液冷值多少钱、钱在往哪移、为什么毛利率差那么多。</div>
+  </div>
+  <h3>这一站在讲什么</h3>
+  <p>这一集公开预览的文字很少，主要是视频的配套说明。原作者明确列出了视频的叙事顺序：先列 9 家公司，再走一遍"接头没插到底"这个可能原因，接着拆冷板、水管和快插接头，然后看台系厂商，最后点出这一集没有详细展开的 5 家公司——Auras、Nan Juen、Delta、Jentech 和鸿海，各自做什么放在第 8 节。</p>
+  <p>这一段之所以值得单独做一集，是因为液冷是机柜里"看起来最不起眼、但出错最难查"的部分。前面第 1 站说过，一台柜满载 130～140 kW，每颗芯片上盖一块冷板，靠水把热带走。接头没插到底不会触发漏水报警，但流量不足，芯片就降速——这正是视频开场那个场景。</p>
+  <div class="note">第 9 集是这套系列里公开文字最少的一集：核心内容在 3D 视频和 Pro 全文里，网页预览只开放了开头。这一章因此以结构说明为主，没有强行补写数据。</div>
+  <p class="src">原文：<a href="https://learninvest.co/ai-chain/20261126-ep09">learninvest.co/ai-chain/20261126-ep09</a></p>
+</section>
+
+<section id="ep10">
+  <div class="kicker">第 10 站 · 尚未上线</div>
+  <h2>热：热和水最后去哪</h2>
+  <p class="small">官方标题 Heat · 官方副标题 Where does the heat go, and the water? · 涉及 Vertiv、Delta、Trane</p>
+  <p>这一站接在第 9 站之后。第 9 站讲水怎么把芯片的热带走，这一站问带走之后怎么办——热排放到哪里、水怎么循环、机房外的散热系统由谁提供。</p>
+  <p>官方页面目前只标记 Coming soon，没有正文、数据或视频。这里只保留已公布的信息，不做推测。</p>
+</section>
+
+<section id="ep11">
+  <div class="kicker">第 11 站 · 尚未上线</div>
+  <h2>供电：喂一台机柜，电流为什么降</h2>
+  <p class="small">官方标题 Power · 官方副标题 Feeding one rack: why does current fall · 涉及 Delta、Lite-On、Infineon</p>
+  <p>第 1 站提到一台 GB300 满载约 130～140 kW，供电架和铜排把电送到每个托盘。这一站要拆的就是这段：从机房的电源一路到芯片，电压怎么变、电流为什么在过程中下降、哪些公司在做这些环节。</p>
+  <p>官方页面目前只标记 Coming soon，没有正文、数据或视频。</p>
+</section>
+
+<section id="ep12">
+  <div class="kicker">第 12 站 · 尚未上线</div>
+  <h2>电网：芯片买了，为什么插不上电</h2>
+  <p class="small">官方标题 The Grid · 官方副标题 Chips bought, so why can't they plug in · 涉及 Siemens Energy、Hitachi Energy、Fortune Electric</p>
+  <p>这是全系列的终点，也是第 1 站那个 Harwood 小镇故事的归宿：芯片訂單都在，机柜也在出貨，但机房等不到电、变压器排不上队、地方许可过不了。第 1 站说过，约 40% 的美国规划产能落在主张暂停新建数据中心的州，约七成美国人反对家附近建 AI 数据中心。</p>
+  <p>官方页面目前只标记 Coming soon，没有正文、数据或视频。等上线后，这一章应当把"时间账"补完。</p>
+</section>
+
+<section id="appendix-a">
+  <div class="kicker">附录 A</div>
+  <h2>贯穿全书的三本账</h2>
+  <p>原作者在第 1 站给出这个框架，后面每一站都在往里填数。读书时带着这三本账，十二站的顺序就不再是零散的产业知识。</p>
+  <table>
+    <tr><th>账本</th><th>问什么</th><th>关键数字（截至 2026/11）</th></tr>
+    <tr><td><strong>钱账</strong></td><td>谁付钱、还能付多久；每一层拿走多少</td><td>一台 400 万美元机柜：NVIDIA 毛利约 171 万，组装厂约 10.8 万；四大云厂 Q3 自由现金流 −264 亿；表外租约约 1.3 万亿</td></tr>
+    <tr><td><strong>量账</strong></td><td>每月出多少柜，谁的收入跟着涨</td><td>10 月全球 GB 系列约 7,500 柜，环比 +16%；80% 以上由鸿海、广达、纬颖完成</td></tr>
+    <tr><td><strong>时间账</strong></td><td>机房、电力、许可能不能按时到位</td><td>ABF 载板交期 48～56 周（正常约 12 周）；约 40% 美国规划产能在主张暂停新建的州</td></tr>
+  </table>
+  <p>这三本账也解释了全书最重要的那个反差：钱高度集中在芯片（NVIDIA 每颗 B200 毛利约 29,000 美元），量和人工集中在台系的组装、供电、散热和板材，而时间表握在电力和地方许可手里。哪一环先松动，整条链的利润分布就会变。</p>
+</section>
+
+<section id="appendix-b">
+  <div class="kicker">附录 B</div>
+  <h2>口径与局限：读这类数字的方式</h2>
+  <p>这本书里的数字大致分三类，混着读会得出错误结论。原作者在方法论页和每一章的"假设与局限"里反复强调这一点，这里归纳成几条规则。</p>
+  <ol>
+    <li><strong>来源有层级。</strong>官方统计、央行、监管、交易所、公司财报和原始数据集是第一层；有编辑责任的专业媒体和产业研究是第二层；市场评论和公开讨论只用来发现问题或视角，关键数字必须回到可验证证据。</li>
+    <li><strong>三种日期不要混。</strong>发布日期（首次公开）、最后更新（内容或方法发生实质变化）、数据截止日（用了哪个市场或统计期间）是三件事。行情页还会有时延，原作者用"Stale 07:30 · 11h ago"这类标记明确显示。</li>
+    <li><strong>单位和分母要对齐。</strong>百分比和百分点、同比和环比、名义和实际、晶圆和 bit 数——不同口径的数字放在一起会得出相反结论。第 4 站里 HBM 占 DRAM 晶圆 45%、却只占 bit 数 17%，就是典型例子。</li>
+    <li><strong>估算要标出来。</strong>凡是"[LearnInvest estimate]"、分析师模型、按几何排布推算的数字，本书都写了来源和口径。比如 2.7% 的组装毛利率、20 亿美元设备换算、11,000 美元的 CoWoS 晶圆价，都不是公司披露值。</li>
+    <li><strong>相关不等于因果。</strong>原作者明确写：证据如果没有确立因果，就描述关系或可能机制，不把巧合当证明。</li>
+    <li><strong>事实和解读分开。</strong>厂商自己说的话归厂商，机构的估算归机构，作者自己的判断标"我们的解读"。第 4 站关于薄膜和树脂谁更好，就是这种写法的例子。</li>
+  </ol>
+  <div class="note">这套系列明确定位为教育内容：不构成投资建议，不提供个性化买卖指令，作者不是持牌投资顾问。本书沿用这一定位，所有内容仅供个人学习。</div>
+</section>
+
+<section id="appendix-c">
+  <div class="kicker">附录 C</div>
+  <h2>公司索引：谁在哪一站</h2>
+  <table>
+    <tr><th>公司</th><th>出现的站</th><th>角色</th></tr>
+    <tr><td>NVIDIA</td><td>01, 02, 04, 06, 08</td><td>整柜与 GPU 的核心卖方；毛利集中处</td></tr>
+    <tr><td>TSMC（2330）</td><td>02, 05, 06, 08</td><td>晶圆代工；CoWoS 封装；HBM4 base die</td></tr>
+    <tr><td>ASML</td><td>02</td><td>曝光机；High-NA 与大光罩路线</td></tr>
+    <tr><td>鸿海 / 广达 / 纬颖 / Wiwynn</td><td>01</td><td>整柜组装，10 月占全球出货 80% 以上</td></tr>
+    <tr><td>Lam Research / 东京电子 / 应用材料</td><td>03</td><td>TSV 刻蚀、沉积、电镀等设备</td></tr>
+    <tr><td>Disco / 东京精机</td><td>03</td><td>背面研磨</td></tr>
+    <tr><td>KLA / Camtek / Onto / Teradyne</td><td>02, 03</td><td>检测与测试</td></tr>
+    <tr><td>SK 海力士 / 三星 / 美光</td><td>04</td><td>HBM 三大厂；填缝工艺与份额之争</td></tr>
+    <tr><td>日月光（ASE）/ Amkor</td><td>05</td><td>封装厂后段与测试</td></tr>
+    <tr><td>味之素 / 日东纺 / Ibiden / 欣兴</td><td>06</td><td>ABF 膜、T-glass 玻纤布、载板</td></tr>
+    <tr><td>Amphenol / Innolight / Eoptolink</td><td>07</td><td>连接器与光模块</td></tr>
+    <tr><td>Broadcom / Marvell / 联发科 / Alchip / GUC</td><td>07, 08</td><td>DSP、交换芯片、自研芯片设计服务</td></tr>
+    <tr><td>AVC / King Slide</td><td>09</td><td>冷板、接头、滑轨</td></tr>
+    <tr><td>Vertiv / Delta / Trane</td><td>10（预告）</td><td>散热系统</td></tr>
+    <tr><td>Delta / Lite-On / Infineon</td><td>11（预告）</td><td>供电</td></tr>
+    <tr><td>Siemens Energy / Hitachi Energy /  Fortune Electric</td><td>12（预告）</td><td>电网与变压器</td></tr>
+  </table>
+  <p class="small">注：原站的产业地图明确写着"只列各家做哪一块，不构成投资建议；商标属原所有人"。这份索引沿用同一原则。</p>
+</section>
+
+<footer>
+  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 11 月 27 日。</p>
+  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。已上线 9 集，第 10–12 集按官方公布的标题与副标题写成预告，未上线内容不做推测。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

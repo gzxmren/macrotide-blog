@@ -71,6 +71,9 @@ li { margin-bottom: 8px; }
 .map b { color: var(--accent); margin-right: 8px; }
 .map .future { opacity: .55; }
 .src { font-size: 12px; color: #8b8880; margin-top: 8px; }
+figure { margin: 24px 0; }
+figure svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 footer { max-width: 760px; margin: 60px auto 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 a { color: var(--blue); }
 @media (max-width: 900px) {
@@ -150,6 +153,58 @@ a { color: var(--blue); }
   <div class="kicker">导读</div>
   <h2>十二站地图</h2>
   <p>原作者借用黄仁勋的"五层蛋糕"说法：最底下是能源，往上是芯片，再往上是基础设施（机房和机柜），然后是模型和应用。这套系列拆的是底下三层，它自己叫"硬件账本"。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="十二站拆解路径示意图">
+    <title>从一台机柜出发的两个拆解方向</title>
+    <rect x="278" y="18" width="164" height="76" rx="8" fill="#f6ece8" stroke="#8c3a2e" stroke-width="1.5"/>
+    <text x="360" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#8c3a2e">一台 GB300 机柜</text>
+    <text x="360" y="61" text-anchor="middle" font-size="11" fill="#6f6d64">72 GPU · 130–140 kW</text>
+    <text x="360" y="80" text-anchor="middle" font-size="11" fill="#6f6d64">约 400 万美元</text>
+
+    <path d="M278 56 L150 56 L150 96" fill="none" stroke="#2c5a7a" stroke-width="1.8" marker-end="url(#ar)"/>
+    <path d="M442 56 L570 56 L570 96" fill="none" stroke="#3d6b47" stroke-width="1.8" marker-end="url(#ar)"/>
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <text x="150" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">第一程 · 往里钻到芯片</text>
+    <text x="570" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#3d6b47">第二程 · 往外走到电网</text>
+
+    <g font-size="11.5" fill="#23231f">
+      <rect x="34" y="124" width="232" height="34" rx="6" fill="#eaf0f4" stroke="#c5d5e0"/>
+      <text x="46" y="145" font-weight="600" fill="#2c5a7a">01</text><text x="76" y="145">整柜 · 72 GPU 怎么连成一体</text>
+      <rect x="34" y="164" width="232" height="34" rx="6" fill="#eaf0f4" stroke="#c5d5e0"/>
+      <text x="46" y="185" font-weight="600" fill="#2c5a7a">02</text><text x="76" y="185">芯片 · 两颗裸晶拼一颗</text>
+      <rect x="34" y="204" width="232" height="34" rx="6" fill="#eaf0f4" stroke="#c5d5e0"/>
+      <text x="46" y="225" font-weight="600" fill="#2c5a7a">03</text><text x="76" y="225">钻穿 HBM · 12 层打几千个孔</text>
+      <rect x="34" y="244" width="232" height="34" rx="6" fill="#eaf0f4" stroke="#c5d5e0"/>
+      <text x="46" y="265" font-weight="600" fill="#2c5a7a">04</text><text x="76" y="265">填满 HBM · 7 微米的缝</text>
+      <rect x="34" y="284" width="232" height="34" rx="6" fill="#eaf0f4" stroke="#c5d5e0"/>
+      <text x="46" y="305" font-weight="600" fill="#2c5a7a">05</text><text x="76" y="305">先进封装 · 上万条连接</text>
+      <rect x="34" y="324" width="232" height="34" rx="6" fill="#eaf0f4" stroke="#c5d5e0"/>
+      <text x="46" y="345" font-weight="600" fill="#2c5a7a">06</text><text x="76" y="345">载板 · 二十层楼的地基</text>
+
+      <rect x="454" y="124" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
+      <text x="466" y="145" font-weight="600" fill="#3d6b47">07</text><text x="496" y="145">铜与网络 · 柜内铜柜外光</text>
+      <rect x="454" y="164" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
+      <text x="466" y="185" font-weight="600" fill="#3d6b47">08</text><text x="496" y="185">自研芯片 · 客户即对手</text>
+      <rect x="454" y="204" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
+      <text x="466" y="225" font-weight="600" fill="#3d6b47">09</text><text x="496" y="225">液冷接头 · 水怎么降温</text>
+      <rect x="454" y="244" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
+      <text x="466" y="265" font-weight="600" fill="#9b988e">10</text><text x="496" y="265" fill="#9b988e">热 · 尚未上线</text>
+      <rect x="454" y="284" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
+      <text x="466" y="305" font-weight="600" fill="#9b988e">11</text><text x="496" y="305" fill="#9b988e">供电 · 尚未上线</text>
+      <rect x="454" y="324" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
+      <text x="466" y="345" font-weight="600" fill="#9b988e">12</text><text x="496" y="345" fill="#9b988e">电网 · 尚未上线</text>
+    </g>
+    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">虚线框为尚未上线的三集</text>
+  </svg>
+  <figcaption>图 0 · 十二站拆解路径。一台机柜是起点，向芯片方向钻六层，向电网方向走六站。整理绘制。</figcaption>
+  </figure>
+
   <div class="map">
     <div><b>01</b> 整柜 · 为什么把 72 颗 GPU 锁进一个柜子</div>
     <div><b>02</b> 芯片 · 为什么顶级 GPU 是两颗裸晶拼的</div>
@@ -182,6 +237,62 @@ a { color: var(--blue); }
   <p>但 Harwood 是例外。机柜订单还在，出货还在加速。真正卡住的是三件事：买家怎么付钱、机房的电从哪来、以及越来越多不想家门口有机房的居民。</p>
   <p>一台 GB300 NVL72 里有什么？18 个计算托盘，每个 4 颗 GPU 加 2 颗 Grace CPU，合计 72 GPU、36 CPU；9 个 NVLink 交换托盘，让 72 颗 GPU 像一颗大芯片那样交换数据；供电架和铜排，满载约 130–140 kW；还有液冷管路，每颗芯片上盖一块冷板。柜子背后用约 5000 根铜缆把 72 颗 GPU 连成一体——这种连接只在同一个柜子里存在。</p>
   <p>所以采购单位从"一台服务器"变成了"一整柜"。Counterpoint 估计今年 NVIDIA 的 AI 服务器超过 70% 以整柜形式出货。组装厂的活也变了：从一台台装服务器，变成装整柜、接水电、测试完再出货。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GB300 机柜结构示意图">
+    <title>一台 GB300 NVL72 机柜的内部结构</title>
+    <rect x="120" y="20" width="300" height="300" rx="10" fill="#fff" stroke="#23231f" stroke-width="2"/>
+    <rect x="132" y="32" width="276" height="22" rx="4" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="270" y="47" text-anchor="middle" font-size="11" fill="#2c5a7a">NVLink 交换托盘 × 9</text>
+    <g fill="#f6ece8" stroke="#8c3a2e">
+      <rect x="132" y="62" width="276" height="20" rx="3"/>
+      <rect x="132" y="86" width="276" height="20" rx="3"/>
+      <rect x="132" y="110" width="276" height="20" rx="3"/>
+      <rect x="132" y="134" width="276" height="20" rx="3"/>
+      <rect x="132" y="158" width="276" height="20" rx="3"/>
+      <rect x="132" y="182" width="276" height="20" rx="3"/>
+      <rect x="132" y="206" width="276" height="20" rx="3"/>
+      <rect x="132" y="230" width="276" height="20" rx="3"/>
+    </g>
+    <g font-size="10" fill="#8c3a2e" text-anchor="middle">
+      <text x="270" y="76">计算托盘 1 · 4 GPU + 2 CPU</text>
+      <text x="270" y="100">计算托盘 2</text>
+      <text x="270" y="124">计算托盘 3</text>
+      <text x="270" y="148">计算托盘 4</text>
+      <text x="270" y="172">计算托盘 5</text>
+      <text x="270" y="196">计算托盘 6</text>
+      <text x="270" y="220">计算托盘 7</text>
+      <text x="270" y="244">计算托盘 8（共 18 层，示意 8 层）</text>
+    </g>
+    <rect x="132" y="260" width="276" height="20" rx="4" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="270" y="274" text-anchor="middle" font-size="11" fill="#3d6b47">供电架 + 铜排 · 满载 130–140 kW</text>
+    <rect x="132" y="286" width="276" height="24" rx="4" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="270" y="302" text-anchor="middle" font-size="11" fill="#2c5a7a">液冷管路 · 每颗芯片一块冷板</text>
+
+    <path d="M408 100 L470 100" stroke="#8c3a2e" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
+    <text x="480" y="96" font-size="11.5" font-weight="600" fill="#8c3a2e">72 颗 GPU</text>
+    <text x="480" y="112" font-size="11" fill="#6f6d64">18 托盘 × 4 颗</text>
+
+    <path d="M408 160 L470 160" stroke="#2c5a7a" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
+    <text x="480" y="156" font-size="11.5" font-weight="600" fill="#2c5a7a">约 5000 根铜缆</text>
+    <text x="480" y="172" font-size="11" fill="#6f6d64">背板连接所有 GPU</text>
+
+    <path d="M408 270 L470 270" stroke="#3d6b47" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
+    <text x="480" y="266" font-size="11.5" font-weight="600" fill="#3d6b47">整柜采购</text>
+    <text x="480" y="282" font-size="11" fill="#6f6d64">不再一台台买服务器</text>
+
+    <defs>
+      <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="120" y="340" width="480" height="46" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="138" y="359" font-size="11" font-weight="600" fill="#23231f">一句话记住</text>
+    <text x="138" y="376" font-size="11.5" fill="#4a4841">钱集中在芯片，人工集中在组装，时间表握在电力手里。</text>
+  </svg>
+  <figcaption>图 1 · GB300 NVL72 机柜剖面示意。18 个计算托盘与 9 个交换托盘是主要结构，供电和液冷贯穿全柜。按原文数据整理绘制，非工程图纸。</figcaption>
+  </figure>
+
   <h3>算账</h3>
   <p>摩根士丹利拆过一台 GB300 的成本：NVIDIA 的 GPU 和相关部件约 57%，内存约 15%，网络约 8%，其余约 19%。NVIDIA 自己的财报显示上季度营收 962 亿美元，其中数据中心 890 亿，毛利率约 75%。</p>
   <table>
@@ -228,6 +339,46 @@ a { color: var(--blue); }
     <tr><td>NVIDIA / TSMC 毛利差距</td><td class="num">约 50 倍</td><td>售价 3–4 万美元下约 41–58 倍</td></tr>
   </table>
   <p>把每 100 美元售价拆开看：晶圆约拿 2.5 美元，NVIDIA 毛利约 83 美元。再放回整柜看，一台机架有 144 颗计算裸晶（72 GPU × 2），约需 3.7 片 4NP 晶圆，TSMC 在这台柜的 GPU 晶圆上毛利约 4 万美元；而整柜组装厂毛利用约 10.8 万美元、收入却是 400 万美元。两种生意完全不是一回事。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="曝光上限与双裸晶拼接示意图">
+    <title>为什么一颗 GPU 要由两颗裸晶拼成</title>
+    <text x="30" y="26" font-size="13" font-weight="600" fill="#23231f">曝光机一次只能印一个"邮票"大小</text>
+    <rect x="30" y="42" width="180" height="130" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+    <text x="120" y="62" text-anchor="middle" font-size="11" fill="#2c5a7a">reticle limit</text>
+    <rect x="60" y="76" width="120" height="78" rx="3" fill="#fff" stroke="#2c5a7a" stroke-width="1.5"/>
+    <text x="120" y="118" text-anchor="middle" font-size="11.5" fill="#23231f">26 × 33 mm</text>
+    <text x="120" y="136" text-anchor="middle" font-size="11.5" fill="#23231f">约 858 mm²</text>
+    <text x="120" y="188" text-anchor="middle" font-size="11" fill="#6f6d64">一颗 B200 裸晶约 800 mm²</text>
+
+    <text x="268" y="26" font-size="13" font-weight="600" fill="#23231f">所以把两颗拼起来</text>
+    <rect x="268" y="42" width="200" height="130" rx="8" fill="#f6ece8" stroke="#8c3a2e" stroke-width="1.5"/>
+    <rect x="286" y="76" width="76" height="78" rx="3" fill="#fff" stroke="#8c3a2e" stroke-width="1.5"/>
+    <rect x="374" y="76" width="76" height="78" rx="3" fill="#fff" stroke="#8c3a2e" stroke-width="1.5"/>
+    <path d="M362 115 L374 115" stroke="#8c3a2e" stroke-width="3"/>
+    <text x="368" y="106" text-anchor="middle" font-size="10" fill="#8c3a2e">10 TB/s</text>
+    <text x="368" y="188" text-anchor="middle" font-size="11" fill="#6f6d64">两颗裸晶 + 高速链路</text>
+
+    <text x="516" y="26" font-size="13" font-weight="600" fill="#23231f">每 100 美元售价怎么分</text>
+    <rect x="516" y="42" width="174" height="26" rx="4" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="528" y="59" font-size="11" fill="#2c5a7a">晶圆</text>
+    <text x="678" y="59" text-anchor="end" font-size="11" font-weight="600" fill="#2c5a7a">$2.5</text>
+    <rect x="516" y="76" width="174" height="26" rx="4" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="528" y="93" font-size="11" fill="#6f6d64">内存 · 封装 · 其他成本</text>
+    <text x="678" y="93" text-anchor="end" font-size="11" font-weight="600" fill="#6f6d64">约 $14</text>
+    <rect x="516" y="110" width="174" height="26" rx="4" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="528" y="127" font-size="11" fill="#8c3a2e">NVIDIA 毛利</text>
+    <text x="678" y="127" text-anchor="end" font-size="11" font-weight="600" fill="#8c3a2e">约 $83</text>
+    <text x="603" y="158" text-anchor="middle" font-size="11" fill="#6f6d64">晶圆只占售价 2.5%</text>
+    <text x="603" y="176" text-anchor="middle" font-size="11" fill="#6f6d64">NVIDIA / TSMC 毛利约 50 倍</text>
+
+    <rect x="30" y="214" width="660" height="60" rx="8" fill="#fff" stroke="#dedbd2"/>
+    <text x="46" y="235" font-size="11.5" font-weight="600" fill="#23231f">一片晶圆到一颗好裸晶</text>
+    <text x="46" y="255" font-size="11.5" fill="#4a4841">空白片 $100 → 加工后 $17,000 → 切约 65 颗 → 良率约 60% → 可用约 39 颗 → 每颗约 $436</text>
+    <text x="46" y="270" font-size="11" fill="#8b8880">数字为 Epoch AI 与 LearnInvest 估算，口径见正文</text>
+  </svg>
+  <figcaption>图 2 · 左：曝光面积上限逼出双裸晶设计。中：两颗裸晶用高速链路拼成一颗 GPU。右：每 100 美元售价的分配。</figcaption>
+  </figure>
   <div class="limit"><strong>局限：</strong>TSMC 4NP 的实际毛利率未公开，这里用公司整体 66% 代替；其他机构对加工后晶圆的估价在 16,000–21,000 美元之间，良率估计在 40%–70% 之间，每颗好裸晶的晶圆成本因此落在 350–810 美元。原文特别提醒：B300 随整机销售、没有公开成本拆解，所以仍用 B200 计算，两者晶圆层面相近，最大差异是内存（192 GB → 288 GB）。</div>
   <h3>该盯什么</h3>
   <ul>
@@ -252,6 +403,64 @@ a { color: var(--blue); }
   <p>打孔这件事很关键，但本身就是个小生意。设备厂真正赚到的是 HBM 引发的整轮内存扩产。</p>
   <p>打一个孔要走四步。刻蚀：机械钻头不够细，只能用气体一层层"咬"，而且气体会横向咬出个大肚子的废孔，解决办法是 Bosch 工艺——咬一点、在孔壁铺保护膜、只突破孔底、重复几百次。孔径只有 2–5 µm，比头发细十几倍。沉积：在孔壁铺绝缘层和阻挡层，防止铜漏电或渗进硅里。电镀：把铜填进去。研磨：把芯片背面磨薄，让铜柱尖露出来，像从背面砂纸磨木板直到钉子尖冒头——每层磨到 30–50 µm，是复印纸厚度（约 100 µm）的三分之一到一半。</p>
   <p>最后 12 层逐层堆叠、对齐、键合，每一处键合都可能失败。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TSV 打孔四步骤示意图">
+    <title>在内存层上打一个孔的四道工序</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">打一个孔要走四步 · 孔径只有 2–5 µm，比头发细十几倍</text>
+    <g>
+      <rect x="30" y="44" width="150" height="150" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+      <text x="105" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">1 刻蚀</text>
+      <rect x="60" y="82" width="90" height="88" rx="3" fill="#fff" stroke="#2c5a7a"/>
+      <path d="M90 82 L90 160" stroke="#8c3a2e" stroke-width="3" stroke-dasharray="4 3"/>
+      <rect x="76" y="104" width="12" height="34" rx="2" fill="#f6ece8" stroke="#8c3a2e"/>
+      <text x="105" y="184" text-anchor="middle" font-size="10.5" fill="#6f6d64">气体一层层咬</text>
+      <text x="105" y="200" text-anchor="middle" font-size="10.5" fill="#6f6d64">Bosch 工艺重复数百次</text>
+    </g>
+    <path d="M182 118 L198 118" stroke="#8b8880" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+    <g>
+      <rect x="200" y="44" width="150" height="150" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+      <text x="275" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">2 沉积</text>
+      <rect x="230" y="82" width="90" height="88" rx="3" fill="#fff" stroke="#2c5a7a"/>
+      <rect x="258" y="82" width="34" height="88" fill="#f4f2ec"/>
+      <rect x="266" y="82" width="18" height="88" fill="#fff" stroke="#8c3a2e" stroke-width="1.5"/>
+      <text x="275" y="184" text-anchor="middle" font-size="10.5" fill="#6f6d64">孔壁铺绝缘层</text>
+      <text x="275" y="200" text-anchor="middle" font-size="10.5" fill="#6f6d64">防止铜漏电</text>
+    </g>
+    <path d="M352 118 L368 118" stroke="#8b8880" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+    <g>
+      <rect x="370" y="44" width="150" height="150" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+      <text x="445" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">3 电镀</text>
+      <rect x="400" y="82" width="90" height="88" rx="3" fill="#fff" stroke="#2c5a7a"/>
+      <rect x="432" y="82" width="26" height="88" fill="#f6ece8" stroke="#8c3a2e" stroke-width="1.5"/>
+      <text x="445" y="184" text-anchor="middle" font-size="10.5" fill="#6f6d64">把铜填进孔里</text>
+      <text x="445" y="200" text-anchor="middle" font-size="10.5" fill="#6f6d64">数据上下通行的通道</text>
+    </g>
+    <path d="M522 118 L538 118" stroke="#8b8880" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+    <g>
+      <rect x="540" y="44" width="150" height="150" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+      <text x="615" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">4 研磨</text>
+      <rect x="570" y="82" width="90" height="88" rx="3" fill="#fff" stroke="#2c5a7a"/>
+      <rect x="582" y="130" width="66" height="40" fill="#f4f2ec" stroke="#8c3a2e" stroke-width="1.5"/>
+      <line x1="595" y1="132" x2="595" y2="120" stroke="#8c3a2e" stroke-width="2"/>
+      <line x1="615" y1="132" x2="615" y2="120" stroke="#8c3a2e" stroke-width="2"/>
+      <line x1="635" y1="132" x2="635" y2="120" stroke="#8c3a2e" stroke-width="2"/>
+      <text x="615" y="184" text-anchor="middle" font-size="10.5" fill="#6f6d64">磨薄到 30–50 µm</text>
+      <text x="615" y="200" text-anchor="middle" font-size="10.5" fill="#6f6d64">让铜柱尖露出来</text>
+    </g>
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="30" y="218" width="660" height="92" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="46" y="240" font-size="11.5" font-weight="600" fill="#23231f">12 层叠起来之后</text>
+    <text x="46" y="260" font-size="11.5" fill="#4a4841">每层磨到复印纸厚度的三分之一到一半，每层打几千个孔，再逐层对齐键合。</text>
+    <text x="46" y="280" font-size="11.5" fill="#4a4841">关键不是"能不能打"，而是良率——每一处键合都可能失败。</text>
+    <text x="46" y="298" font-size="11" fill="#8b8880">工序分工：Lam Research（刻蚀/电镀）、应用材料（沉积）、Disco 与东京精机（研磨）</text>
+  </svg>
+  <figcaption>图 3 · TSV 硅通孔的四道关键工序。按原文描述整理绘制，非设备结构图。</figcaption>
+  </figure>
   <h3>算账</h3>
   <p>一组分析师给的换算：每增加 10 万片/月的 HBM 产能，需要约 20 亿美元设备。另一组估计 HBM 级晶圆产能从 2025 年底 39 万片/月增到 2028 年底 93 万片/月，三年增加 54 万片。相乘再摊平：</p>
   <div class="oneline">54 万 ÷ 10 万 × 20 亿美元 ≈ 108 亿美元，平均每年约 36 亿美元，约占存储设备支出的 3%–6%。</div>
@@ -291,6 +500,64 @@ a { color: var(--blue); }
   <div class="q"><strong>问：薄膜和树脂到底哪个更好？</strong><br>没有谁完胜。SK 海力士自己今年 8 月在 Hot Chips 上的对比材料说：薄膜法生产率高、热阻低，但对芯片翘曲敏感；液态树脂在芯片磨得很薄时翘曲控制更好，代价是热阻更高、填缝的工艺窗口更窄。这跟它 2024 年说的"树脂导热约两倍于薄膜"并不完全一致。<strong>原作者的解读是：</strong>海力士赢在液态树脂做到了高量产良率和翘曲控制，不是材料本身一定更好。</div>
   <h3>算账</h3>
   <p>Epoch AI 拆过一颗 B200 的制造成本（美元，估算）：8 个 HBM3E 堆栈共 192 GB 约 2,900；两颗计算裸晶（TSMC 4NP）约 900；先进封装约 1,100；封装良率损失约 1,000；其他约 480。官方给出的总计约 6,400——注意各项相加并不精确等于这个数。单看 HBM 就超过总成本 40%，是两颗计算裸晶的三倍多。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HBM 堆叠与两种填缝方法示意图">
+    <title>12 层 HBM 之间的 7 微米缝隙怎么填</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">一条 7 µm 的缝，两种填法</text>
+
+    <rect x="30" y="40" width="180" height="200" rx="8" fill="#fff" stroke="#dedbd2"/>
+    <text x="120" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="#23231f">12 层 HBM 堆叠</text>
+    <g fill="#f6ece8" stroke="#8c3a2e" stroke-width="1">
+      <rect x="60" y="72" width="120" height="12"/>
+      <rect x="60" y="90" width="120" height="12"/>
+      <rect x="60" y="108" width="120" height="12"/>
+      <rect x="60" y="126" width="120" height="12"/>
+      <rect x="60" y="144" width="120" height="12"/>
+      <rect x="60" y="162" width="120" height="12"/>
+      <rect x="60" y="180" width="120" height="12"/>
+      <rect x="60" y="198" width="120" height="12"/>
+    </g>
+    <rect x="60" y="218" width="120" height="12" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="120" y="238" text-anchor="middle" font-size="10.5" fill="#6f6d64">base die 连到 GPU</text>
+    <text x="120" y="254" text-anchor="middle" font-size="10.5" fill="#8b8880">缝 ≈ 头发丝的 1/10</text>
+
+    <rect x="248" y="40" width="206" height="200" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+    <text x="351" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">薄膜法 TC-NCF</text>
+    <text x="351" y="82" text-anchor="middle" font-size="11" fill="#6f6d64">三星 · 美光</text>
+    <g>
+      <rect x="278" y="104" width="146" height="14" fill="#f6ece8" stroke="#8c3a2e"/>
+      <rect x="278" y="122" width="146" height="6" fill="#d9e6f0" stroke="#2c5a7a"/>
+      <rect x="278" y="132" width="146" height="14" fill="#f6ece8" stroke="#8c3a2e"/>
+      <rect x="278" y="150" width="146" height="6" fill="#d9e6f0" stroke="#2c5a7a"/>
+      <rect x="278" y="160" width="146" height="14" fill="#f6ece8" stroke="#8c3a2e"/>
+    </g>
+    <text x="351" y="194" text-anchor="middle" font-size="10.5" fill="#4a4841">每叠一层放一张膜，逐层热压</text>
+    <text x="351" y="214" text-anchor="middle" font-size="10.5" fill="#4a4841">热阻低、效率高，怕翘曲</text>
+    <text x="351" y="232" text-anchor="middle" font-size="10.5" fill="#8b8880">蓝色 = 非导电膜</text>
+
+    <rect x="492" y="40" width="198" height="200" rx="8" fill="#edf3ed" stroke="#3d6b47" stroke-width="1.5"/>
+    <text x="591" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#3d6b47">液态树脂法 MR-MUF</text>
+    <text x="591" y="82" text-anchor="middle" font-size="11" fill="#6f6d64">SK 海力士</text>
+    <g>
+      <rect x="522" y="104" width="138" height="14" fill="#f6ece8" stroke="#8c3a2e"/>
+      <rect x="522" y="122" width="138" height="6" fill="#d8e9d9" stroke="#3d6b47"/>
+      <rect x="522" y="132" width="138" height="14" fill="#f6ece8" stroke="#8c3a2e"/>
+      <rect x="522" y="150" width="138" height="6" fill="#d8e9d9" stroke="#3d6b47"/>
+      <rect x="522" y="160" width="138" height="14" fill="#f6ece8" stroke="#8c3a2e"/>
+    </g>
+    <text x="591" y="194" text-anchor="middle" font-size="10.5" fill="#4a4841">先全叠好焊一次，再灌液态树脂</text>
+    <text x="591" y="214" text-anchor="middle" font-size="10.5" fill="#4a4841">薄芯片翘曲控制好，热阻略高</text>
+    <text x="591" y="232" text-anchor="middle" font-size="10.5" fill="#8b8880">绿色 = 液态封装材料</text>
+
+    <rect x="30" y="262" width="660" height="80" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="46" y="284" font-size="11.5" font-weight="600" fill="#23231f">为什么最贵的东西不是最赚钱的</text>
+    <text x="46" y="304" font-size="11.5" fill="#4a4841">HBM 占 DRAM 晶圆 20% 以上，却只产出不到 10% 的容量；普通 DRAM 被挤缺、涨价更快。</text>
+    <text x="46" y="324" font-size="11.5" fill="#4a4841">一颗 B200 的 HBM 制造成本约 $2,900，是两颗计算裸晶（约 $900）的三倍多。</text>
+    <text x="46" y="338" font-size="11" fill="#8b8880">两种填法没有谁完胜，海力士赢在量产良率——这是原作者的解读</text>
+  </svg>
+  <figcaption>图 4 · HBM 层间缝隙的两种填充工艺对比，以及内存贵而不赚的原因。按原文与公司公开资料整理绘制。</figcaption>
+  </figure>
   <table>
     <tr><th>机柜代际</th><th>GPU 占比</th><th>内存占比</th><th>口径</th></tr>
     <tr><td>GB300 NVL72</td><td class="num">约 57%</td><td class="num">约 15%</td><td>某分析师 10 月估算</td></tr>
@@ -324,6 +591,55 @@ a { color: var(--blue); }
   <p>TSMC 的路线图：CoWoS-L 2024 年 3.5 个 reticle，2026 年 5.5 个且良率 98% 以上，下一步 9.5，2028 年 14，再往后是整片晶圆大小的系统（SoW-X），约 40 个 reticle。能装的 HBM 堆栈也从 8、12 增到 20 以上。</p>
   <h3>算账</h3>
   <p>TSMC 不公布 CoWoS 报价。一家分析师的模型假设 2025 年约 10,000 美元/片、2026 年 11,000、2027 年起 12,100；供应链报道也在 10,000 美元上下，接近 7nm 晶圆的水平。一片能做多少个封装？分析师对 B300 给 14 个；原作者按几何排布算上限约 16 个。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CoWoS 封装结构示意图">
+    <title>CoCoS 把计算裸晶和 HBM 接到同一块中介层上</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">芯片和内存之间，隔着一层"转接板"</text>
+
+    <rect x="30" y="42" width="310" height="200" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+    <text x="185" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">CoWoS-S · 整片硅中介层</text>
+    <rect x="70" y="82" width="70" height="46" rx="3" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="105" y="110" text-anchor="middle" font-size="10.5" fill="#8c3a2e">计算裸晶</text>
+    <rect x="152" y="82" width="46" height="46" rx="3" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="175" y="110" text-anchor="middle" font-size="10" fill="#8c3a2e">裸晶 2</text>
+    <g fill="#edf3ed" stroke="#3d6b47" stroke-width="1.5">
+      <rect x="218" y="78" width="26" height="54"/><rect x="250" y="78" width="26" height="54"/>
+      <rect x="282" y="78" width="26" height="54"/>
+    </g>
+    <text x="270" y="146" text-anchor="middle" font-size="10.5" fill="#3d6b47">HBM 堆栈</text>
+    <rect x="60" y="162" width="250" height="14" rx="2" fill="#d9e6f0" stroke="#2c5a7a"/>
+    <text x="185" y="173" text-anchor="middle" font-size="10" fill="#2c5a7a">硅中介层 interposer</text>
+    <rect x="50" y="186" width="270" height="14" rx="2" fill="#f4f2ec" stroke="#8b8880"/>
+    <text x="185" y="197" text-anchor="middle" font-size="10" fill="#6f6d64">载板 substrate</text>
+    <text x="185" y="224" text-anchor="middle" font-size="10.5" fill="#6f6d64">上限约 3.3 个 reticle，Blackwell 已装满</text>
+
+    <rect x="380" y="42" width="310" height="200" rx="8" fill="#edf3ed" stroke="#3d6b47" stroke-width="1.5"/>
+    <text x="535" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#3d6b47">CoWoS-L · 小硅桥</text>
+    <rect x="420" y="82" width="70" height="46" rx="3" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="455" y="110" text-anchor="middle" font-size="10.5" fill="#8c3a2e">计算裸晶</text>
+    <rect x="502" y="82" width="46" height="46" rx="3" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="525" y="110" text-anchor="middle" font-size="10" fill="#8c3a2e">裸晶 2</text>
+    <g fill="#edf3ed" stroke="#3d6b47" stroke-width="1.5">
+      <rect x="568" y="78" width="26" height="54"/><rect x="600" y="78" width="26" height="54"/>
+      <rect x="632" y="78" width="26" height="54"/>
+    </g>
+    <rect x="490" y="108" width="12" height="8" fill="#2c5a7a"/>
+    <rect x="548" y="108" width="20" height="8" fill="#2c5a7a"/>
+    <text x="535" y="146" text-anchor="middle" font-size="10.5" fill="#3d6b47">蓝色小块 = 硅桥，只在连接处用</text>
+    <rect x="410" y="162" width="250" height="14" rx="2" fill="#e8e6dd" stroke="#8b8880"/>
+    <text x="535" y="173" text-anchor="middle" font-size="10" fill="#6f6d64">有机材料为主的中介层</text>
+    <rect x="400" y="186" width="270" height="14" rx="2" fill="#f4f2ec" stroke="#8b8880"/>
+    <text x="535" y="197" text-anchor="middle" font-size="10" fill="#6f6d64">载板 substrate</text>
+    <text x="535" y="224" text-anchor="middle" font-size="10.5" fill="#6f6d64">做到 5.5 个 reticle，2027 年目标 9.5</text>
+
+    <rect x="30" y="264" width="660" height="62" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="46" y="285" font-size="11.5" font-weight="600" fill="#23231f">这一站值多少钱</text>
+    <text x="46" y="305" font-size="11.5" fill="#4a4841">每颗 GPU 的 CoWoS 约 $700–800，只占售价约 2%；但缺了它，做好的芯片出不了货。</text>
+    <text x="46" y="321" font-size="11" fill="#8b8880">封装良率 98% 看着高，失败时两颗裸晶和 8 个 HBM 堆栈一起报废</text>
+  </svg>
+  <figcaption>图 5 · CoWoS-S 与 CoWoS-L 的结构差异。从 Blackwell 起改用 L，只在芯片和内存相接处放硅桥。按 TSMC 公开资料整理绘制。</figcaption>
+  </figure>
   <div class="oneline">每颗 GPU 的 CoWoS 成本 = 11,000 ÷（14～16 × 98%）≈ 700～800 美元，占 3～4 万美元售价的 1.8%～2.7%。</div>
   <p>一台 GB300 用 4.6～5.2 片 CoWoS，约 5～6 万美元，占 400 万美元机柜的 1.3%～1.4%。</p>
   <div class="limit"><strong>局限：</strong>晶圆价是分析师假设，不是 TSMC 报价；B300 售价未公开，用 B200 代替；只算 TSMC 的 CoWoS，不含封测厂后段、测试与载板；封装报废损失另计（Epoch AI 给 B200 约 1,000 美元/颗）。98% 的良率看着高，但封装失败时两颗裸晶和 8 个 HBM 堆栈一起报废，每个百分点都很贵。</div>
@@ -369,6 +685,53 @@ a { color: var(--blue); }
   </table>
   <p>一台柜里不只有 GPU 坐在 ABF 载板上，CPU、交换芯片、网络芯片也坐。72 颗 GPU 的载板约 7,200 美元，剩下约 4,000 美元是其他芯片的。</p>
   <p>10 月 21 日，NVIDIA 宣布与 Ibiden、三星电机、欣兴达成协议，三家合计载板产能在三年内提升到 2.5 倍，并给 Ibiden 一笔"数十亿美元"的产能预留预付款。注意是三家合计，不是每家。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABF 载板分层结构示意图">
+    <title>一片 AI 芯片载板的分层结构</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">芯片底下那栋"二十层楼"</text>
+
+    <rect x="30" y="44" width="220" height="230" rx="8" fill="#fff" stroke="#dedbd2"/>
+    <text x="140" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">载板剖面（示意）</text>
+    <rect x="60" y="80" width="160" height="18" rx="2" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="140" y="93" text-anchor="middle" font-size="10" fill="#8c3a2e">GPU 芯片</text>
+    <g>
+      <rect x="60" y="106" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+      <rect x="60" y="118" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+      <rect x="60" y="130" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+      <rect x="60" y="142" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+    </g>
+    <text x="232" y="128" font-size="10.5" fill="#6f6d64">上侧线路层</text>
+    <text x="232" y="143" font-size="10.5" fill="#8b8880">每两层间夹一张 ABF 膜</text>
+    <rect x="60" y="162" width="160" height="42" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+    <g stroke="#2c5a7a" stroke-width="1">
+      <line x1="60" y1="168" x2="220" y2="168"/><line x1="60" y1="176" x2="220" y2="176"/>
+      <line x1="60" y1="184" x2="220" y2="184"/><line x1="60" y1="192" x2="220" y2="192"/>
+    </g>
+    <text x="140" y="189" text-anchor="middle" font-size="10" fill="#2c5a7a">core · 掺 T-glass 玻纤布</text>
+    <g>
+      <rect x="60" y="212" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+      <rect x="60" y="224" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+      <rect x="60" y="236" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+      <rect x="60" y="248" width="160" height="8" fill="#f4f2ec" stroke="#b4b2a9"/>
+    </g>
+    <text x="232" y="234" font-size="10.5" fill="#6f6d64">下侧线路层</text>
+
+    <rect x="286" y="44" width="404" height="230" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="302" y="66" font-size="12" font-weight="600" fill="#23231f">为什么难做</text>
+    <text x="302" y="92" font-size="11.5" fill="#4a4841">① 线路宽约 10 µm，是头发丝的七分之一</text>
+    <text x="302" y="118" font-size="11.5" fill="#4a4841">② 每代更大：Hopper 3,200 → Blackwell 5,900 → Rubin 8,050 mm²</text>
+    <text x="302" y="144" font-size="11.5" fill="#4a4841">③ 板子越大越容易受热翘曲，超过约 120 mm 边难保持平整</text>
+    <text x="302" y="170" font-size="11.5" fill="#4a4841">④ core 里要掺低膨胀的 T-glass：热膨胀 2.8 vs 普通 5.6</text>
+    <text x="302" y="196" font-size="11.5" fill="#4a4841">⑤ 味之素占 ABF 膜 95% 以上，日东纺占 T-glass 约 90%</text>
+    <line x1="302" y1="210" x2="674" y2="210" stroke="#dedbd2"/>
+    <text x="302" y="232" font-size="11.5" font-weight="600" fill="#8c3a2e">缺口：交期从约 12 周拉长到 48–56 周</text>
+    <text x="302" y="254" font-size="11.5" fill="#4a4841">单片 GPU 载板约 $100，占机柜价格 0.28%——钱很小，卡得很死</text>
+
+    <text x="30" y="300" font-size="11" fill="#8b8880">ABF = Ajinomoto Build-up Film；T-glass = 低热膨胀玻纤布。按原文与公司资料整理绘制，非工程图纸。</text>
+  </svg>
+  <figcaption>图 6 · ABF 载板的分层结构与五大难点。高端 CPU/GPU 载板几乎都用味之素的绝缘膜。</figcaption>
+  </figure>
   <div class="limit"><strong>这集的关键张力：</strong>短缺和利润是真实的，但股价问的是更远的事——新产能是否又在 2027、2028 年造成过剩。原作者把这段写进 Pro 全文（"上一轮周期里，载板股的高点和低点分别落在营收周期的哪个月"），公开预览里只能看到问题、看不到答案。</div>
   <h3>该盯什么</h3>
   <ul>
@@ -404,6 +767,59 @@ a { color: var(--blue); }
     <tr><td>2027 财年 Q3</td><td class="num">超 210 亿美元</td><td class="num">约为上年同期 2.5 倍</td></tr>
   </table>
   <p>TrendForce 估计 AI 网络与互连市场从 2024 年约 379 亿美元增到 2027 年约 2,798 亿美元。2027 年的结构：交换机约 38%、可插拔光模块约 30%、网卡和 DPU 约 20%、各类线缆约 5%。原作者提醒：TrendForce 的范围是否包含柜内 NVLink 铜缆没有说明，柜内铜缆目前只有一家机构给过整机柜估算。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柜内铜缆与柜外光纤示意图">
+    <title>为什么柜内用铜、柜外用光</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">一道柜门，两种连接方式</text>
+
+    <rect x="30" y="44" width="270" height="180" rx="8" fill="#f6ece8" stroke="#8c3a2e" stroke-width="1.5"/>
+    <text x="165" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">柜内 · 铜缆</text>
+    <rect x="50" y="80" width="44" height="30" rx="3" fill="#fff" stroke="#8c3a2e"/>
+    <rect x="106" y="80" width="44" height="30" rx="3" fill="#fff" stroke="#8c3a2e"/>
+    <rect x="162" y="80" width="44" height="30" rx="3" fill="#fff" stroke="#8c3a2e"/>
+    <text x="128" y="122" text-anchor="middle" font-size="10.5" fill="#6f6d64">GPU 托盘</text>
+    <g stroke="#8c3a2e" stroke-width="2">
+      <path d="M72 110 L72 146 L240 146 L240 110" fill="none"/>
+      <path d="M128 110 L128 138" fill="none"/>
+      <path d="M184 110 L184 138" fill="none"/>
+    </g>
+    <text x="165" y="170" text-anchor="middle" font-size="11" fill="#4a4841">约 5000 根铜缆连成一台"大芯片"</text>
+    <text x="165" y="192" text-anchor="middle" font-size="11" fill="#4a4841">铜本身不耗电，但每米信号掉到约 1/10</text>
+    <text x="165" y="211" text-anchor="middle" font-size="11" fill="#8b8880">若改用光：约 1300 个模块多耗 20 kW</text>
+
+    <rect x="420" y="44" width="270" height="180" rx="8" fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5"/>
+    <text x="555" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">柜外 · 光纤</text>
+    <rect x="440" y="80" width="44" height="30" rx="3" fill="#fff" stroke="#2c5a7a"/>
+    <text x="462" y="122" text-anchor="middle" font-size="10.5" fill="#6f6d64">GPU 网卡</text>
+    <rect x="540" y="80" width="44" height="30" rx="3" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="562" y="122" text-anchor="middle" font-size="10.5" fill="#6f6d64">交换机</text>
+    <rect x="640" y="80" width="32" height="30" rx="3" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="656" y="122" text-anchor="middle" font-size="10.5" fill="#6f6d64">上层</text>
+    <g stroke="#2c5a7a" stroke-width="2">
+      <path d="M484 95 L540 95" fill="none"/>
+      <path d="M584 95 L640 95" fill="none"/>
+    </g>
+    <g fill="#eaf0f4" stroke="#2c5a7a" stroke-width="1.5">
+      <rect x="506" y="88" width="12" height="14"/><rect x="606" y="88" width="12" height="14"/>
+    </g>
+    <text x="555" y="170" text-anchor="middle" font-size="11" fill="#4a4841">每段都要光模块，两端都要收发器</text>
+    <text x="555" y="192" text-anchor="middle" font-size="11" fill="#4a4841">每颗 AI 芯片平均配 6.1 个光模块</text>
+    <text x="555" y="211" text-anchor="middle" font-size="11" fill="#8b8880">800G 均价约 $395 → 每 GPU 约 $2,400</text>
+
+    <rect x="30" y="246" width="660" height="68" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="46" y="267" font-size="11.5" font-weight="600" fill="#23231f">2027 年 AI 网络市场约 2,800 亿美元，钱主要在这三块</text>
+    <rect x="46" y="278" width="240" height="16" rx="3" fill="#2c5a7a"/>
+    <text x="166" y="290" text-anchor="middle" font-size="10" fill="#fff">交换机 38%</text>
+    <rect x="292" y="278" width="190" height="16" rx="3" fill="#3d6b47"/>
+    <text x="387" y="290" text-anchor="middle" font-size="10" fill="#fff">光模块 30%</text>
+    <rect x="488" y="278" width="126" height="16" rx="3" fill="#8c3a2e"/>
+    <text x="551" y="290" text-anchor="middle" font-size="10" fill="#fff">网卡 / DPU 20%</text>
+    <text x="624" y="290" font-size="10" fill="#6f6d64">线缆约 5%</text>
+    <text x="46" y="308" font-size="11" fill="#8b8880">NVIDIA 单季网络收入已超 210 亿美元；光模块里 DSP、激光厂也分到钱</text>
+  </svg>
+  <figcaption>图 7 · 柜内铜缆与柜外光纤的分工，以及网络市场的钱流向。带色块的条形为 TrendForce 2027 年估算。</figcaption>
+  </figure>
   <div class="limit">6.1 个光模块是所有 AI 芯片的平均值，包含交换机之间的光模块；这里只算光模块，不含交换机、网卡和光纤。以上均为估算，只看数量级。</div>
   <p class="src">来源：Credo、Cisco、NVIDIA 财报与电话会、TrendForce、Astera Labs、分析师估算。原文：<a href="https://learninvest.co/ai-chain/20261124-ep07">learninvest.co/ai-chain/20261124-ep07</a></p>
 </section>
@@ -433,6 +849,42 @@ a { color: var(--blue); }
   <div class="q"><strong>问：NVIDIA 不是说 FP8 有 10 PFLOPS 吗？</strong><br>那是"稀疏"数字，只有在每 4 个模型参数里固定 2 个为零、硬件可以跳过时才能达到。要跟 Google 的数字可比，得用非稀疏的 5 PFLOPS。</div>
   <p>NVIDIA 上季度营收 1,158 亿美元，其中数据中心 1,076 亿，毛利率 74.8%，本季指引 71%～72%。按 CFO 的书面说明，云巨头类别约占数据中心收入 601 亿美元，即 56%。</p>
   <p>Google 一边自研一边继续买：Q3 Google Cloud 收入 307 亿美元、同比 +103%，公司说 TPU 系统销售是重要贡献，接近 100 家客户在用 TPU；同时 Google 发言人 2025 年 11 月说 TPU 和 NVIDIA GPU 的需求都在加速，会同时支持两者。分析师估计第八代 TPU 的两颗芯片分别与 Broadcom 和联发科设计；联发科 9 月开始出货首款数据中心 AI 加速器，CEO 蔡力行说这类收入四季度约 25 亿美元。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="买 GPU 与自研芯片的钱流对比图">
+    <title>云巨头买 GPU 和自己做芯片，钱分别流向哪里</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">云巨头手里每 100 美元，两种花法</text>
+
+    <rect x="30" y="44" width="310" height="200" rx="8" fill="#f6ece8" stroke="#8c3a2e" stroke-width="1.5"/>
+    <text x="185" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">买 NVIDIA GPU</text>
+    <rect x="50" y="86" width="270" height="34" rx="4" fill="#8c3a2e"/>
+    <text x="185" y="108" text-anchor="middle" font-size="11.5" fill="#fff">NVIDIA 毛利 约 $75</text>
+    <rect x="50" y="126" width="90" height="34" rx="4" fill="#d9b8ae" stroke="#8c3a2e"/>
+    <text x="95" y="148" text-anchor="middle" font-size="10.5" fill="#4a1b0c">成本约 $25</text>
+    <text x="155" y="148" font-size="10.5" fill="#6f6d64">晶圆 · 内存 · 封装 · 组装</text>
+    <text x="185" y="188" text-anchor="middle" font-size="11" fill="#4a4841">云巨头是 NVIDIA 最大客户群</text>
+    <text x="185" y="210" text-anchor="middle" font-size="11" fill="#4a4841">占其数据中心收入约 56%</text>
+    <text x="185" y="232" text-anchor="middle" font-size="11" fill="#8b8880">上季度毛利率 74.8%，本季指引 71–72%</text>
+
+    <rect x="380" y="44" width="310" height="200" rx="8" fill="#edf3ed" stroke="#3d6b47" stroke-width="1.5"/>
+    <text x="535" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#3d6b47">自己做芯片（如 TPU）</text>
+    <rect x="400" y="86" width="270" height="34" rx="4" fill="#3d6b47"/>
+    <text x="535" y="108" text-anchor="middle" font-size="11.5" fill="#fff">省下的是那 $75 的一部分</text>
+    <rect x="400" y="126" width="120" height="34" rx="4" fill="#bcd3bf" stroke="#3d6b47"/>
+    <text x="460" y="148" text-anchor="middle" font-size="10.5" fill="#173404">设计伙伴 + 自己团队</text>
+    <rect x="526" y="126" width="144" height="34" rx="4" fill="#d9e5da" stroke="#3d6b47"/>
+    <text x="598" y="148" text-anchor="middle" font-size="10.5" fill="#173404">制造与封装仍要付</text>
+    <text x="535" y="188" text-anchor="middle" font-size="11" fill="#4a4841">Broadcom 上季自研芯片约 $122 亿</text>
+    <text x="535" y="210" text-anchor="middle" font-size="11" fill="#4a4841">联发科四季度同类收入约 $25 亿</text>
+    <text x="535" y="232" text-anchor="middle" font-size="11" fill="#8b8880">Google 同时继续买 NVIDIA GPU</text>
+
+    <rect x="30" y="266" width="660" height="68" rx="8" fill="#eaf0f4" stroke="#c5d5e0"/>
+    <text x="46" y="287" font-size="11.5" font-weight="600" fill="#2c5a7a">性能差多少：Ironwood TPU 对 B300</text>
+    <text x="46" y="307" font-size="11.5" fill="#4a4841">峰值算力 4,614 对约 5,000 TFLOPS，带宽 7.37 对 8 TB/s——差在 10% 以内。</text>
+    <text x="46" y="325" font-size="11" fill="#8b8880">但 GPU 内存 288 GB 对 192 GB，且支持 FP4 低精度；NVIDIA 的 10 PFLOPS 是稀疏值，可比口径是 5 PFLOPS</text>
+  </svg>
+  <figcaption>图 8 · 买 GPU 与自研芯片的钱流差异。数据来自 NVIDIA、Alphabet 财报与 Anthropic 招股文件，按原文整理绘制。</figcaption>
+  </figure>
   <div class="limit">原作者把最关键的账放进了 Pro 全文：TPU 每 token 成本究竟比 GPU 低多少、为什么两份测试结论相反、一颗芯片的钱里 Broadcom、台系设计服务公司和 TSMC 各拿多少。公开预览里只能看到"每 100 美元约 75 美元是 NVIDIA 毛利"这个起点。</div>
   <p class="src">来源：Anthropic S-1/A、Alphabet 财报与电话会、Google Cloud 文档与博客、NVIDIA 财报、NVIDIA 技术博客、The Register。原文：<a href="https://learninvest.co/ai-chain/20261125-ep08">learninvest.co/ai-chain/20261125-ep08</a></p>
 </section>
@@ -449,6 +901,47 @@ a { color: var(--blue); }
   <h3>这一站在讲什么</h3>
   <p>这一集公开预览的文字很少，主要是视频的配套说明。原作者明确列出了视频的叙事顺序：先列 9 家公司，再走一遍"接头没插到底"这个可能原因，接着拆冷板、水管和快插接头，然后看台系厂商，最后点出这一集没有详细展开的 5 家公司——Auras、Nan Juen、Delta、Jentech 和鸿海，各自做什么放在第 8 节。</p>
   <p>这一段之所以值得单独做一集，是因为液冷是机柜里"看起来最不起眼、但出错最难查"的部分。前面第 1 站说过，一台柜满载 130～140 kW，每颗芯片上盖一块冷板，靠水把热带走。接头没插到底不会触发漏水报警，但流量不足，芯片就降速——这正是视频开场那个场景。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="液冷回路与快插接头示意图">
+    <title>水怎么给 AI 芯片降温，以及接头没插到底的后果</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">一台柜满载 130–140 kW，靠水把热带走</text>
+
+    <rect x="30" y="44" width="300" height="180" rx="8" fill="#fff" stroke="#dedbd2"/>
+    <text x="180" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#23231f">正常的液冷回路</text>
+    <rect x="60" y="84" width="90" height="40" rx="4" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="105" y="109" text-anchor="middle" font-size="11" fill="#8c3a2e">GPU 芯片</text>
+    <rect x="60" y="70" width="90" height="14" rx="3" fill="#d9e6f0" stroke="#2c5a7a"/>
+    <text x="105" y="133" text-anchor="middle" font-size="10.5" fill="#2c5a7a">冷板盖在芯片上</text>
+    <rect x="196" y="80" width="36" height="48" rx="4" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="214" y="108" text-anchor="middle" font-size="10" fill="#2c5a7a">快插</text>
+    <text x="214" y="122" text-anchor="middle" font-size="10" fill="#2c5a7a">接头</text>
+    <rect x="270" y="80" width="40" height="48" rx="4" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="290" y="108" text-anchor="middle" font-size="10" fill="#3d6b47">水管</text>
+    <path d="M150 77 L196 90" stroke="#2c5a7a" stroke-width="2.5" fill="none"/>
+    <path d="M232 100 L270 100" stroke="#2c5a7a" stroke-width="2.5" fill="none"/>
+    <text x="180" y="164" text-anchor="middle" font-size="11" fill="#4a4841">接头插到底，阀门打开，流量正常</text>
+    <text x="180" y="187" text-anchor="middle" font-size="10.5" fill="#8b8880">冷板、接头、滑轨主要由台系厂供应</text>
+
+    <rect x="370" y="44" width="320" height="180" rx="8" fill="#f6ece8" stroke="#8c3a2e" stroke-width="1.5"/>
+    <text x="530" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">没插到底：视频开场的那块托盘</text>
+    <rect x="400" y="84" width="90" height="40" rx="4" fill="#fff" stroke="#8c3a2e"/>
+    <text x="445" y="109" text-anchor="middle" font-size="11" fill="#8c3a2e">GPU 芯片</text>
+    <rect x="400" y="70" width="90" height="14" rx="3" fill="#e8e6dd" stroke="#8b8880"/>
+    <text x="445" y="133" text-anchor="middle" font-size="10.5" fill="#8c3a2e">流量不足 · 芯片降速</text>
+    <rect x="536" y="80" width="36" height="48" rx="4" fill="#fff" stroke="#8c3a2e" stroke-dasharray="4 3"/>
+    <text x="554" y="108" text-anchor="middle" font-size="10" fill="#8c3a2e">半插</text>
+    <path d="M490 77 L536 90" stroke="#8c3a2e" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+    <path d="M572 100 L610 100" stroke="#8c3a2e" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+    <text x="600" y="88" text-anchor="middle" font-size="10" fill="#8c3a2e">无漏水报警</text>
+    <text x="530" y="164" text-anchor="middle" font-size="11" fill="#4a4841">阀门半开，水漏得少、流量不够</text>
+    <text x="530" y="187" text-anchor="middle" font-size="10.5" fill="#8b8880">最难查的故障：不报警，只是变慢</text>
+
+    <rect x="30" y="244" width="660" height="42" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="46" y="270" font-size="11.5" fill="#4a4841">文章要补的账：快插阀门怎么工作、没插到底漏多少水、一台柜的液冷值多少钱、毛利率为什么差那么多。</text>
+  </svg>
+  <figcaption>图 9 · 液冷回路与快插接头。视频从一个"没漏水也没报警、但芯片变慢"的托盘讲起。按原文描述整理绘制。</figcaption>
+  </figure>
   <div class="note">第 9 集是这套系列里公开文字最少的一集：核心内容在 3D 视频和 Pro 全文里，网页预览只开放了开头。这一章因此以结构说明为主，没有强行补写数据。</div>
   <p class="src">原文：<a href="https://learninvest.co/ai-chain/20261126-ep09">learninvest.co/ai-chain/20261126-ep09</a></p>
 </section>
@@ -458,6 +951,44 @@ a { color: var(--blue); }
   <h2>热：热和水最后去哪</h2>
   <p class="small">官方标题 Heat · 官方副标题 Where does the heat go, and the water? · 涉及 Vertiv、Delta、Trane</p>
   <p>这一站接在第 9 站之后。第 9 站讲水怎么把芯片的热带走，这一站问带走之后怎么办——热排放到哪里、水怎么循环、机房外的散热系统由谁提供。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="后三集主题链条示意图">
+    <title>热、供电、电网：全系列最后三站的关系</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">后半程要回答的三个问题</text>
+    <rect x="30" y="46" width="200" height="120" rx="8" fill="#f7f7f4" stroke="#9b988e" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="130" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#6f6d64">10 · 热</text>
+    <text x="130" y="98" text-anchor="middle" font-size="11" fill="#8b8880">热和水最后去哪？</text>
+    <text x="130" y="124" text-anchor="middle" font-size="11" fill="#8b8880">Vertiv · Delta · Trane</text>
+    <text x="130" y="150" text-anchor="middle" font-size="10.5" fill="#b4b2a9">尚未上线</text>
+
+    <path d="M232 106 L262 106" stroke="#9b988e" stroke-width="1.8" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="264" y="46" width="200" height="120" rx="8" fill="#f7f7f4" stroke="#9b988e" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="364" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#6f6d64">11 · 供电</text>
+    <text x="364" y="98" text-anchor="middle" font-size="11" fill="#8b8880">喂一台柜，电流为何降？</text>
+    <text x="364" y="124" text-anchor="middle" font-size="11" fill="#8b8880">Delta · Lite-On · Infineon</text>
+    <text x="364" y="150" text-anchor="middle" font-size="10.5" fill="#b4b2a9">尚未上线</text>
+
+    <path d="M466 106 L496 106" stroke="#9b988e" stroke-width="1.8" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="498" y="46" width="192" height="120" rx="8" fill="#f7f7f4" stroke="#9b988e" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="594" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#6f6d64">12 · 电网</text>
+    <text x="594" y="98" text-anchor="middle" font-size="11" fill="#8b8880">芯片买了，为何插不上电？</text>
+    <text x="594" y="124" text-anchor="middle" font-size="11" fill="#8b8880">Siemens · Hitachi ·  fortune</text>
+    <text x="594" y="150" text-anchor="middle" font-size="10.5" fill="#b4b2a9">尚未上线</text>
+
+    <defs>
+      <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="30" y="186" width="660" height="48" rx="8" fill="#f6ece8" stroke="#e0c9c1"/>
+    <text x="46" y="207" font-size="11.5" font-weight="600" fill="#8c3a2e">这三集补完的是"时间账"</text>
+    <text x="46" y="225" font-size="11.5" fill="#4a4841">订单和出货都在，真正决定节奏的是散热、电力、变压器和地方许可。</text>
+  </svg>
+  <figcaption>图 10 · 全系列最后三站的关系。三集尚未上线，这里只画官方已公布的标题与问题，不做推测。</figcaption>
+  </figure>
   <p>官方页面目前只标记 Coming soon，没有正文、数据或视频。这里只保留已公布的信息，不做推测。</p>
 </section>
 

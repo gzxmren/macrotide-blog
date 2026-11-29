@@ -113,7 +113,7 @@ a { color: var(--blue); }
   <a href="#ep7">07 铜与网络 · 柜内铜柜外光</a>
   <a href="#ep8">08 自研芯片 · 客户即对手</a>
   <a href="#ep9">09 液冷接头 · 水怎么降温</a>
-  <a href="#ep10">10 热 · 预告</a>
+  <a href="#ep10">10 热 · 省水还是省电</a>
   <a href="#ep11">11 供电 · 预告</a>
   <a href="#ep12">12 电网 · 预告</a>
   <div class="group">附录</div>
@@ -129,8 +129,8 @@ a { color: var(--blue); }
   <div class="sub">LearnInvest「3D AI 供应链拆解」系列整理笔记</div>
   <div class="rule"></div>
   <p class="lead">把一台 NVIDIA GB300 机柜拆开，从芯片走到电网。十二个站点，十二个问题，一条贯穿全书的账：钱流向哪里，谁在赚钱，谁在付钱，什么会让它慢下来。</p>
-  <p class="small">整理日期：2026 年 11 月 27 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 已上线 9 集，后 3 集按官方公布标题与问题写成预告。</p>
-  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（28 页）</a></p>
+  <p class="small">整理日期：2026 年 11 月 29 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 已上线 10 集，后 2 集按官方公布标题与问题写成预告。</p>
+  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（40 页）</a></p>
   <div class="note">这本书是对原系列的<strong>归纳整理</strong>，不是原文复制。每章数据尽量保留原始出处与口径，凡是原作者标注为估算的，这里同样标注。原文为会员内容，公开部分为免费预览；未公开的分析不在此书中。原始版权归 LearnInvest 所有，此版本仅供个人学习阅读。</div>
 </section>
 
@@ -193,14 +193,14 @@ a { color: var(--blue); }
       <text x="466" y="185" font-weight="600" fill="#3d6b47">08</text><text x="496" y="185">自研芯片 · 客户即对手</text>
       <rect x="454" y="204" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
       <text x="466" y="225" font-weight="600" fill="#3d6b47">09</text><text x="496" y="225">液冷接头 · 水怎么降温</text>
-      <rect x="454" y="244" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
-      <text x="466" y="265" font-weight="600" fill="#9b988e">10</text><text x="496" y="265" fill="#9b988e">热 · 尚未上线</text>
+      <rect x="454" y="244" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
+      <text x="466" y="265" font-weight="600" fill="#3d6b47">10</text><text x="496" y="265" fill="#3d6b47">热 · 省水还是省电</text>
       <rect x="454" y="284" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
       <text x="466" y="305" font-weight="600" fill="#9b988e">11</text><text x="496" y="305" fill="#9b988e">供电 · 尚未上线</text>
       <rect x="454" y="324" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
       <text x="466" y="345" font-weight="600" fill="#9b988e">12</text><text x="496" y="345" fill="#9b988e">电网 · 尚未上线</text>
     </g>
-    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">虚线框为尚未上线的三集</text>
+    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">虚线框为尚未上线的两集</text>
   </svg>
   <figcaption>图 0 · 十二站拆解路径。一台机柜是起点，向芯片方向钻六层，向电网方向走六站。整理绘制。</figcaption>
   </figure>
@@ -947,49 +947,97 @@ a { color: var(--blue); }
 </section>
 
 <section id="ep10">
-  <div class="kicker">第 10 站 · 尚未上线</div>
-  <h2>热：热和水最后去哪</h2>
-  <p class="small">官方标题 Heat · 官方副标题 Where does the heat go, and the water? · 涉及 Vertiv、Delta、Trane</p>
-  <p>这一站接在第 9 站之后。第 9 站讲水怎么把芯片的热带走，这一站问带走之后怎么办——热排放到哪里、水怎么循环、机房外的散热系统由谁提供。</p>
+  <div class="kicker">第 10 站 · 2026/11/28</div>
+  <h2>热：省水还是省电，排热这站谁在赚</h2>
+  <p class="small">其中文标题：省水还是省电，排热这一站谁在赚钱 · 涉及 Vertiv、Delta（台达电）、Trane；文中另提 Johnson Controls、Carrier、Modine、奇鋐、双鸿、仁宝、高力、东元、纬颖</p>
+  <div class="cards">
+    <div class="card"><strong>量：</strong>一座 GB300 机柜约 132～142 kW，热水先进 CDU，两条水路隔着热交换器换热、水不混；屋顶两种做法，是在多耗水和多耗电之间选一个。</div>
+    <div class="card"><strong>钱：</strong>一家外资估，专做 AI 的新建机房每 MW 约 5,680 万美元，散热设备只占约 3%；其中 CDU 约 63.75 万、冰水主机约 40 万、冷却水塔约 13.5 万美元。</div>
+    <div class="card"><strong>时间：</strong>Vera Rubin 已开始出货，设计进水最高 45 °C；Vertiv 不再按季公布订单；Trane 在手订单超过 80 亿美元排到 2027 年以后。</div>
+  </div>
+
+  <p class="lead">AI 机房排热，只能在耗水和耗电之间选一个：屋顶用冷却塔，省电但耗水；改成封闭回路，现场几乎不用水，但比较耗电。会消耗的是塔里蒸发的水和发电用的水，不是芯片用掉的水。芯片能接受的水温愈高，两难在多数天气下就愈小。钱的部分，散热设备只占新建 AI 机房成本约 3%；温水冷却让冰水主机开得少，但没有消失，钱可能往 CDU 移。</p>
+
+  <h3>这一站在讲什么</h3>
+  <p>起点是今年 1 月 6 日 CES：黄仁勋介绍 Vera Rubin，功耗是上一代的翻倍，送进机柜的水却是 45 °C，"资料中心不需要冰水主机"。当天做冰水主机的 Johnson Controls 跌 7.5%、Trane 跌 5.3%（路透），Vertiv 盘中一度跌逾 7%、收盘小涨（NBC）。十个月后，Trane 第三季全球大型空调系统订单增长逾 40%、在手订单 125 亿美元，其中超过 80 亿排到 2027 年以后才出货；Vertiv 第三季有机订单同比翻倍。</p>
+  <p>这一集跟着水走完一圈：冷水从屋顶下来，到机柜尾端的 CDU，送进每层托盘流过冷板变热，再回 CDU 把热交给大楼的水带上屋顶。上一站讲机柜内那段，这一站从 CDU 往外讲。</p>
 
   <figure>
-  <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="后三集主题链条示意图">
-    <title>热、供电、电网：全系列最后三站的关系</title>
-    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">后半程要回答的三个问题</text>
-    <rect x="30" y="46" width="200" height="120" rx="8" fill="#f7f7f4" stroke="#9b988e" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <text x="130" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#6f6d64">10 · 热</text>
-    <text x="130" y="98" text-anchor="middle" font-size="11" fill="#8b8880">热和水最后去哪？</text>
-    <text x="130" y="124" text-anchor="middle" font-size="11" fill="#8b8880">Vertiv · Delta · Trane</text>
-    <text x="130" y="150" text-anchor="middle" font-size="10.5" fill="#b4b2a9">尚未上线</text>
-
-    <path d="M232 106 L262 106" stroke="#9b988e" stroke-width="1.8" fill="none" marker-end="url(#a3)"/>
-
-    <rect x="264" y="46" width="200" height="120" rx="8" fill="#f7f7f4" stroke="#9b988e" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <text x="364" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#6f6d64">11 · 供电</text>
-    <text x="364" y="98" text-anchor="middle" font-size="11" fill="#8b8880">喂一台柜，电流为何降？</text>
-    <text x="364" y="124" text-anchor="middle" font-size="11" fill="#8b8880">Delta · Lite-On · Infineon</text>
-    <text x="364" y="150" text-anchor="middle" font-size="10.5" fill="#b4b2a9">尚未上线</text>
-
-    <path d="M466 106 L496 106" stroke="#9b988e" stroke-width="1.8" fill="none" marker-end="url(#a3)"/>
-
-    <rect x="498" y="46" width="192" height="120" rx="8" fill="#f7f7f4" stroke="#9b988e" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <text x="594" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#6f6d64">12 · 电网</text>
-    <text x="594" y="98" text-anchor="middle" font-size="11" fill="#8b8880">芯片买了，为何插不上电？</text>
-    <text x="594" y="124" text-anchor="middle" font-size="11" fill="#8b8880">Siemens · Hitachi ·  fortune</text>
-    <text x="594" y="150" text-anchor="middle" font-size="10.5" fill="#b4b2a9">尚未上线</text>
-
+  <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="热水从机柜到屋顶的两条排热路线">
+    <title>热怎么走出机房：CDU 交换热，屋顶两种做法</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">一座 GB300 机柜 132～142 kW，电几乎全部变成热</text>
+    <rect x="30" y="44" width="150" height="86" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="105" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">机柜 · 冷板</text>
+    <text x="105" y="92" text-anchor="middle" font-size="10.5" fill="#8c3a2e">冷却液带走约 85%</text>
+    <text x="105" y="112" text-anchor="middle" font-size="10.5" fill="#8c3a2e">其余约 15% 靠空气</text>
+    <path d="M180 87 L222 87" stroke="#2c5a7a" stroke-width="2.5" fill="none" marker-end="url(#a4)"/>
+    <rect x="222" y="44" width="170" height="86" rx="8" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="307" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">CDU</text>
+    <text x="307" y="92" text-anchor="middle" font-size="10.5" fill="#2c5a7a">两条水路隔热交换器</text>
+    <text x="307" y="112" text-anchor="middle" font-size="10.5" fill="#2c5a7a">交换热，水不混</text>
+    <path d="M392 87 L434 87" stroke="#2c5a7a" stroke-width="2.5" fill="none" marker-end="url(#a4)"/>
+    <rect x="434" y="34" width="256" height="46" rx="8" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="562" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3d6b47">大楼的水把热带上屋顶</text>
+    <text x="562" y="70" text-anchor="middle" font-size="10.5" fill="#3d6b47">CDU 也控制送进机柜的水温</text>
+    <path d="M562 80 L562 104" stroke="#3d6b47" stroke-width="2" fill="none"/>
+    <rect x="360" y="104" width="168" height="120" rx="8" fill="#eef4ea" stroke="#3d6b47"/>
+    <text x="444" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#3d6b47">做法一 · 冷却塔</text>
+    <text x="444" y="150" text-anchor="middle" font-size="10.5" fill="#4a4841">让一部分水蒸发带走热</text>
+    <text x="444" y="172" text-anchor="middle" font-size="10.5" fill="#8c3a2e">省电 · 用水</text>
+    <text x="444" y="198" text-anchor="middle" font-size="10" fill="#6f6d64">LBNL：通常比气冷冰水主机省电</text>
+    <rect x="540" y="104" width="168" height="120" rx="8" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="624" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">做法二 · 封闭回路</text>
+    <text x="624" y="150" text-anchor="middle" font-size="10.5" fill="#4a4841">凉天只开干冷器风扇</text>
+    <text x="624" y="172" text-anchor="middle" font-size="10.5" fill="#8c3a2e">热天开冰水主机压缩机</text>
+    <text x="624" y="198" text-anchor="middle" font-size="10" fill="#6f6d64">现场几乎不用水 · 比较耗电</text>
+    <rect x="30" y="150" width="300" height="74" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="46" y="172" font-size="11.5" font-weight="600" fill="#23231f">进水温度愈高，风扇够用的时间愈长</text>
+    <text x="46" y="192" font-size="10.5" fill="#4a4841">Rubin 设计进水最高 45 °C（NVIDIA 博客），</text>
+    <text x="46" y="210" font-size="10.5" fill="#4a4841">压缩机开得少，耗水耗电两难变小。</text>
     <defs>
-      <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </marker>
     </defs>
-    <rect x="30" y="186" width="660" height="48" rx="8" fill="#f6ece8" stroke="#e0c9c1"/>
-    <text x="46" y="207" font-size="11.5" font-weight="600" fill="#8c3a2e">这三集补完的是"时间账"</text>
-    <text x="46" y="225" font-size="11.5" fill="#4a4841">订单和出货都在，真正决定节奏的是散热、电力、变压器和地方许可。</text>
   </svg>
-  <figcaption>图 10 · 全系列最后三站的关系。三集尚未上线，这里只画官方已公布的标题与问题，不做推测。</figcaption>
+  <figcaption>图 10 · 热从机柜到屋顶的两条路线。按原文公开预览的数据与描述整理绘制，非工程图纸。</figcaption>
   </figure>
-  <p>官方页面目前只标记 Coming soon，没有正文、数据或视频。这里只保留已公布的信息，不做推测。</p>
+
+  <p class="q"><strong>Q｜为什么不直接把大楼的水接到晶片上？</strong> OCP 文件列了几个理由：冷板流道很细，现在单相传热冷板流道约 100 微米，管路里的腐蚀产物、脏污和施工碎屑都可能堵住；机柜这侧要用处理过的冷却液，水质和压力要另外控制。CDU 也是机房和 IT 设备的分界：管线出了 CDU，责任就换人。</p>
+  <p class="q"><strong>Q｜"不需要冰水主机"，是不是屋顶就没有设备了？</strong> 不是。热还是要排掉，只是改由干式冷却器的风扇来做。Vertiv 第三季法说称市场确实往液冷移动，但"不代表空冷会消失"（法说转录）。一家外资转述 Vertiv 投资人日：Vertiv 有一种为较高水温设计的冰水主机（trim cooler），介于冰水主机和干式冷却器之间。</p>
+  <p>一台 CDU 管几座机柜？从一座到十几座都有。Vertiv 为 GB300 设计的柜内 CDU 是 121 kW，约等于 142 kW 的 85%（厂商资料）。放在整排机柜旁的有 Vertiv 2,300 kW、施耐德旗下 Motivair 最高 2,500 kW、CoolIT 2,269 kW；按 LearnInvest 自算，一台 2,300 kW 的 CDU 只算液冷部分约可接 19 座 GB300，整座的热都算约 16 座（未算备援）。Vertiv 这款 CDU 资料表写：大楼的水 32 °C 进来、送进机柜的水 36 °C，两侧只差 4 °C——差得愈少，大楼的水就可以愈热，屋顶愈容易只靠风扇排热。</p>
+  <p>屋顶两种做法的差别，本质是多耗电还是多耗水。LBNL（美国能源部劳伦斯伯克利国家实验室）2024 年报告写，用冷却塔的系统通常比气冷式冰水主机省电，气冷式不用水但用电较多。封闭回路的水在密封管里循环不蒸发，靠干式冷却器风扇把热排进空气；只靠风扇，水最多只能冷到比室外气温高几度，天热时要开气冷式冰水主机的压缩机。辉达 2025 年 4 月博客写，干式冷却器不靠水，但效果看室外温度；液冷让机房可以用较温的水，在多种气候下减少或免除机械冰水主机。</p>
+  <p>多用多少电，说法从一成到四成。影片说"大约多耗三成的电"，出处是 2026 年 9 月亚利桑那公共电台 KJZZ 的报道：一位凤凰城空调设备商营运长说封闭回路"大约多耗 33% 的能源"，报道没说明是冷却系统还是整座数据中心的用电。Data Center Knowledge（2026 年 10 月）另有业者说水冷比封闭回路气冷省电 25%～40%，也有人说夏季尖峰蒸发式少用 10%～35% 的电，口径都没说清。Uptime 2026 年 4 月简报则认为设计得好的干式和绝热冷却，在 ASHRAE 气候区 2～6 用电效率可追平蒸发式、用水为零或接近零（公开摘要未给具体数字）。原文的读法：方向确定，同一地点同样水温，压缩机开得愈久多用的电愈多；差多少要看气候和设计。</p>
+  <p>45 °C 也不是 Rubin 独有。LiquidStack 执行长在 2 月访谈说 Blackwell 已用到 40 °C 进水，Rubin 到 45 °C"不是惊天动地的发展"；联想 8 月更新的 GB300 文件也写计算托盘进水最高 45 °C。辉达 2026 年 6 月的报告同时提醒，极端高温时仍可能需要冷风或蒸发冷却（Euronews 转述）。</p>
+  <div class="oneline"><strong>一句话 ｜</strong>热水离开机柜先进入 CDU，两条水路隔着热交换器交换热、水不混；屋顶两种做法：冷却塔让水蒸发、省电但用水，封闭回路几乎不用水、天热要开气冷式冰水主机的压缩机、比较耗电。机柜能接受的水温愈高，压缩机开得愈少。</div>
+
+  <h3>算账</h3>
+  <p>一家外资拆了美国新建数据中心每 MW（百万瓦）的成本，算的是 50 MW 以上、已完工的案子，不含土地和接电。专做 AI 的机房每 MW 约 5,680 万美元，八成是服务器、网络和储存；散热设备约 194.5 万美元、只占约 3%。一般新建机房每 MW 约 4,910 万美元，散热约 160 万。</p>
+  <table>
+    <tr><th>项目（每 MW）</th><th>AI 机房</th><th>一般机房 / 口径</th></tr>
+    <tr><td>新建机房总成本</td><td class="num">约 5,680 万美元</td><td>一般约 4,910 万美元；外资估算</td></tr>
+    <tr><td>散热设备合计</td><td class="num">约 194.5 万美元（约 3%）</td><td>一般约 160 万美元</td></tr>
+    <tr><td>其中 CDU</td><td class="num">约 63.75 万美元</td><td>一般约 42.5 万；两者差最多的一项</td></tr>
+    <tr><td>建筑空调设备</td><td class="num">约 51 万美元</td><td>外资估算</td></tr>
+    <tr><td>冰水主机</td><td class="num">约 40 万美元</td><td>每 1 MW 配一台 285 冷冻吨，一台约 38～42 万</td></tr>
+    <tr><td>冷板与分歧管等</td><td class="num">约 26.25 万美元</td><td>上一站的柜内水冷部分</td></tr>
+    <tr><td>冷却塔</td><td class="num">约 13.5 万美元</td><td>一座平均约 33 万美元，可处理 3～4 MW 的热</td></tr>
+    <tr><td>一座机柜功率</td><td class="num">132～142 kW</td><td>Supermicro 产品页 132 kW；Vertiv 参考设计最高 142 kW；联想文件 135 kW、最高 155 kW</td></tr>
+  </table>
+  <p>谁做哪一块，同一家外资也估了 2025 年市场与份额（均为估算）：冰水主机市场约 40～60 亿美元，Johnson Controls 23%、Trane 18%、Carrier 14%、Vertiv 11%、Daikin 10%；液冷设备约 40～50 亿美元、CDU 约占设备成本 65%～75%，Eaton／Boyd 与 Vertiv 各 17%、施耐德／Motivair 与 Ecolab／CoolIT 各 9%、台达电与 nVent 各 8%，这家外资数到全球约 30 家厂商、逾 100 种 CDU；冷却塔约 10～14 亿美元，SPX 17%、SLB／Kelvion 15%、Evapco 13%、Baltimore Aircoil 11%、荏原 8%；机房空调约 60～80 亿美元，Vertiv 26%、Johnson Controls 22%、Stulz 13%、AAON 7%、Modine 6%。台湾这边：台达电做 CDU 和液冷侧柜，奇鋐第三季起出货完整 CDU（外资转述公司说法），高力做 CDU 用的板式热交换器，也做柜内 CDU，东元做冰水主机和空调，纬颖有浸没冷却方案。</p>
+  <p>最近一季订单和营收都在长：Vertiv 第三季营收 43.13 亿美元、同比增 61%，调整后营业利益率 25.2%，有机订单同比翻倍（公司财报与简报），公司说之后不再按季公布订单；Trane 全公司有机订单同比增 20%、全球大型空调系统订单增逾 40%；Carrier 数据中心订单同比增 300%、今年累计逾 30 亿美元，第三季数据中心营收逾 5.5 亿美元，全年目标约 20 亿；Modine 数据中心部门 7～9 月营收 4.4 亿美元、同比增 95%、毛利率 19.7%；台达电第三季营收 1,971 亿元、同比增 31%、毛利率 34.1%（含约 39 亿元存货跌价），公司说液冷约占营收 13%（法说，媒体与外资整理）。</p>
+  <div class="limit"><strong>口径与局限：</strong>每 MW 成本、各类设备市场规模与份额都来自一家外资的估算，不是公司披露值；CDU 可接 16～19 座 GB300 是 LearnInvest 自算、未计备援；"多耗 33% 能源"是业者在地方电台的说法，没说清是冷却系统还是整座机房用电，各业者口径不一；一座机柜全靠蒸发一年要多少水、封闭回路省的水与电厂多用的水孰多，这些完整推演放在 Pro 全文，公开预览看不到，这里不代算。</div>
+  <div class="oneline"><strong>一句话 ｜</strong>一家外资估，专做 AI 的新建机房每 MW 约 5,680 万美元，散热设备只占约 3%，其中 CDU 约 63.75 万、冰水主机约 40 万；第三季，冰水主机和 CDU 厂的订单都还在长。</div>
+
+  <h3>该盯什么</h3>
+  <ul>
+    <li>每月营收：台达电液冷占比是否继续升，奇鋐完整 CDU 的出货节奏</li>
+    <li>2027 年初美国冷却设备厂的财报，验证 Trane 排到 2027 年后的 80 亿美元订单</li>
+    <li>3 月 GTC 公布的下一代进水温度——水温愈高，压缩机开得愈少</li>
+    <li>冰水主机订单是否继续增长，还是温水冷却把钱移向 CDU</li>
+    <li>Vertiv 不再按季公布订单后，改用什么信号追踪需求</li>
+  </ul>
+  <p class="src">来源：OCP 设计文件、NVIDIA 博客、Supermicro、Vertiv／Motivair／CoolIT 厂商资料、LBNL 2024 报告、KJZZ、Data Center Knowledge、Uptime、Reuters、NBC、各公司财报与法说，一家外资估算，LearnInvest 自算。原文：<a href="https://learninvest.co/ai-chain/20261128-ep10">learninvest.co/ai-chain/20261128-ep10</a></p>
 </section>
 
 <section id="ep11">
@@ -1054,7 +1102,7 @@ a { color: var(--blue); }
     <tr><td>Amphenol / Innolight / Eoptolink</td><td>07</td><td>连接器与光模块</td></tr>
     <tr><td>Broadcom / Marvell / 联发科 / Alchip / GUC</td><td>07, 08</td><td>DSP、交换芯片、自研芯片设计服务</td></tr>
     <tr><td>AVC / King Slide</td><td>09</td><td>冷板、接头、滑轨</td></tr>
-    <tr><td>Vertiv / Delta / Trane</td><td>10（预告）</td><td>散热系统</td></tr>
+    <tr><td>Vertiv / Delta / Trane</td><td>10</td><td>机房外散热：CDU、冰水主机、冷却塔；文中另及 Johnson Controls、Carrier、Modine、奇鋐、高力、东元、纬颖</td></tr>
     <tr><td>Delta / Lite-On / Infineon</td><td>11（预告）</td><td>供电</td></tr>
     <tr><td>Siemens Energy / Hitachi Energy /  Fortune Electric</td><td>12（预告）</td><td>电网与变压器</td></tr>
   </table>
@@ -1062,8 +1110,8 @@ a { color: var(--blue); }
 </section>
 
 <footer>
-  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 11 月 27 日。</p>
-  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。已上线 9 集，第 10–12 集按官方公布的标题与副标题写成预告，未上线内容不做推测。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
+  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 11 月 29 日。</p>
+  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。已上线 10 集，第 11–12 集按官方公布的标题与副标题写成预告，未上线内容不做推测。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
 </footer>
 
 </main>

@@ -114,7 +114,7 @@ a { color: var(--blue); }
   <a href="#ep8">08 自研芯片 · 客户即对手</a>
   <a href="#ep9">09 液冷接头 · 水怎么降温</a>
   <a href="#ep10">10 热 · 省水还是省电</a>
-  <a href="#ep11">11 供电 · 预告</a>
+  <a href="#ep11">11 供电 · 电流为什么降</a>
   <a href="#ep12">12 电网 · 预告</a>
   <div class="group">附录</div>
   <a href="#appendix-a">A · 三本账</a>
@@ -129,8 +129,8 @@ a { color: var(--blue); }
   <div class="sub">LearnInvest「3D AI 供应链拆解」系列整理笔记</div>
   <div class="rule"></div>
   <p class="lead">把一台 NVIDIA GB300 机柜拆开，从芯片走到电网。十二个站点，十二个问题，一条贯穿全书的账：钱流向哪里，谁在赚钱，谁在付钱，什么会让它慢下来。</p>
-  <p class="small">整理日期：2026 年 11 月 29 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 已上线 10 集，后 2 集按官方公布标题与问题写成预告。</p>
-  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（40 页）</a></p>
+  <p class="small">整理日期：2026 年 12 月 1 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 已上线 11 集，最后一集（电网）按官方公布标题与问题写成预告。</p>
+  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（43 页）</a></p>
   <div class="note">这本书是对原系列的<strong>归纳整理</strong>，不是原文复制。每章数据尽量保留原始出处与口径，凡是原作者标注为估算的，这里同样标注。原文为会员内容，公开部分为免费预览；未公开的分析不在此书中。原始版权归 LearnInvest 所有，此版本仅供个人学习阅读。</div>
 </section>
 
@@ -195,12 +195,12 @@ a { color: var(--blue); }
       <text x="466" y="225" font-weight="600" fill="#3d6b47">09</text><text x="496" y="225">液冷接头 · 水怎么降温</text>
       <rect x="454" y="244" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
       <text x="466" y="265" font-weight="600" fill="#3d6b47">10</text><text x="496" y="265" fill="#3d6b47">热 · 省水还是省电</text>
-      <rect x="454" y="284" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
-      <text x="466" y="305" font-weight="600" fill="#9b988e">11</text><text x="496" y="305" fill="#9b988e">供电 · 尚未上线</text>
+      <rect x="454" y="284" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
+      <text x="466" y="305" font-weight="600" fill="#3d6b47">11</text><text x="496" y="305" fill="#3d6b47">供电 · 电流为什么降</text>
       <rect x="454" y="324" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
       <text x="466" y="345" font-weight="600" fill="#9b988e">12</text><text x="496" y="345" fill="#9b988e">电网 · 尚未上线</text>
     </g>
-    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">虚线框为尚未上线的两集</text>
+    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">虚线框为尚未上线的一集</text>
   </svg>
   <figcaption>图 0 · 十二站拆解路径。一台机柜是起点，向芯片方向钻六层，向电网方向走六站。整理绘制。</figcaption>
   </figure>
@@ -215,8 +215,8 @@ a { color: var(--blue); }
     <div><b>07</b> 铜与网络 · 柜子背后为什么没有光纤</div>
     <div><b>08</b> 自研芯片 · 大客户同时是对手</div>
     <div><b>09</b> 液冷接头 · 没漏水，芯片为什么变慢</div>
-    <div class="future"><b>10</b> 热 · 热和水最后去哪（未上线）</div>
-    <div class="future"><b>11</b> 供电 · 喂一台机柜，电流为什么降（未上线）</div>
+    <div><b>10</b> 热 · 热和水最后去哪</div>
+    <div><b>11</b> 供电 · 喂一台机柜，电流为什么降</div>
     <div class="future"><b>12</b> 电网 · 芯片买了，为什么插不上电（未上线）</div>
   </div>
   <p>前六站是"往里钻"：整柜 → 芯片 → 内存 → 封装 → 载板。后六站是"往外走"：网络 → 自研芯片 → 液冷 → 散热 → 供电 → 电网。钱在其中分配得极不均匀——大部分流向芯片，台系公司强在组装、供电、散热、滑轨和板材，赚的是量和人工。</p>
@@ -1041,11 +1041,95 @@ a { color: var(--blue); }
 </section>
 
 <section id="ep11">
-  <div class="kicker">第 11 站 · 尚未上线</div>
+  <div class="kicker">第 11 站 · 2026/11/30</div>
   <h2>供电：喂一台机柜，电流为什么降</h2>
-  <p class="small">官方标题 Power · 官方副标题 Feeding one rack: why does current fall · 涉及 Delta、Lite-On、Infineon</p>
-  <p>第 1 站提到一台 GB300 满载约 130～140 kW，供电架和铜排把电送到每个托盘。这一站要拆的就是这段：从机房的电源一路到芯片，电压怎么变、电流为什么在过程中下降、哪些公司在做这些环节。</p>
-  <p>官方页面目前只标记 Coming soon，没有正文、数据或视频。</p>
+  <p class="small">官方标题 Power · 副标题 Feeding one rack: why does current fall · 涉及 Delta（台达电）、Lite-On（光宝科）、Infineon（英飞凌）；文中另提康舒、群电、Flex、贸联、Panasonic、顺达、新盛力、AES-KY、立隆、凯美、MPS、Vicor、ADI、TI、Renesas、onsemi、ST、Navitas 等</p>
+  <div class="cards">
+    <div class="card"><strong>量：</strong>一座 GB300 机柜约 132 kW，最多 8 层电源架、每层 33 kW，由 6 颗 5.5 kW 电源供应器组成；交流进来转成约 50 V 直流，背后铜排送到每个托盘，芯片旁再降到 1 V 以下。同样 132 kW，用 12 V 送要 11,000 A，用 50 V 只要 2,640 A，同一条铜上的热降到约十七分之一。</div>
+    <div class="card"><strong>钱：</strong>一家外资估，一座 GB300 的电源内容约 9.6 万美元（95,771），占整柜售价约 2.4%；Vera Rubin 约 17 万美元（169,571），占比降到约 2.0%。电源架约占一半多，是最大的一块。</div>
+    <div class="card"><strong>时间：</strong>辉达 2025 年说 800 伏和 2027 年的 Kyber 机柜一起量产；各家说法差一到两年，有研究机构估 2028 年以后才大量出货。台达电、光宝科、Infineon 都在辉达 800 伏伙伴名单上，备援电池还有 AES-KY、顺达。</div>
+  </div>
+  <p class="lead">电流要变小，是因为发热和电流的平方成正比。功率愈大，电压就要拉得愈高：GB300 从 12 伏改成 50 伏，下一代再往 800 伏走。钱的部分，电源只占一座机柜售价的 2% 上下，但每瓦的金额一代比一代高；800 伏之后，钱从机柜里的电源架和铜排，移到机柜旁的电源柜、降压转换和储能。时程各家说法差很多，这是这一站最大的变量。</p>
+
+  <h3>这一站在讲什么</h3>
+  <p>影片从一个投资问题开始：AI 机柜里一排排巨型充电器，辉达打算 2027 年开始换成全新一代，这波换代的订单谁接得到？影片先列出和这次换代有关的 16 家公司，再跟着电走一趟：电从机房头顶进到电源架，每一颗电源供应器都像笔电变压器，把交流转成约 50 伏；背后的铜母排把 50 伏送进每一层托盘，到了芯片旁边才降到 1 伏以下。</p>
+  <p>一座机柜的电约等于 90 台电暖器（132 kW 约合 88 台，影片取整说 90 台）；辉达说未来机柜耗电可能快八倍——1 MW 约是现在 132 kW 的 7.6 倍，这个倍数是 LearnInvest 自算。照现在的做法，电源架会叠得比机柜还高。解法是个反直觉的比喻，用搬钱来说明：电压是钞票的面额，电流是要搬几张，让铜发烫的是张数。新一代把电压拉到 800 伏，充电器搬出机柜，变成旁边一整座电源柜。影片结尾回答谁接得到：台达电、光宝科、Infineon 都在辉达 800 伏的伙伴名单上，备援电池还有 AES-KY、顺达。</p>
+  <p>这一章补的是影片没讲完的部分：改成 800 伏之后，电流和发热各剩多少；电容和电池差在哪；一座机柜的电源值多少钱、800 伏之后钱往哪移；这一站一年有多大；台湾公司各占多少。影片片尾说没细讲的 10 家（康舒、群电、Flex、贸联、Panasonic、新盛力、力智、茂达、立隆、凯美），前几家在这一节能看到分工，力智、茂达所在的第 8 节正文在 Pro 全文里，公开预览读不到。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电流从大楼到芯片的四段电压变化">
+    <title>电从大楼进到芯片，经过哪几站</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">同一座机柜，电压一路降、电流一路升</text>
+    <rect x="30" y="44" width="140" height="86" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="100" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#4a4841">大楼交流</text>
+    <text x="100" y="92" text-anchor="middle" font-size="10.5" fill="#4a4841">200～277 V AC</text>
+    <text x="100" y="112" text-anchor="middle" font-size="10" fill="#6f6d64">联想文件</text>
+    <path d="M170 87 L206 87" stroke="#8c3a2e" stroke-width="2.5" fill="none" marker-end="url(#a11)"/>
+    <rect x="206" y="44" width="150" height="86" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="281" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">电源架</text>
+    <text x="281" y="88" text-anchor="middle" font-size="10.5" fill="#8c3a2e">8 层 × 6 颗 × 5.5 kW</text>
+    <text x="281" y="108" text-anchor="middle" font-size="10.5" fill="#8c3a2e">交流转约 50 V 直流</text>
+    <path d="M356 87 L392 87" stroke="#8c3a2e" stroke-width="2.5" fill="none" marker-end="url(#a11)"/>
+    <rect x="392" y="44" width="140" height="86" rx="8" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="462" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#3d6b47">背后铜排</text>
+    <text x="462" y="88" text-anchor="middle" font-size="10.5" fill="#3d6b47">1,400 A</text>
+    <text x="462" y="108" text-anchor="middle" font-size="10" fill="#6f6d64">送到每个托盘</text>
+    <path d="M532 87 L568 87" stroke="#3d6b47" stroke-width="2.5" fill="none" marker-end="url(#a11)"/>
+    <rect x="568" y="44" width="122" height="86" rx="8" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="629" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">芯片旁</text>
+    <text x="629" y="88" text-anchor="middle" font-size="10.5" fill="#2c5a7a">降到 1 V 以下</text>
+    <text x="629" y="108" text-anchor="middle" font-size="10.5" fill="#2c5a7a">电流回到上千 A</text>
+    <rect x="30" y="150" width="330" height="130" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="46" y="174" font-size="11.5" font-weight="600" fill="#8c3a2e">同样 132 kW：12 V 对 50 V</text>
+    <text x="46" y="198" font-size="10.5" fill="#4a4841">12 V → 11,000 A（132,000 ÷ 12）</text>
+    <text x="46" y="220" font-size="10.5" fill="#4a4841">50 V → 2,640 A，不到四分之一</text>
+    <text x="46" y="244" font-size="10.5" fill="#4a4841">发热 ∝ 电流²，同铜线降到约十七分之一</text>
+    <text x="46" y="266" font-size="10" fill="#6f6d64">前提：同一条铜、电阻不变、总功率相同</text>
+    <rect x="380" y="150" width="310" height="130" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="396" y="174" font-size="11.5" font-weight="600" fill="#23231f">下一代：800 V 直流</text>
+    <text x="396" y="198" font-size="10.5" fill="#4a4841">1 MW 机柜若用 54 V：最多 200 kg 铜排、</text>
+    <text x="396" y="218" font-size="10.5" fill="#4a4841">电源架占最多 64 层（一般柜 42～48 层）</text>
+    <text x="396" y="242" font-size="10.5" fill="#4a4841">辉达称：效率最多 +5%、用铜 −45%、</text>
+    <text x="396" y="262" font-size="10.5" fill="#4a4841">维护成本最多 −70%（皆为厂商说法）</text>
+    <defs>
+      <marker id="a11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>图 11 · 电从大楼到芯片的电压变化，以及 12 V/50 V/800 V 的对比。按原文公开预览的数据整理绘制，非工程图纸。</figcaption>
+  </figure>
+
+  <p class="q"><strong>Q｜为什么不一开始就用更高的电压，一路送到芯片旁边？</strong> 电压愈高，绝缘、间距、开关和安全的要求愈严，转换器也愈大。芯片旁的空间很小，所以做法是分段降：入口先转成一个中间电压走长路，到托盘再降一次，最后几公分才降到 1 伏以下。每多一段转换就多一点损失，所以下一代的方向是减少段数。</p>
+  <p>电源架把交流转成约 50 V，靠的是里面的开关元件；除了传统的矽，也开始用碳化硅（SiC）和氮化镓（GaN）。Infineon 2024 年公布的 8 kW 电源设计，目标是效率 97.5%、每立方英寸 100 W，旧的 3 kW 款只有 32 W（厂商资料）。一颗 5.5 kW 的电源供应器，大约等于 85 个 65 W 的笔电变压器，而且可以在机柜运转时抽出来换（热抽换）。</p>
+  <p>这一段最后几厘米最耗功夫。芯片核心只要 1 V 以下，电压降下来，电流又回到上千安培：以一颗约 1,400 W 的 GPU（外资资料写 1.3～1.4 kW）、假设核心电压 0.8～1 V 算，电流约 1,400～1,750 A（LearnInvest 自算）。所以转换器要放在晶片旁边，甚至放到晶片正下方（垂直供电），路愈短、电阻愈小，发热才压得住。</p>
+  <div class="oneline"><strong>一句话 ｜</strong>一座 GB300 机柜约 132 kW，电源架把交流转成约 50 V 直流，经铜排送到每个托盘，最后在芯片旁降到 1 V 以下。从 12 伏改 50 伏，电流不到四分之一、同一条铜上的发热约剩十七分之一；机柜往 1 MW 走，辉达要改成 800 伏。</div>
+
+  <h3>算账</h3>
+  <p>一家外资拆了一座 GB300 NVL72 的电源内容，合计约 95,771 美元；它按 140 kW 算，每瓦约 0.68 美元。同一家外资估一座 GB300 机柜的售价（组装厂出货价）约 400 万美元，电源约占 2.4%。到了 Vera Rubin（VR200），电源约 169,571 美元、机柜约 846 万美元，占比降到约 2.0%——电源金额变大，占整柜的比重反而变小。</p>
+  <table>
+    <tr><th>电源内容（一座 GB300）</th><th>金额</th><th>口径</th></tr>
+    <tr><td>交流转直流的电源供应器、电源架和控制</td><td class="num">约 53,680 美元</td><td>电源架约占一半多</td></tr>
+    <tr><td>托盘上的降压转换和 GPU 电压调节器</td><td class="num">约 16,531 美元</td><td>外资估算</td></tr>
+    <tr><td>铜排、配线和机柜电源硬件</td><td class="num">约 11,000 美元</td><td>外资估算</td></tr>
+    <tr><td>备援电池</td><td class="num">约 10,560 美元</td><td>外资假设四成机柜会装</td></tr>
+    <tr><td>加装电容柜</td><td class="num">约 4,000 美元</td><td>外资假设一成机柜会装；电源架内建电容算在第一项</td></tr>
+    <tr><td>合计 / 整柜售价</td><td class="num">约 95,771 美元 / 约 400 万美元</td><td>电源占约 2.4%（外资估算）</td></tr>
+  </table>
+  <p>谁做哪一块：电源架和电源供应器是台达电、光宝科，伺服器电源还有康舒、群电，国外有 Flex、Advanced Energy 等。一家外资估台达电约占 AI 电源市场四成；法人整理，台达电加光宝科合计占 AI 高阶电源供应器八成以上。备援电池（BBU）的电芯以 Panasonic 为主（Panasonic 说约占 BBU 市场八成，外资转述），模组有顺达、新盛力、AES-KY；GB300 电源架用的是电解电容（辉达；业界常见铝电解），台湾的立隆、凯美做铝电解电容；功率晶片有 Infineon、TI、ADI、MPS、Renesas、onsemi、ST、Navitas、Vicor；贸联做机柜里的电源线和连接器，2025 年 10 月起也进了辉达 800 伏的合作名单。</p>
+  <p>最近一季营收确实在长：台达电第三季营收 1,971 亿元、同比增 31%，电源及零组件 1,059 亿元、占 54%、同比增 40%（这个事业群也含散热和液冷），全公司毛利率 34.1%；光宝科第三季营收约 574 亿元，云端及物联网 337.53 亿元、占 59%、同比增 57%，毛利率 25.9%；MPS 资料中心（Enterprise Data）营收 5.067 亿美元、同比增 164.6%、占公司营收 42.1%；Vicor 第三季营收 1.971 亿美元、同比增 78.5%；Infineon 说 2027 会计年度资料中心电源营收将接近 40 亿欧元（以上除 MPS 为公司财报，其余为法说、媒体整理）。但台达电股价 10 月 8 日收 1,965 元新台币，11 月 20 日跌到 900 元，11 月 27 日收 1,125 元，仍比 10 月 8 日低约 43%（证交所收盘价）。</p>
+  <div class="limit"><strong>口径与局限：</strong>电源内容 95,771 美元、各家市占、每瓦 0.68 美元都是一家外资的估算，不是公司披露值；备援电池四成、电容柜一成是外资的装配假设；一座机柜 132 kW（Supermicro 产品页）、142 kW（辉达参考架构）、264 kW（8 层 × 33 kW，含备援是 LearnInvest 推测）是不同口径，三家都没直接写备援方式；800 伏的效率 +5%、用铜 −45%、维护成本 −70% 全是辉达自己的说法，量产时程各家差一到两年；电容和备援电池各能撑多久、这一站一年多少钱、2027 年三种情境和电源厂估值算法都在 Pro 全文，公开预览看不到，这里不代算。免费预览只展开第 1、2 节正文，第 3～9 节（含力智、茂达所在的第 8 节）只有目录级结论，没有可核对的正文。</div>
+  <div class="oneline"><strong>一句话 ｜</strong>一家外资估，一座 GB300 的电源占整柜售价约 2.4%、电源架占一半多；台达电第三季电源及零组件同比增 40%，MPS 资料中心营收同比增约 165%。</div>
+
+  <h3>该盯什么</h3>
+  <ul>
+    <li>每月营收：台达电电源及零组件、光宝科云端及物联网的增速是否延续</li>
+    <li>光宝科和台达电的 800 伏出货时程，与辉达 2027 年的说法是否一致</li>
+    <li>3 月 GTC 公布的下一代机柜——是不是 Kyber、功率是否真到 1 MW</li>
+    <li>800 伏伙伴名单的变化：贸联 2025 年 10 月加入，晶片端加入立錡（联发科旗下）</li>
+    <li>备援电池（顺达、新盛力、AES-KY）和 BBU 电芯（Panasonic）有没有跟着换代拿到订单</li>
+  </ul>
+  <p class="src">来源：辉达技术博客与 OCP 设计文件、联想与 Supermicro 产品文件、Infineon 厂商资料、各公司财报与法说、一家外资估算、法人整理、LearnInvest 自算。原文：<a href="https://learninvest.co/ai-chain/20261130-ep11">learninvest.co/ai-chain/20261130-ep11</a></p>
 </section>
 
 <section id="ep12">
@@ -1103,15 +1187,15 @@ a { color: var(--blue); }
     <tr><td>Broadcom / Marvell / 联发科 / Alchip / GUC</td><td>07, 08</td><td>DSP、交换芯片、自研芯片设计服务</td></tr>
     <tr><td>AVC / King Slide</td><td>09</td><td>冷板、接头、滑轨</td></tr>
     <tr><td>Vertiv / Delta / Trane</td><td>10</td><td>机房外散热：CDU、冰水主机、冷却塔；文中另及 Johnson Controls、Carrier、Modine、奇鋐、高力、东元、纬颖</td></tr>
-    <tr><td>Delta / Lite-On / Infineon</td><td>11（预告）</td><td>供电</td></tr>
+    <tr><td>Delta / Lite-On / Infineon</td><td>11</td><td>供电：电源架、功率晶片、800 V 换代；文中另及康舒、群电、Flex、贸联、Panasonic、顺达、新盛力、AES-KY、立隆、凯美、MPS、Vicor 等</td></tr>
     <tr><td>Siemens Energy / Hitachi Energy /  Fortune Electric</td><td>12（预告）</td><td>电网与变压器</td></tr>
   </table>
   <p class="small">注：原站的产业地图明确写着"只列各家做哪一块，不构成投资建议；商标属原所有人"。这份索引沿用同一原则。</p>
 </section>
 
 <footer>
-  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 11 月 29 日。</p>
-  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。已上线 10 集，第 11–12 集按官方公布的标题与副标题写成预告，未上线内容不做推测。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
+  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 12 月 1 日。</p>
+  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。已上线 11 集，最后一集（电网）按官方公布的标题与副标题写成预告，未上线内容不做推测。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
 </footer>
 
 </main>

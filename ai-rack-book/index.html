@@ -115,7 +115,7 @@ a { color: var(--blue); }
   <a href="#ep9">09 液冷接头 · 水怎么降温</a>
   <a href="#ep10">10 热 · 省水还是省电</a>
   <a href="#ep11">11 供电 · 电流为什么降</a>
-  <a href="#ep12">12 电网 · 预告</a>
+  <a href="#ep12">12 电网 · 芯片为什么插不上电</a>
   <div class="group">附录</div>
   <a href="#appendix-a">A · 三本账</a>
   <a href="#appendix-b">B · 口径与局限</a>
@@ -129,8 +129,8 @@ a { color: var(--blue); }
   <div class="sub">LearnInvest「3D AI 供应链拆解」系列整理笔记</div>
   <div class="rule"></div>
   <p class="lead">把一台 NVIDIA GB300 机柜拆开，从芯片走到电网。十二个站点，十二个问题，一条贯穿全书的账：钱流向哪里，谁在赚钱，谁在付钱，什么会让它慢下来。</p>
-  <p class="small">整理日期：2026 年 12 月 1 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 已上线 11 集，最后一集（电网）按官方公布标题与问题写成预告。</p>
-  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（43 页）</a></p>
+  <p class="small">整理日期：2026 年 12 月 2 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 12 集已全部上线，全系列收齐。</p>
+  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（46 页）</a></p>
   <div class="note">这本书是对原系列的<strong>归纳整理</strong>，不是原文复制。每章数据尽量保留原始出处与口径，凡是原作者标注为估算的，这里同样标注。原文为会员内容，公开部分为免费预览；未公开的分析不在此书中。原始版权归 LearnInvest 所有，此版本仅供个人学习阅读。</div>
 </section>
 
@@ -197,10 +197,10 @@ a { color: var(--blue); }
       <text x="466" y="265" font-weight="600" fill="#3d6b47">10</text><text x="496" y="265" fill="#3d6b47">热 · 省水还是省电</text>
       <rect x="454" y="284" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
       <text x="466" y="305" font-weight="600" fill="#3d6b47">11</text><text x="496" y="305" fill="#3d6b47">供电 · 电流为什么降</text>
-      <rect x="454" y="324" width="232" height="34" rx="6" fill="#f7f7f4" stroke="#dedbd2" stroke-dasharray="4 3"/>
-      <text x="466" y="345" font-weight="600" fill="#9b988e">12</text><text x="496" y="345" fill="#9b988e">电网 · 尚未上线</text>
+      <rect x="454" y="324" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
+      <text x="466" y="345" font-weight="600" fill="#3d6b47">12</text><text x="496" y="345" fill="#3d6b47">电网 · 芯片为什么插不上电</text>
     </g>
-    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">虚线框为尚未上线的一集</text>
+    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">十二站全部上线，全系列收齐</text>
   </svg>
   <figcaption>图 0 · 十二站拆解路径。一台机柜是起点，向芯片方向钻六层，向电网方向走六站。整理绘制。</figcaption>
   </figure>
@@ -1133,11 +1133,100 @@ a { color: var(--blue); }
 </section>
 
 <section id="ep12">
-  <div class="kicker">第 12 站 · 尚未上线</div>
+  <div class="kicker">第 12 站 · 2026/12/02</div>
   <h2>电网：芯片买了，为什么插不上电</h2>
-  <p class="small">官方标题 The Grid · 官方副标题 Chips bought, so why can't they plug in · 涉及 Siemens Energy、Hitachi Energy、Fortune Electric</p>
-  <p>这是全系列的终点，也是第 1 站那个 Harwood 小镇故事的归宿：芯片訂單都在，机柜也在出貨，但机房等不到电、变压器排不上队、地方许可过不了。第 1 站说过，约 40% 的美国规划产能落在主张暂停新建数据中心的州，约七成美国人反对家附近建 AI 数据中心。</p>
-  <p>官方页面目前只标记 Coming soon，没有正文、数据或视频。等上线后，这一章应当把"时间账"补完。</p>
+  <p class="small">官方标题 The Grid · 副标题 Chips bought, so why can't they plug in · 涉及 Siemens Energy（西门子能源）、Hitachi Energy（日立能源）、Fortune Electric（华城）；文中另提 GE Vernova、士电、HD 现代电机、晓星重工、LS Electric、施耐德、伊顿、ABB、中兴电、亚力、日本制铁、JFE、浦项、Cleveland-Cliffs、Trench、东元、大同、华新、大亚</p>
+  <div class="cards">
+    <div class="card"><strong>量：</strong>电从输电线进来，先在变电站降压，再在机房旁降一次，才到机柜；每降一次都要一台变压器。2019 年美国用的大型电力变压器，约八成二是进口的（美国商务部估计，能源部引用）。德州电网收到的接电申请约 474 吉瓦、约九成是数据中心，是德州史上最高用电 91.1 吉瓦的五倍多（州长 8 月信；后者为 2026/7/22 初步值）。</div>
+    <div class="card"><strong>钱：</strong>变压器和开关设备合计约占数据中心建置成本的 1.5%（一家外资估计：每 MW 约 4,910 万美元，其中约 75 万美元）；美国变压器生产者物价指数 2026 年 10 月比 2020 年 1 月高约 96%。摊到一座约 132 kW 的 GB300 约 12 万美元（LearnInvest 自算）。</div>
+    <div class="card"><strong>时间：</strong>机柜一年换一代；大型变压器 2025 年第二季在美国平均要等 128 周（Wood Mackenzie 调查），将近两年半，设计寿命约 40 年（美国能源部）。美国新的变压器厂，多数要到 2027 到 2028 年才投产。</div>
+  </div>
+  <p class="lead">插不上电，芯片不是瓶颈；电网这一站是最慢的一段之一。接电要排队，变压器要等两年半，电力公司买之前还要先审查厂商。变压器在数据中心成本里只占一小块，却是常见电力设备里交期最长、用得最久的，所以做它的公司有涨价的空间；反过来，工厂一盖要用几十年，扩产时也最怕盖过头。</p>
+
+  <h3>这一站在讲什么</h3>
+  <p>影片从一个问题开始：AI 最新的晶片，为什么要等一台 1885 年发明的机器？它先列出跟这个问题有关的 15 家公司，再跟着电走。电网用几十万伏特送电，电压越高、电流越小，发热浪费的电也越少；但这么高的电压不能直接进大楼，要在变电站降一次、大楼旁边再降一次，每降一次就要一台变压器。变电站那台可以重达 150 到 400 吨，在美国平均要等 128 周。</p>
+  <p>接着打开变压器：原理从 1885 年到现在没变，一圈铁芯和两组铜线圈，就像把一张大钞换成很多张小钞。偏偏这两样难做——特殊钢片美国只剩一家厂商在产，线圈靠人一圈一圈绕，电力公司买之前还要审查厂商好几年，影片说买一台变压器就像种一棵树。然后是德州 474 吉瓦的接电申请、只占建置成本约 1.5% 却能让整座数据中心开不了机的变压器和开关设备、2019 年以来约 77% 的涨价、订单排到 2030 年以后的西门子能源、毛利率四成以上的华城；最后用"两种时钟"收尾，回顾十二集，并预告下一个系列电网馆。</p>
+  <p>这一章补的是影片没讲完的部分：电从电网到机柜经过哪几台变压器、为什么要等两年半、474 吉瓦的申请有多少是真的、变压器涨了多少和做的公司赚多少、新产能什么时候到、台湾公司各做哪一块。影片片尾说没细讲的 7 家（日本制铁、GE Vernova、东元、大同、华新、大亚、施耐德），各家做什么在第 2 节有分工；其中日本制铁、东元、大同、华新、大亚所在的第 8 节正文在 Pro 全文，公开预览只有目录级结论，这里不代写。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电从电网到机柜经过的降压步骤">
+    <title>电从电网到机柜：每降一次压，都要一台变压器</title>
+    <text x="30" y="24" font-size="13" font-weight="600" fill="#23231f">电从电网到机柜：每降一次压，都要一台变压器</text>
+    <rect x="30" y="44" width="140" height="86" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="100" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#4a4841">输电线</text>
+    <text x="100" y="92" text-anchor="middle" font-size="10.5" fill="#4a4841">230 / 345 kV</text>
+    <text x="100" y="112" text-anchor="middle" font-size="10" fill="#6f6d64">POWER 杂志整理</text>
+    <path d="M170 87 L206 87" stroke="#8c3a2e" stroke-width="2.5" fill="none" marker-end="url(#a12)"/>
+    <rect x="206" y="44" width="150" height="86" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="281" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">变电站</text>
+    <text x="281" y="88" text-anchor="middle" font-size="10.5" fill="#8c3a2e">150～400 吨 · 降到中压</text>
+    <text x="281" y="108" text-anchor="middle" font-size="10.5" fill="#8c3a2e">平均等 128 周</text>
+    <path d="M356 87 L392 87" stroke="#8c3a2e" stroke-width="2.5" fill="none" marker-end="url(#a12)"/>
+    <rect x="392" y="44" width="140" height="86" rx="8" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="462" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#3d6b47">机房旁</text>
+    <text x="462" y="88" text-anchor="middle" font-size="10.5" fill="#3d6b47">再降到几百伏</text>
+    <text x="462" y="108" text-anchor="middle" font-size="10" fill="#6f6d64">数据中心自己买</text>
+    <path d="M532 87 L568 87" stroke="#3d6b47" stroke-width="2.5" fill="none" marker-end="url(#a12)"/>
+    <rect x="568" y="44" width="122" height="86" rx="8" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="629" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">机柜电源架</text>
+    <text x="629" y="88" text-anchor="middle" font-size="10.5" fill="#2c5a7a">上一集讲过</text>
+    <text x="629" y="108" text-anchor="middle" font-size="10.5" fill="#2c5a7a">交流转约 50 V</text>
+    <rect x="30" y="150" width="330" height="130" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="46" y="174" font-size="11.5" font-weight="600" fill="#8c3a2e">排队接电</text>
+    <text x="46" y="198" font-size="10.5" fill="#4a4841">德州接电申请约 474 GW，约九成是数据中心</text>
+    <text x="46" y="220" font-size="10.5" fill="#4a4841">史上最高用电约 91.1 GW，申请量是五倍多</text>
+    <text x="46" y="244" font-size="10.5" fill="#4a4841">州长 8 月信；州政府已下令查核，12 月出结果</text>
+    <text x="46" y="266" font-size="10" fill="#6f6d64">申请量不等于实际用电</text>
+    <rect x="380" y="150" width="310" height="130" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="396" y="174" font-size="11.5" font-weight="600" fill="#23231f">钱与交期</text>
+    <text x="396" y="198" font-size="10.5" fill="#4a4841">变压器 + 开关设备约占建置成本 1.5%</text>
+    <text x="396" y="220" font-size="10.5" fill="#4a4841">摊到一座 GB300 约 12 万美元（自算）</text>
+    <text x="396" y="242" font-size="10.5" fill="#4a4841">物价指数 2020/1 以来约 +96%（2026/10）</text>
+    <text x="396" y="264" font-size="10" fill="#6f6d64">外资估计；变电站大型变压器多由电力公司买</text>
+    <text x="30" y="306" font-size="10" fill="#6f6d64">电厂端还有一台升压变压器（GSU）：从电厂到晶片至少经过三台变压器，最后在芯片旁降到 1 V 以下。</text>
+    <defs>
+      <marker id="a12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>图 12 · 电从电网到机柜的降压路径，以及这一站的两个瓶颈：接电排队与变压器交期。按原文公开预览的数据整理绘制，非工程图纸。</figcaption>
+  </figure>
+
+  <p class="q"><strong>Q｜为什么不直接用 345 千伏送进机房？</strong> 电压愈高，设备之间要留的距离和绝缘就要愈大，开关、电缆都要更大、更贵，也更危险。345 千伏的设备要放在户外的变电站，有围篱隔开；机房里的设备只处理几百伏。所以高压只走到变电站，进机房前就降下来。辉达的 800 伏直流规划里有一种固态变压器，把中压直接转成直流，取代的是机房旁那一段，不是变电站那台大型变压器（辉达部落格；我们依规格判断）。</p>
+  <p>从输电线到机柜至少降两次压。一座大型数据中心的电，常见从 230 或 345 千伏的输电线进来（POWER 杂志整理）：第一站是专用高压变电站，房子大小的变压器把电降成中压；第二站是机房旁的变压器，再降成几百伏；之后经过不断电系统和配电，才进到上一集的机柜电源架。电厂那一端还有一台发电厂的升压变压器（GSU），所以从电厂到晶片至少要经过三台变压器。</p>
+  <p>为什么要先升再降？原因和上一集一样：电线上的发热和电流的平方成正比。同样送 100 MW，用 345 千伏只要约 170 安培；降到 415 伏，要约 14 万安培（LearnInvest 自算，三相、功率因数以 1 计；实际会分成很多条线，这里只比大小）。变压器本身没有会转的零件，靠铁芯和两组铜线圈的圈数比决定电压降多少；它泡在绝缘油里散热，一台大型电力变压器重 150 到 400 吨、设计寿命约 40 年（美国能源部）。</p>
+  <div class="oneline"><strong>一句话 ｜</strong>电从 230 或 345 千伏的输电线进来，在变电站降成中压，再在机房旁降成几百伏，才进机柜的电源架。长距离用高电压，是因为电流小、发热少；每降一次压，都要一台变压器。</div>
+
+  <h3>算账</h3>
+  <p>一家外资拆了美国新建数据中心（50 MW 以上、已交付的案子）的成本：每 MW 平均约 4,910 万美元。IT 设备约 3,830 万美元、占 78%，其中伺服器 3,140 万美元；电力设备约 254 万美元、占 5%，其中不断电系统 106 万、变压器和开关设备 75 万、铜排与配电约 50 万美元。只看 AI 专用的资料中心，每 MW 约 5,680 万美元，变压器和开关设备约 91 万美元。</p>
+  <table>
+    <tr><th>每 MW 建置成本（美国新建数据中心）</th><th>金额</th><th>口径</th></tr>
+    <tr><td>IT 设备</td><td class="num">约 3,830 万美元</td><td>占 78%，其中伺服器 3,140 万</td></tr>
+    <tr><td>电力设备</td><td class="num">约 254 万美元</td><td>占 5%</td></tr>
+    <tr><td>其中：不断电系统</td><td class="num">约 106 万美元</td><td>外资估算</td></tr>
+    <tr><td>其中：变压器与开关设备</td><td class="num">约 75 万美元</td><td>约占建置成本 1.5%</td></tr>
+    <tr><td>其中：铜排与配电</td><td class="num">约 50 万美元</td><td>外资估算</td></tr>
+    <tr><td>合计 / AI 专用数据中心</td><td class="num">约 4,910 万 / 约 5,680 万美元</td><td>后者变压器与开关设备约 91 万；不含土地与接网费</td></tr>
+    <tr><td>摊到一座 GB300（132 kW）</td><td class="num">变压器与开关设备约 12 万美元</td><td>LearnInvest 自算；电力设备约 35 万美元</td></tr>
+  </table>
+  <p>这个口径不含土地，也不含接上电网的费用。变电站那台大型变压器多半由电力公司买，再用电费和并网费慢慢收回；所以数据中心帐上看到的，主要是机房旁那一段。把 12 万美元和上一集算的机柜内电源约 9.6 万美元放在一起，是同一个量级——电网这一站花的钱不大，卡住整座机房的时间却最长。</p>
+  <p>谁做哪一块：大型电力变压器有日立能源（日立旗下）、西门子能源、GE Vernova（2026 年完成收购墨西哥的 Prolec GE），韩国的 HD 现代电机、晓星重工、LS Electric，台湾有华城、士电。开关设备与配电有施耐德、伊顿、ABB、西门子能源，台湾有中兴电（气体绝缘开关设备）、亚力（配电盘、开关设备）。铁芯的方向性电磁钢片有日本制铁、JFE、浦项，美国只有 Cleveland-Cliffs 一家在做；套管、仪器变压器等零件的供应商 Trench，GE Vernova 10 月宣布以 90 亿美元收购。</p>
+  <p>最近一季的订单还在增加。西门子能源 11 月 11 日公布 2026 财年（2025 年 10 月到 2026 年 9 月）：电网部门订单约 240 亿欧元、营收约 141 亿欧元，可比成长 26.2%；第四季底在手订单增加到 520 亿欧元，公司说成长主要来自产品业务、特别是变压器；彭博 2026 年 5 月报道它不少业务的订单已经排到 2030 年以后（Energy Connects 转载）。GE Vernova 第三季电气化部门营收年增 51%、有机成长 16%，设备在手订单 422 亿美元、年增 60%（含 Prolec GE 约 50 亿），这一季新订单有机减少 9%，因为去年同季有一笔大单。华城第三季营收约 59.9 亿元新台币、年增约 3%，归母净利约 15.8 亿元、每股盈余 4.55 元；公司说第三季收到美国海关退回的对等关税、大部分在 9 月认列，但科目和金额没有拆开；媒体整理公司说法，北美在手订单超过 200 亿元、AI 相关占两成以上。</p>
+  <p>利润率也比一年前好：西门子能源电网部门 2026 财年利润率 18.9%，前一年 15.8%；华城第三季毛利率约 45%，去年同期约 41.7%（LearnInvest 用财报计算）。但数据中心不是变压器需求的全部。西门子能源说电网投资来自电气化、再生能源和老旧电网更新；一家外资转述，日立能源 2025 年销售里数据中心不到一成，HD 现代电机电力部门订单里 2026 年约占 6%。</p>
+  <div class="limit"><strong>口径与局限：</strong>每 MW 4,910 万美元、变压器与开关设备 75 万美元、1.5% 都是一家外资的估算，不是公司披露值；12 万美元、35 万美元、170 A 对 14 万 A 都是 LearnInvest 自算，132 kW 按 IT 用电的假设成立才适用。视频说的"2019 年以来涨价约 77%"和生产物价指数的"2020 年 1 月以来约 +96%"是两段不同期间、不同口径，不能混用。474 吉瓦是申请量、不是实际用电，约七成五是数据中心的说法来自州长信，查核结果 12 月才出；91.1 吉瓦是 2026/7/22 的初步值。华城毛利率 45% 与 41.7% 为按财报自算，退税的影响科目与金额未拆开。免费预览只展开第 1、2 节正文；第 3～9 节（含台湾公司分工、474 吉瓦倍数、涨价摊到机柜、新产能时程、2027 年三种情境、估值算法、观察清单和三个常见误会）的正文在 Pro 全文，公开预览只有目录级结论，这里不代算、不推测。</div>
+  <div class="oneline"><strong>一句话 ｜</strong>一家外资估计，变压器和开关设备约占美国新建数据中心成本的 1.5%，摊到一座 GB300 约 12 万美元；变电站的大型变压器多半是电力公司买。西门子能源电网部门在手订单 520 亿欧元，GE Vernova 电气化在手订单年增 60%。</div>
+
+  <h3>该盯什么</h3>
+  <ul>
+    <li>12 月德州查核报告：474 吉瓦的接电申请有多少能落地、多少会撤件</li>
+    <li>变压器交期（128 周）与生产者物价指数（2026/10 比 2020/1 约 +96%）有没有回落</li>
+    <li>西门子能源、日立能源下一季财报：在手订单与电网部门利润率是否继续走高</li>
+    <li>华城、士电、中兴电、亚力的每月营收，以及北美在手订单中 AI 相关占比是否守住两成以上</li>
+    <li>美国与台湾新厂是否在 2027 到 2028 年如期投产，扩产有没有过头</li>
+    <li>辉达 800 伏直流里的固态变压器方案，取代的是机房旁那一段，不是变电站大型变压器</li>
+  </ul>
+  <p class="src">来源：美国能源部、美国商务部、POWER 杂志、Wood Mackenzie、匈牙利智慧财产局史料、各公司财报与法说、彭博（Energy Connects 转载）、一家外资成本估算、LearnInvest 自算。原文：<a href="https://learninvest.co/ai-chain/20261202-ep12">learninvest.co/ai-chain/20261202-ep12</a></p>
 </section>
 
 <section id="appendix-a">
@@ -1188,14 +1277,14 @@ a { color: var(--blue); }
     <tr><td>AVC / King Slide</td><td>09</td><td>冷板、接头、滑轨</td></tr>
     <tr><td>Vertiv / Delta / Trane</td><td>10</td><td>机房外散热：CDU、冰水主机、冷却塔；文中另及 Johnson Controls、Carrier、Modine、奇鋐、高力、东元、纬颖</td></tr>
     <tr><td>Delta / Lite-On / Infineon</td><td>11</td><td>供电：电源架、功率晶片、800 V 换代；文中另及康舒、群电、Flex、贸联、Panasonic、顺达、新盛力、AES-KY、立隆、凯美、MPS、Vicor 等</td></tr>
-    <tr><td>Siemens Energy / Hitachi Energy /  Fortune Electric</td><td>12（预告）</td><td>电网与变压器</td></tr>
+    <tr><td>Siemens Energy / Hitachi Energy / Fortune Electric</td><td>12</td><td>电网与变压器：大型变压器、开关设备、铁芯钢片；文中另及 GE Vernova、士电、HD 现代电机、晓星重工、LS Electric、施耐德、伊顿、ABB、中兴电、亚力、日本制铁、JFE、浦项、Cleveland-Cliffs、Trench</td></tr>
   </table>
   <p class="small">注：原站的产业地图明确写着"只列各家做哪一块，不构成投资建议；商标属原所有人"。这份索引沿用同一原则。</p>
 </section>
 
 <footer>
-  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 12 月 1 日。</p>
-  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。已上线 11 集，最后一集（电网）按官方公布的标题与副标题写成预告，未上线内容不做推测。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
+  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 12 月 2 日。</p>
+  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。12 集已全部上线并整理完毕，全系列收齐；正文以免费公开预览为限，会员全文内容未纳入。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
 </footer>
 
 </main>

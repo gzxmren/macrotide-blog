@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一台 AI 机柜的十二站 — LearnInvest 3D 供应链拆解整理笔记</title>
+<title>一台 AI 机柜的十四站 — LearnInvest 3D 供应链拆解整理笔记</title>
 <style>
 :root {
   --paper: #fbfaf7;
@@ -101,7 +101,7 @@ a { color: var(--blue); }
   <div class="nav-title">目录</div>
   <a href="#cover">封面</a>
   <a href="#preface">前言 · 怎么读这本书</a>
-  <a href="#map">十二站地图</a>
+  <a href="#map">十四站地图</a>
   <div class="group">第一程 · 从机柜钻到芯片</div>
   <a href="#ep1">01 整柜 · 订单在，瓶颈是钱和电</a>
   <a href="#ep2">02 芯片 · 两颗邮票拼一颗</a>
@@ -116,6 +116,9 @@ a { color: var(--blue); }
   <a href="#ep10">10 热 · 省水还是省电</a>
   <a href="#ep11">11 供电 · 电流为什么降</a>
   <a href="#ep12">12 电网 · 芯片为什么插不上电</a>
+  <div class="group">第三程 · 从出厂到通电，回到托盘</div>
+  <a href="#ep13">13 出厂到通电 · 插电前那一公里</a>
+  <a href="#ep14">14 配角芯片 · GPU 身边的小芯片</a>
   <div class="group">附录</div>
   <a href="#appendix-a">A · 三本账</a>
   <a href="#appendix-b">B · 口径与局限</a>
@@ -125,19 +128,19 @@ a { color: var(--blue); }
 
 <section id="cover" class="cover">
   <div class="kicker">个人学习整理 · 非投资建议</div>
-  <h1>一台 AI 机柜的十二站</h1>
+  <h1>一台 AI 机柜的十四站</h1>
   <div class="sub">LearnInvest「3D AI 供应链拆解」系列整理笔记</div>
   <div class="rule"></div>
-  <p class="lead">把一台 NVIDIA GB300 机柜拆开，从芯片走到电网。十二个站点，十二个问题，一条贯穿全书的账：钱流向哪里，谁在赚钱，谁在付钱，什么会让它慢下来。</p>
-  <p class="small">整理日期：2026 年 12 月 2 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 12 集已全部上线，全系列收齐。</p>
-  <p style="margin:26px 0 10px;"><a href="ai-rack-twelve-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（46 页）</a></p>
+  <p class="lead">把一台 NVIDIA GB300 机柜拆开，从芯片走到电网，再跟它从工厂走到第一次通电。十四个站点，十四个问题，一条贯穿全书的账：钱流向哪里，谁在赚钱，谁在付钱，什么会让它慢下来。</p>
+  <p class="small">整理日期：2026 年 12 月 11 日 · 底稿来源：learninvest.co/industry/3d-ai-series 及各集公开预览页 · 原 12 集后作者补上第 13、14 集，现 14 集已全部上线，全系列收齐。</p>
+  <p style="margin:26px 0 10px;"><a href="ai-rack-fourteen-stops.pdf" download style="display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;">下载 PDF 电子书（55 页）</a></p>
   <div class="note">这本书是对原系列的<strong>归纳整理</strong>，不是原文复制。每章数据尽量保留原始出处与口径，凡是原作者标注为估算的，这里同样标注。原文为会员内容，公开部分为免费预览；未公开的分析不在此书中。原始版权归 LearnInvest 所有，此版本仅供个人学习阅读。</div>
 </section>
 
 <section id="preface">
   <div class="kicker">前言</div>
   <h2>怎么读这本书</h2>
-  <p>这套系列的做法很特别：它不讲"AI 很火"这种话，而是挑一台具体的机器——NVIDIA GB300 NVL72 机柜，一个柜子里塞了 72 颗 GPU——然后把它拆成十二站，每一站只问几个具体问题。</p>
+  <p>这套系列的做法很特别：它不讲"AI 很火"这种话，而是挑一台具体的机器——NVIDIA GB300 NVL72 机柜，一个柜子里塞了 72 颗 GPU——然后把它拆成十四站，每一站只问几个具体问题。前十二站从机柜往里钻到芯片、再往外走到电网；作者后来又补了两站，回头跟着一台机柜从工厂走到第一次通电，再钻进托盘看 GPU 身边那些小芯片。</p>
   <p>为什么这么做？因为 AI 热潮最后落到一个物理实体上：一台接一台的机柜。四大云厂商今年加起来超过 7000 亿美元的资本开支，很大一部分就是在买这种整柜。但"买了多少"不是最重要的问题，重要的是"钱被谁拿走、产能被什么卡住、这波能持续多久"。</p>
   <p>原作者在每一集里都同时做两件事：用 3D 让你看懂这东西长什么样、在机柜的哪个位置；再用长文把这一站的账算清楚。这本书只保留第二件事，并按统一的格式重新整理。每章的结构是：</p>
   <ul>
@@ -151,11 +154,11 @@ a { color: var(--blue); }
 
 <section id="map">
   <div class="kicker">导读</div>
-  <h2>十二站地图</h2>
-  <p>原作者借用黄仁勋的"五层蛋糕"说法：最底下是能源，往上是芯片，再往上是基础设施（机房和机柜），然后是模型和应用。这套系列拆的是底下三层，它自己叫"硬件账本"。</p>
+  <h2>十四站地图</h2>
+  <p>原作者借用黄仁勋的"五层蛋糕"说法：最底下是能源，往上是芯片，再往上是基础设施（机房和机柜），然后是模型和应用。这套系列拆的是底下三层，它自己叫"硬件账本"。原本是十二站，作者在 12 月又补了两站：先看一台机柜从工厂到通电，再回到托盘看 GPU 身边的配角芯片。</p>
 
   <figure>
-  <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="十二站拆解路径示意图">
+  <svg viewBox="0 0 720 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="十四站拆解路径示意图">
     <title>从一台机柜出发的两个拆解方向</title>
     <rect x="278" y="18" width="164" height="76" rx="8" fill="#f6ece8" stroke="#8c3a2e" stroke-width="1.5"/>
     <text x="360" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#8c3a2e">一台 GB300 机柜</text>
@@ -200,9 +203,19 @@ a { color: var(--blue); }
       <rect x="454" y="324" width="232" height="34" rx="6" fill="#edf3ed" stroke="#c9dacb"/>
       <text x="466" y="345" font-weight="600" fill="#3d6b47">12</text><text x="496" y="345" fill="#3d6b47">电网 · 芯片为什么插不上电</text>
     </g>
-    <text x="360" y="382" text-anchor="middle" font-size="11" fill="#8b8880">十二站全部上线，全系列收齐</text>
+
+    <path d="M360 358 L360 380" fill="none" stroke="#8c3a2e" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="360" y="398" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">第三程 · 回到机柜本身</text>
+
+    <g font-size="11.5" fill="#23231f">
+      <rect x="34" y="412" width="652" height="34" rx="6" fill="#f6ece8" stroke="#e3c9c2"/>
+      <text x="46" y="433" font-weight="600" fill="#8c3a2e">13</text><text x="76" y="433">出厂到通电 · 机柜插电前那一公里，Vertiv 为什么买洗管子公司</text>
+      <rect x="34" y="452" width="652" height="34" rx="6" fill="#f6ece8" stroke="#e3c9c2"/>
+      <text x="46" y="473" font-weight="600" fill="#8c3a2e">14</text><text x="76" y="473">配角芯片 · GPU 连开机都要靠别人，BMC、时钟、电容各做什么</text>
+    </g>
+    <text x="360" y="502" text-anchor="middle" font-size="11" fill="#8b8880">十四站全部上线，全系列收齐（12 站 + 作者后补 2 站）</text>
   </svg>
-  <figcaption>图 0 · 十二站拆解路径。一台机柜是起点，向芯片方向钻六层，向电网方向走六站。整理绘制。</figcaption>
+  <figcaption>图 0 · 十四站拆解路径。一台机柜是起点，向芯片方向钻六层，向电网方向走六站；最后两站回头跟机柜从工厂到通电，再钻进托盘。整理绘制。</figcaption>
   </figure>
 
   <div class="map">
@@ -217,9 +230,11 @@ a { color: var(--blue); }
     <div><b>09</b> 液冷接头 · 没漏水，芯片为什么变慢</div>
     <div><b>10</b> 热 · 热和水最后去哪</div>
     <div><b>11</b> 供电 · 喂一台机柜，电流为什么降</div>
-    <div class="future"><b>12</b> 电网 · 芯片买了，为什么插不上电（未上线）</div>
+    <div><b>12</b> 电网 · 芯片买了，为什么插不上电</div>
+    <div><b>13</b> 出厂到通电 · 一台机柜插电前要过哪些关</div>
+    <div><b>14</b> 配角芯片 · GPU 身边那些不起眼的小芯片</div>
   </div>
-  <p>前六站是"往里钻"：整柜 → 芯片 → 内存 → 封装 → 载板。后六站是"往外走"：网络 → 自研芯片 → 液冷 → 散热 → 供电 → 电网。钱在其中分配得极不均匀——大部分流向芯片，台系公司强在组装、供电、散热、滑轨和板材，赚的是量和人工。</p>
+  <p>前六站是"往里钻"：整柜 → 芯片 → 内存 → 封装 → 载板。中间六站是"往外走"：网络 → 自研芯片 → 液冷 → 散热 → 供电 → 电网。最后两站作者后来补上，是"回到机柜本身"：从出厂到第一次通电，再钻进托盘看那些配角芯片。钱在其中分配得极不均匀——大部分流向芯片，台系公司强在组装、供电、散热、滑轨和板材，赚的是量和人工。</p>
   <div class="oneline">读这套系列，要同时记三本账：钱账（谁付钱、还能付多久）、量账（每月出多少柜、谁的收入跟着涨）、时间账（机房和电力能不能按时到位）。</div>
 </section>
 
@@ -1229,10 +1244,207 @@ a { color: var(--blue); }
   <p class="src">来源：美国能源部、美国商务部、POWER 杂志、Wood Mackenzie、匈牙利智慧财产局史料、各公司财报与法说、彭博（Energy Connects 转载）、一家外资成本估算、LearnInvest 自算。原文：<a href="https://learninvest.co/ai-chain/20261202-ep12">learninvest.co/ai-chain/20261202-ep12</a></p>
 </section>
 
+<section id="ep13">
+  <div class="kicker">第 13 站 · 2026/12/04</div>
+  <h2>出厂到通电：机柜插电前那一公里</h2>
+  <p class="small">官方标题 Factory to Power-on · 副标题 What a rack goes through before first power-on · 涉及 Vertiv、鸿海（Foxconn）、广达（Quanta）；文中另提 Wiwynn、纬创、英业达、Supermicro、Lenovo、Dell、PurgeRite、Milton Street Capital</p>
+  <div class="cards">
+    <div class="card"><strong>量：</strong>一座 GB200 NVL72 有 18 个计算托盘、9 个交换托盘、8 层电源架，满载约 120 kW（辉达使用者指南）。Supermicro 一份 2025 年简报说能同时烧机 80 柜、每柜 120 kW、连续 48 小时，等于同时吃下约 9.6 MW（LearnInvest 自算）。</div>
+    <div class="card"><strong>钱：</strong>Vertiv 说买 PurgeRite 的价钱约是它 2026 年预期 EBITDA 的 10 倍；10-K 记载总对价 11.383 亿美元，约三分之一是"客户关系"无形资产。交割付现金约 10 亿美元，另有最多 2.5 亿美元与 2026 年目标挂钩。</div>
+    <div class="card"><strong>时间：</strong>管子要在机柜接上之前洗干净、接上后马上注冷却液；机柜到场还要上电、更新韧体、再跑一次满载测试才验收。一座约 400 万美元的机柜（分析师估计）晚一天通电，光折旧就约 2,200 美元（LearnInvest 自算，按五年折旧）。</div>
+  </div>
+  <p class="lead">机柜出厂不等于开始赚钱。从组装、烧机、运送，到机房洗管、验收，这最后一公里决定一台机柜哪天真正开始工作。Vertiv 花约 10 倍 EBITDA 买一家洗管子公司，买的是机柜接水之前的活，以及毛利率高于平均的服务收入。这一站不拆新零件，讲的是把前 12 站串起来的那条路。</p>
+
+  <h3>这一站在讲什么</h3>
+  <p>影片从一个问题开场：做散热设备的 Vertiv，为什么要花约 10 亿美元买一家洗管子的公司？PurgeRite 位于休士顿，不做芯片也不做散热设备，只帮机房冲洗、 purge、过滤管路。答案藏在一台机柜从工厂到通电的路上：全新的管子里面有污垢、腐蚀物和施工碎屑，而每颗芯片上的冷板，水流通道只有约 0.1 毫米宽；机柜插电前不把管子洗干净，一点碎屑就能堵住通道。</p>
+  <p>这一集先列出路上的九家公司，再跟一台机柜走完全程。工厂端先按托盘当完整伺服器测（有厂商叫 L10），再把 18 个计算托盘和 9 个交换托盘装进一个柜子、整柜当一台机器测（L11），接着烧机让坏零件在出厂前现形。Supermicro 整柜用做过防震测试的木箱、气垫车运送；Lenovo 的液冷机柜出货时不装水，只灌加压氮气。机房那头在机柜到场前先试压找漏，再用越来越细的滤网冲水、取样验到干净，紧接着注冷却液。机柜滚进机位、接上水和电，按辉达指南的顺序上电、更新韧体，72 颗 GPU 再跑一次满载测试才签收。</p>
+  <p>这一章补的是影片没讲完的部分：Vertiv 怎么付钱、这个价怎么读；洗管每一步的条件；辉达的上电顺序、韧体和验收清单；组装厂在这条路上赚多少；散热厂为什么抢着买服务；台湾在哪一段；接下来盯什么。影片片尾说，交易条件在第 2 节、洗管每一步在第 3 节、辉达清单在第 4 节，这些正文在 Pro 全文，公开预览读不到，这里不代写。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="机柜从工厂到通电的四段八步">
+    <title>从出厂到通电：四段路、八个检查点</title>
+    <text x="30" y="26" font-size="13" font-weight="600" fill="#23231f">从出厂到通电：四段路，机柜要过八关</text>
+    <rect x="30" y="46" width="150" height="76" rx="8" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="105" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">工厂 · 测试</text>
+    <text x="105" y="90" text-anchor="middle" font-size="10.5" fill="#4a4841">L10 测托盘</text>
+    <text x="105" y="108" text-anchor="middle" font-size="10.5" fill="#4a4841">L11 测整柜</text>
+    <path d="M180 84 L206 84" stroke="#8c3a2e" stroke-width="2.2" fill="none" marker-end="url(#a13)"/>
+    <rect x="206" y="46" width="150" height="76" rx="8" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="281" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5a7a">工厂 · 烧机</text>
+    <text x="281" y="90" text-anchor="middle" font-size="10.5" fill="#4a4841">让坏零件先坏</text>
+    <text x="281" y="108" text-anchor="middle" font-size="10.5" fill="#6f6d64">Supermicro 简报：80 柜/48h</text>
+    <path d="M356 84 L382 84" stroke="#8c3a2e" stroke-width="2.2" fill="none" marker-end="url(#a13)"/>
+    <rect x="382" y="46" width="150" height="76" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="457" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#4a4841">运送</text>
+    <text x="457" y="90" text-anchor="middle" font-size="10.5" fill="#4a4841">一柜一木箱 · 气垫车</text>
+    <text x="457" y="108" text-anchor="middle" font-size="10.5" fill="#6f6d64">液冷柜不装水，灌氮气</text>
+    <path d="M532 84 L558 84" stroke="#8c3a2e" stroke-width="2.2" fill="none" marker-end="url(#a13)"/>
+    <rect x="558" y="46" width="132" height="76" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="624" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#8c3a2e">机房 · 洗管</text>
+    <text x="624" y="90" text-anchor="middle" font-size="10.5" fill="#8c3a2e">试压 → 冲洗</text>
+    <text x="624" y="108" text-anchor="middle" font-size="10.5" fill="#8c3a2e">验水 → 注冷却液</text>
+
+    <rect x="30" y="148" width="330" height="150" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="46" y="172" font-size="11.5" font-weight="600" fill="#8c3a2e">为什么非洗不可</text>
+    <text x="46" y="196" font-size="10.5" fill="#4a4841">新管内有腐蚀物、污垢、施工碎屑</text>
+    <text x="46" y="218" font-size="10.5" fill="#4a4841">冷板流道约 100 微米（0.1 mm）</text>
+    <text x="46" y="240" font-size="10.5" fill="#4a4841">ASHRAE 2019 白皮书：50～500 微米</text>
+    <text x="46" y="262" font-size="10.5" fill="#4a4841">OCP 2025/3 指南：末道滤网 5 微米</text>
+    <text x="46" y="284" font-size="10.5" fill="#4a4841">冲到浊度稳定低于 5 NTU</text>
+    <rect x="380" y="148" width="310" height="150" rx="8" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="396" y="172" font-size="11.5" font-weight="600" fill="#3d6b47">到场之后 · 辉达顺序</text>
+    <text x="396" y="196" font-size="10.5" fill="#4a4841">电源架先上，再交换托盘，计算托盘最后</text>
+    <text x="396" y="218" font-size="10.5" fill="#4a4841">更新约 10 类韧体</text>
+    <text x="396" y="240" font-size="10.5" fill="#4a4841">72 GPU 再跑一次满载测试</text>
+    <text x="396" y="262" font-size="10.5" fill="#4a4841">验收涵盖性能、满载、网络，然后签收</text>
+    <text x="396" y="288" font-size="10" fill="#6f6d64">具体条件与清单在 Pro，此处只有目录级结论</text>
+    <text x="30" y="316" font-size="10" fill="#6f6d64">四段：工厂测试 → 烧机 → 运送 → 机房洗管通电。图为流程示意，非工程图纸。</text>
+    <defs>
+      <marker id="a13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>图 13 · 一台机柜从工厂到通电的四段路，以及洗管与上电两个关键检查点。按原文公开预览的数据整理绘制，非工程图纸。</figcaption>
+  </figure>
+
+  <p class="q"><strong>Q｜为什么不直接在工厂灌满水，到场接上就能用？</strong> 机柜里的水和机房里的水是两套独立的回路。列管是在现场搭的，施工留下的碎屑只能在现场清掉——这正是 OCP 这份指南要处理的那一步。机柜本身怎么出货则各家不同：Lenovo 说不装水、灌氮气，Supermicro 说接上液冷就能用，两家都没解释为什么。</p>
+  <p>工厂端先把每个托盘当完整伺服器测。Supermicro 叫 L10、整柜 L11、几柜连成丛集 L12；L11 会一起测运算节点、网路、电力分配和散热。L 层级是业界简称，不是正式标准：纬颖的 L10 偏向组装，华硕说 L10 测单一节点、L11 测整柜含 NVLink 网路。烧机的道理来自"浴缸曲线"——电子产品故障率在出厂初期最高、很快下降，长期稳定，到寿命末期才又上升（NIST 工程统计手册）；烧机就是在出货前让它跑一阵，把早坏的挑掉（NASA 喷射推进实验室 2015 年简报）。</p>
+  <p>烧多久、什么算过，没有公司公布。"48 小时"只出现在 Supermicro 那一张简报；鸿海的"至少一周"讲的是整柜测试，和烧机不一定是同一件事。机房那头，OCP 2025 年 3 月的指南写得很清楚：洗管要在机柜和 CDU 接上之前做，清的是每排机柜底下的列管。原因很实际——单相冷板的流道只有约 100 微米宽，ASHRAE 2019 年白皮书给的区间是 50 到 500 微米，一颗碎屑堵住，上面的芯片就少水、变热（第 9 站讲过缺水会让晶片自己降速）。</p>
+  <div class="oneline"><strong>一句话 ｜</strong>机柜出厂不等于开始赚钱：工厂测托盘、测整柜、烧机，运送时机柜液冷不装水；机房在机柜到场前先试压、冲洗、验水、注冷却液，机柜到场后按辉达顺序上电、更新韧体、跑满载才签收。这四段路决定它哪天真正开始工作。</div>
+
+  <h3>算账</h3>
+  <p>Vertiv 2025 年 11 月 3 日宣布向 Milton Street Capital 买 PurgeRite，12 月 4 日交割，条件分两块：交割时付现金约 10 亿美元，另有最多 2.5 亿美元，看 PurgeRite 有没有达成 2026 年的绩效指标（或有对价、earn-out）。交易需通过美国反垄断（HSR）审查，新闻稿只说用现金支付，没说钱从哪来。</p>
+  <table>
+    <tr><th>Vertiv 买 PurgeRite</th><th>数字</th><th>口径</th></tr>
+    <tr><td>交割现金对价</td><td class="num">约 10 亿美元</td><td>Vertiv 新闻稿</td></tr>
+    <tr><td>或有对价（earn-out）</td><td class="num">最多 2.5 亿美元</td><td>看 2026 年绩效指标是否达成；指标未公布</td></tr>
+    <tr><td>10-K 记载总对价</td><td class="num">11.383 亿美元</td><td>审计师关键审计事项；会计处理仍属初步</td></tr>
+    <tr><td>其中"客户关系"无形资产</td><td class="num">3.726 亿美元</td><td>初步公允价值，约占三分之一</td></tr>
+    <tr><td>隐含 2026 年预期 EBITDA</td><td class="num">约 1 亿美元</td><td>按约 10 倍倒算，LearnInvest 自算，含预期成本协同</td></tr>
+    <tr><td>同年买的 Great Lakes（机柜与机箱）</td><td class="num">约 2 亿美元 / 约 11.5 倍 EBITDA</td><td>两个倍数接近</td></tr>
+    <tr><td>Vertiv 2025 年营收 / 服务营收</td><td class="num">102.3 亿 / 18.4 亿美元</td><td>10 亿美元约为一年营收十分之一、服务营收一半多（LearnInvest 自算）</td></tr>
+    <tr><td>晚一天通电的成本</td><td class="num">约 2,200 美元</td><td>一座约 400 万美元机柜按五年折旧的每天折旧，LearnInvest 自算</td></tr>
+  </table>
+  <p>价钱怎么读：Vertiv 说约 10 倍 2026 年预期 EBITDA（含预期成本协同），若 earn-out 真的付了，倍数会低于 10 倍。倒推 PurgeRite 的 2026 年预期 EBITDA 约 1 亿美元（LearnInvest 自算，含协同）。Vertiv 只讲结果、不讲指标是什么；一种读法是 2026 年够好才付 earn-out，而那时支撑倍数的获利也更高（这是我们的推论）。新闻稿说 PurgeRite 的客户包括超大规模业者和一线 colocaton 业者。</p>
+  <p>10-K 的 11.383 亿美元和新闻稿的约 10 亿美元差约 1.38 亿美元。我们读到的 10-K 段落没有拆解这段差额，可能包含 earn-out 估计和交割调整，不该读成 earn-out 已经付出。组装厂这边，五家台湾大厂 2026 年前九个月的全公司毛利率是 4.4% 到 8.6%，这是全公司数字、不是做一座机柜的毛利率；一位分析师估计鸿海、广达、纬创 2026 年做了约八成机柜，但没找到洗管这一步有台湾公司参与。</p>
+  <div class="limit"><strong>口径与局限：</strong>约 10 倍 EBITDA、隐含约 1 亿美元 EBITDA、9.6 MW、2,200 美元、约八成机柜都是倒算或分析师估计，不是公司披露值；"40 万美元一座机柜"是分析师估计，"五年折旧"是本书假设。11.383 亿美元与约 10 亿美元之间约 1.38 亿美元的差额，10-K 读到的部分没有拆解，会计处理仍属初步；"48 小时/80 柜"只出自 Supermicro 一张 2025 年简报，鸿海的"一周"是整柜测试、不等于烧机。免费预览只展开第 1、2 节正文；第 3 节（洗管每一步的压力、滤径、流速与水质门槛）、第 4 节（辉达三份清单）、第 5 节以后（五家组装厂毛利率、六笔散热并购、台湾分工、观察清单和三个常见误会）的正文在 Pro 全文，公开预览只有标题和结论，这里不代写、不推测。</div>
+  <div class="oneline"><strong>一句话 ｜</strong>Vertiv 交割付约 10 亿美元现金、最多再加 2.5 亿美元，买的是约 10 倍预期 EBITDA 的洗管生意；10-K 记总对价 11.383 亿美元，约三分之一是客户关系。这桩交易买的其实是机柜接水之前的活，和毛利率高于平均的服务收入。</div>
+
+  <h3>该盯什么</h3>
+  <ul>
+    <li>Vertiv 下一季财报的服务营收，以及 earn-out 有没有提列、按多少提列</li>
+    <li>台湾组装厂（鸿海、广达、纬创、纬颖）每月营收与毛利率，看整机柜业务有没有改善全公司毛利率</li>
+    <li>Supermicro 的毛利率，以及它整柜烧机与部署服务的接单情况</li>
+    <li>辉达使用者指南、OCP 洗管指南有没有出新版本，上电顺序或水质门槛是否变化</li>
+    <li>散热厂还会不会继续买服务公司：Vertiv 三年内买了 CDU、机柜、美国与欧洲各一家洗管/调试厂</li>
+  </ul>
+  <p class="src">来源：Vertiv 新闻稿与 2025 年 10-K、NVIDIA 使用者指南与版本说明、OCP 2025 年 3 月调试前指南、ASHRAE 2019 白皮书、NIST 工程统计手册、NASA JPL 简报、Supermicro／Lenovo／Dell 产品文件、各公司揭露、分析师估计、LearnInvest 自算。原文：<a href="https://learninvest.co/ai-chain/20261204-ep13">learninvest.co/ai-chain/20261204-ep13</a></p>
+</section>
+
+<section id="ep14">
+  <div class="kicker">第 14 站 · 2026/12/05</div>
+  <h2>配角芯片：GPU 连开机都要靠别人</h2>
+  <p class="small">官方标题 Supporting Chips · 副标题 What the small chips around the GPU do · 涉及 Aspeed（信骅）、TXC（台湾晶技）、Yageo（国巨）；文中另提 Nuvoton（新唐）、Insyde（系微）、Siward（希华）、Parade（谱瑞）、uPI、Walsin（华新科）、Supermicro、Lenovo、AMI、Lattice、NVIDIA 等，共 14 家</p>
+  <div class="cards">
+    <div class="card"><strong>量：</strong>一座 NVL72 有 72 颗 GPU、36 颗 Grace、18 个计算托盘 BMC，还有数十万颗 MLCC；一座 NVL72 的 MLCC 估算约 24 万到 45 万颗（模型标注不同），换算下来每颗 GPU 约 3,000 多到 6,000 多颗（LearnInvest 自算）。</div>
+    <div class="card"><strong>钱：</strong>单颗便宜、数量吓人。一家分析师机构估一座机柜的 MLCC 从 GB300 的约 1,530 美元，涨到下一代 Vera Rubin 的约 4,320 美元、约 2.8 倍（媒体引用）。MLCC 和电源各自只占一座机柜的 0%～1%。</div>
+    <div class="card"><strong>变：</strong>四个方向——功耗上去数量跟着多（MLCC、GPU 电源晶片）；有些被并进大晶片（ConnectX-8 内建 PCIe switch）；规格往安全走（信骅第八代 BMC 内建安全启动）；位置和形态改变（电源搬到 GPU 正下方）。</div>
+  </div>
+  <p class="lead">这一站最反直觉的一句话是：这台机器里最强的晶片，连自己都开不了机。开机、对时、救回讯号、稳住供电、把结果送出去，靠的是托盘上一整组小晶片。这些零件单价都很低，所以相关公司的 AI 故事讲的不是一座机柜卖多少钱，而是量、规格，以及会不会被整合掉。</p>
+
+  <h3>这一站在讲什么</h3>
+  <p>影片从一个矛盾开场：机柜里最强的晶片，自己开不了机。辉达的 DGX GB200 使用者指南说，要打开一个计算托盘，工程师得送一个 "On" 指令给托盘上的 BMC（基板管理控制器）；托盘关机时，BMC 仍然醒着。GPU 拿到最多聚光灯，但开机、对时、抢救讯号、稳住电压、把结果送出去，都靠托盘上的配角。</p>
+  <p>这一集列出 14 家公司，再跟一个托盘开机：BMC 一直醒着，远端一声令下托盘启动，电流流进来，石英振荡器和时钟晶片给出同一个节拍，retimer 把糊掉的高速讯号重写干净，两颗 Grace 从快闪记忆体读启动韧体、设定记忆体、找到每颗 GPU、交给作业系统；GPU 开始算，功耗瞬间跳升，一堆小开关轮流供电、MLCC 补上更快的抖动；ConnectX 把结果送别的机柜，BMC 整晚盯着温度、电力和错误。最大的意外是：72 颗 GPU 旁边，坐着数十万颗小小的电容。</p>
+  <p>这一章补的是影片没讲完的部分：每种配角晶片怎么运作、在托盘哪个位置（哪些位置辉达没公布）、一座机柜各有多少、随什么增长、厂商披露了什么、这一站一年值多少、下一代和 2027 年怎么变、台湾公司各做什么。免费预览公开了第 1、2 节正文；第 3 节以后（时钟与讯号细节、Grace 与 GPU 分工、供电交接、各零件的数量价值与一年规模、下一代与 2027 年三种情境、九家台湾公司逐一分析、三个常见误会）只有目录级结论，正文在 Pro 全文，这里不代写。</p>
+
+  <figure>
+  <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一个计算托盘开机的十步">
+    <title>一个托盘开机：从 BMC 醒来到把结果送出去</title>
+    <text x="30" y="26" font-size="13" font-weight="600" fill="#23231f">一个计算托盘开机：谁先醒、谁接手</text>
+    <rect x="30" y="46" width="156" height="66" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="108" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8c3a2e">01 BMC 一直醒着</text>
+    <text x="108" y="88" text-anchor="middle" font-size="10.5" fill="#4a4841">自带处理器、记忆体、网路</text>
+    <text x="108" y="103" text-anchor="middle" font-size="10" fill="#6f6d64">Supermicro 说明</text>
+    <path d="M186 79 L206 79" stroke="#8c3a2e" stroke-width="2" fill="none" marker-end="url(#a14)"/>
+    <rect x="206" y="46" width="156" height="66" rx="8" fill="#eaf0f4" stroke="#2c5a7a"/>
+    <text x="284" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c5a7a">02 远端下 "On"</text>
+    <text x="284" y="88" text-anchor="middle" font-size="10.5" fill="#4a4841">Redfish ComputerSystem.Reset</text>
+    <text x="284" y="103" text-anchor="middle" font-size="10" fill="#6f6d64">辉达使用者指南</text>
+    <path d="M362 79 L382 79" stroke="#2c5a7a" stroke-width="2" fill="none" marker-end="url(#a14)"/>
+    <rect x="382" y="46" width="156" height="66" rx="8" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="460" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3d6b47">03 电力进来</text>
+    <text x="460" y="88" text-anchor="middle" font-size="10.5" fill="#4a4841">电源架送约 50 V 直流</text>
+    <text x="460" y="103" text-anchor="middle" font-size="10" fill="#6f6d64">经背后铜排（第 11 站）</text>
+    <path d="M538 79 L558 79" stroke="#3d6b47" stroke-width="2" fill="none" marker-end="url(#a14)"/>
+    <rect x="558" y="46" width="132" height="66" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="624" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4a4841">04 对时 · 05 救讯号</text>
+    <text x="624" y="88" text-anchor="middle" font-size="10.5" fill="#4a4841">石英振荡器 · 时钟</text>
+    <text x="624" y="103" text-anchor="middle" font-size="10.5" fill="#4a4841">retimer 重写干净讯号</text>
+
+    <rect x="30" y="132" width="330" height="106" rx="8" fill="#edf3ed" stroke="#3d6b47"/>
+    <text x="46" y="155" font-size="11.5" font-weight="600" fill="#3d6b47">06～07 Grace 接手</text>
+    <text x="46" y="178" font-size="10.5" fill="#4a4841">从两条 SPI 快闪开机链读 BIOS</text>
+    <text x="46" y="199" font-size="10.5" fill="#4a4841">先初始化记忆体，列 PCI 装置，再载入作业系统</text>
+    <text x="46" y="220" font-size="10.5" fill="#4a4841">与两颗 GPU 的私连约快 7 倍（分析师估计）</text>
+    <rect x="380" y="132" width="310" height="106" rx="8" fill="#f6ece8" stroke="#8c3a2e"/>
+    <text x="396" y="155" font-size="11.5" font-weight="600" fill="#8c3a2e">08～10 GPU 算、稳电、送结果</text>
+    <text x="396" y="178" font-size="10.5" fill="#4a4841">功耗瞬间跳升，小开关每秒切数十万次</text>
+    <text x="396" y="199" font-size="10.5" fill="#4a4841">MLCC 贴在 GPU 旁补上更快抖动</text>
+    <text x="396" y="220" font-size="10.5" fill="#4a4841">ConnectX 送结果；BMC 整晚监控</text>
+    <rect x="30" y="254" width="660" height="54" rx="8" fill="#f4f2ec" stroke="#dedbd2"/>
+    <text x="46" y="276" font-size="11" font-weight="600" fill="#23231f">座上诸位：18 BMC（信骅、新唐）· 36 Grace · 72 网路晶片 · 数十万颗 MLCC（国巨、华新科等）</text>
+    <text x="46" y="297" font-size="10" fill="#6f6d64">辉达未公布 GB300 托盘上这些零件的确切位置、料号与供应商，图中位置为示意。</text>
+    <defs>
+      <marker id="a14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>图 14 · 一个计算托盘开机的十个步骤，以及 GPU 身边的配角芯片。按原文公开预览的数据整理绘制，非工程图纸。</figcaption>
+  </figure>
+
+  <p class="q"><strong>Q｜BMC 这么重要，为什么不直接做进 Grace 或 GPU 里？</strong> BMC 必须在主系统关机或当掉时还继续工作，才能把它打开或重开，所以它自带处理器、记忆体和网路、独立运作。并进主晶片，主晶片一挂，看护的人也跟着挂（这是我们的读法）。另一个 Q 问整柜是不是也按这个顺序开机：不是。这里讲的是单一托盘内部的晶片顺序；整柜先开哪几个托盘另有规则——NVLink 交换托盘先、计算托盘后（辉达使用者指南）。</p>
+  <p>一个 GB200 NVL72 有 18 个计算托盘，每个 1U、2 颗 Grace、4 颗 Blackwell GPU，另有 9 个 NVLink 交换托盘、每个 2 颗 NVSwitch（辉达 DGX GB200 使用者指南）。GB300 的每个计算托盘同样是 4 GPU 加 2 Grace，整柜 72 颗 Blackwell Ultra、36 颗 Grace。网路方面，GB200 托盘用 4 张 ConnectX-7（单埠 400G），GB300 托盘用 2 张网路板上的 4 颗 ConnectX-8，每颗 GPU 有 800 Gb/s（辉达）。辉达没有公布 GB300 托盘上这些小零件的确切位置、料号和供应商，原文 3D 图里的位置都是示意。</p>
+  <p>开机十步走下来：托盘关机、BMC 醒着 → 远端送 Redfish "On" → 电源架送约 50 V 直流进铜排 → 石英振荡器定频、时钟晶片分发 → 长走线上讯号糊了就由 retimer 重写 → Grace 从快闪记忆体的两条开机链读系统 BIOS、BMC 可以先把 Grace 压在 reset 直到韧体写好 → 照 UEFI 规格先初始化记忆体、列 PCI 装置、再载入作业系统 → GPU 开算、功耗瞬跳，多相降压的小开关轮流送电、更快的抖动交给 GPU 旁边的 MLCC → ConnectX 把结果打包送别的机柜（第 7 站）→ BMC 整晚盯温度、风扇、电压、记错误，必要时远端重开。</p>
+  <div class="oneline"><strong>一句话 ｜</strong>一个计算托盘是 2 颗 Grace 加 4 颗 GPU，外加一整组配角：永远醒着的 BMC 送命令开机，时钟和韧体接力，GPU 开算时电源晶片与 MLCC 稳住电力，最后网路晶片把结果送出去、BMC 整晚看着。</div>
+
+  <h3>算账</h3>
+  <p>先看量。辉达指南给的是 72 GPU、36 Grace、每个计算托盘一颗 BMC；Nichidenbo 这家台湾被动元件经销商数出一座 GB200 NVL72 约 44.1 万颗 MLCC（2024 年媒体引用），国内外分析师对 GB300 的估算约 30 万到 45 万颗，原文"三行结论"给的区间是约 24 万到 45 万颗（模型标注不同）。三星电机新闻稿说 AI 伺服器用的 MLCC 是一般伺服器的十倍以上。把这些摊到每颗 GPU，是约 3,000 多到 6,000 多颗（LearnInvest 自算）。</p>
+  <table>
+    <tr><th>配角零件</th><th>数字</th><th>口径</th></tr>
+    <tr><td>BMC（基板管理控制器）</td><td class="num">每个计算托盘 1 颗，一座 18 颗</td><td>辉达使用者指南</td></tr>
+    <tr><td>Grace CPU</td><td class="num">36 颗（每托盘 2 颗）</td><td>辉达使用者指南／参考架构</td></tr>
+    <tr><td>MLCC 数量</td><td class="num">GB200 约 44.1 万颗；GB300 估约 24 万～45 万颗</td><td>Nichidenbo 实测（媒体引用）／国内外分析师估算，模型标注不同</td></tr>
+    <tr><td>每颗 GPU 摊到的 MLCC</td><td class="num">约 3,000 多～6,000 多颗</td><td>LearnInvest 自算</td></tr>
+    <tr><td>一座 GB300 的 MLCC 金额</td><td class="num">约 1,530 美元</td><td>一家分析师机构，媒体引用；不到机柜售价千分之一</td></tr>
+    <tr><td>Vera Rubin 的机柜 MLCC 金额</td><td class="num">约 4,320 美元（约 2.8 倍）</td><td>同一家分析师机构，媒体引用</td></tr>
+    <tr><td>2027 年全部 AI 伺服器的 MLCC</td><td class="num">约 8.93 亿美元</td><td>一家分析师机构；正文推演在 Pro</td></tr>
+    <tr><td>信骅 2025 年营收</td><td class="num">90.85 亿元新台币，同比 +40.6%</td><td>公司公告，媒体整理</td></tr>
+    <tr><td>国巨 AI 相关营收占比</td><td class="num">第三季接近 20%（第二季 16%）</td><td>法说会，媒体整理</td></tr>
+    <tr><td>信骅在伺服器 BMC 的份额</td><td class="num">约 70%（部分媒体 70%～80%）</td><td>国内外分析师估计；公司未公布自己的数字</td></tr>
+  </table>
+  <p>钱的部分是"单价低、数量大"：一座 GB300 全部 MLCC 约 1,530 美元，跟第 11 站引的机柜售价一比，不到千分之一；MLCC 和电源各自只占机柜物料成本的 0%～1%。信骅的 AST2600 是第七代、28 奈米，号称全球第一颗 28 奈米 BMC；AST2700 是第八代、12 奈米、四颗 Cortex-A35 核心跑 1.6 GHz、支援 PCIe Gen4 与 DDR5，还内建 OCP 定义的 Caliptra"矽信任根"做安全启动。分析师估伺服器 BMC 约七成来自信骅，但公司自己只说"市占第一"。新唐列出 NPCM7xxR 系列（NPCM730R、NPCM705R）瞄准资料中心与超大业者；辉达文件没说这托盘用哪家，Lenovo 自己 GB300 机柜的指南列的是信骅 AST2600，没找到新唐用在辉达机柜的公开资料。</p>
+  <p>韧体这一块：Grace 从快闪记忆体的两条开机链（Boot Chain 0 和 1）读系统 BIOS，辉达没说两条怎么分工，常见做法是坏一条换另一条（我们的推断）。能找到的线索指向美国 AMI——Lenovo 指南说 Grace 系统 BIOS 和 BMC 韧体都基于 AMI 程式码；AMI 2025 年 9 月说它的启动与 BMC 韧体通过辉达 GB200／GB300 NVL72 测试；Lattice Semiconductor 2026 年 7 月买下 AMI。台湾的系微做 InsydeH2O UEFI 韧体，也做 Supervyse 这个 OpenBMC 产品，它说自己强项在笔电、估 AI PC 笔电 BIOS 约六成（2026 年 11 月，媒体整理）。规格在往模组化走：OCP 的 DC-SCM 把管理与安全硬体从主板搬到模组上，最新版 Rev 2.2 于 2025 年 10 月提交；辉达把 GB200 NVL72 设计捐给 OCP 时说，交换与计算托盘用的新版 DC-SCM 比现行标准小 10%。</p>
+  <div class="limit"><strong>口径与局限：</strong>24 万～45 万颗、每 GPU 3,000 多～6,000 多颗、每颗 1,530 美元、Vera Rubin 4,320 美元、2.8 倍、8.93 亿美元、信骅约 70% 份额、AI PC BIOS 约六成都是估算或媒体引用，不是公司披露值；"约七倍私连""两条开机链互为备援"（后者为常见设计推断）、"并进主晶片会一起挂掉"是原文或我们的推断。辉达未公布 GB300 托盘上这些零件的确切位置、料号和供应商；Supermicro 手册里的信骅 AST2600 是它自家平台、不是辉达的托盘，只是例子。免费预览只展开第 1、2 节正文；第 3 节以后（时钟、retimer、Grace 与 GPU 分工、各零件数量与一年规模、下一代与 2027 年三种情境、九家台湾公司逐一分析、三个常见误会）正文在 Pro 全文，公开预览只有目录级结论，这里不代算、不推测。</div>
+  <div class="oneline"><strong>一句话 ｜</strong>一座机柜有 18 颗 BMC、36 颗 Grace、72 颗网路晶片和数十万颗 MLCC，但 MLCC 和电源各只占机柜成本的 0%～1%。信骅估占伺服器 BMC 约七成、2025 年营收同比增 40.6%；这些公司的 AI 故事讲的是量、规格和会不会被整合掉，不是一座机柜卖多少钱。</div>
+
+  <h3>该盯什么</h3>
+  <ul>
+    <li>九家台湾上市公司的每月营收：信骅、新唐、系微、台湾晶技、希华、谱瑞、uPI、国巨、华新科</li>
+    <li>国巨与 uPI 的 AI 相关营收占比是否继续上升（国巨第三季已接近两成）</li>
+    <li>信骅第八代 AST2700 的安全启动、OCP DC-SCM 模组化规格的采用进度</li>
+    <li>MLCC 价格与产能：分析师说价格先转向、产能要到 2027 年才扩充，留意是需求吸收新产能还是价格回档</li>
+    <li>2027 年三种情境（需求吸收新产能／新产能压价／BMC 先经历库存调整）哪一种先出现</li>
+    <li>辉达 3 月发表的下一代托盘：哪些配角被并进大晶片、电源是否真搬到 GPU 下方</li>
+  </ul>
+  <p class="src">来源：NVIDIA DGX GB200 使用者指南与版本说明、UEFI 规格、OCP 的 DC-SCM 规范与 Caliptra 定义、Linux Foundation、Supermicro 与 Lenovo 产品文件、信骅／新唐／系微／国巨公司资料与法说、Nichidenbo 统计、Samsung Electro-Mechanics 新闻稿、AMI 公告、各分析师机构估算、LearnInvest 自算。原文：<a href="https://learninvest.co/ai-chain/20261205-ep14">learninvest.co/ai-chain/20261205-ep14</a></p>
+</section>
+
 <section id="appendix-a">
   <div class="kicker">附录 A</div>
   <h2>贯穿全书的三本账</h2>
-  <p>原作者在第 1 站给出这个框架，后面每一站都在往里填数。读书时带着这三本账，十二站的顺序就不再是零散的产业知识。</p>
+  <p>原作者在第 1 站给出这个框架，后面每一站都在往里填数。读书时带着这三本账，十四站的顺序就不再是零散的产业知识。</p>
   <table>
     <tr><th>账本</th><th>问什么</th><th>关键数字（截至 2026/11）</th></tr>
     <tr><td><strong>钱账</strong></td><td>谁付钱、还能付多久；每一层拿走多少</td><td>一台 400 万美元机柜：NVIDIA 毛利约 171 万，组装厂约 10.8 万；四大云厂 Q3 自由现金流 −264 亿；表外租约约 1.3 万亿</td></tr>
@@ -1278,13 +1490,15 @@ a { color: var(--blue); }
     <tr><td>Vertiv / Delta / Trane</td><td>10</td><td>机房外散热：CDU、冰水主机、冷却塔；文中另及 Johnson Controls、Carrier、Modine、奇鋐、高力、东元、纬颖</td></tr>
     <tr><td>Delta / Lite-On / Infineon</td><td>11</td><td>供电：电源架、功率晶片、800 V 换代；文中另及康舒、群电、Flex、贸联、Panasonic、顺达、新盛力、AES-KY、立隆、凯美、MPS、Vicor 等</td></tr>
     <tr><td>Siemens Energy / Hitachi Energy / Fortune Electric</td><td>12</td><td>电网与变压器：大型变压器、开关设备、铁芯钢片；文中另及 GE Vernova、士电、HD 现代电机、晓星重工、LS Electric、施耐德、伊顿、ABB、中兴电、亚力、日本制铁、JFE、浦项、Cleveland-Cliffs、Trench</td></tr>
+    <tr><td>Vertiv / 鸿海 / 广达</td><td>13</td><td>出厂到通电：整柜组装测试与烧机、机房洗管与上电验收；Vertiv 约 10 亿美元买洗管公司 PurgeRite；文中另及 Wiwynn、纬创、英业达、Supermicro、Lenovo、Dell</td></tr>
+    <tr><td>Aspeed（信骅）/ TXC（台湾晶技）/ Yageo（国巨）</td><td>14</td><td>配角芯片：BMC、时钟、MLCC 等；文中另及新唐、系微、希华、谱瑞、uPI、华新科、AMI、Lattice、Supermicro、Lenovo 等共 14 家</td></tr>
   </table>
   <p class="small">注：原站的产业地图明确写着"只列各家做哪一块，不构成投资建议；商标属原所有人"。这份索引沿用同一原则。</p>
 </section>
 
 <footer>
-  <p><strong>一台 AI 机柜的十二站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 12 月 2 日。</p>
-  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。12 集已全部上线并整理完毕，全系列收齐；正文以免费公开预览为限，会员全文内容未纳入。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
+  <p><strong>一台 AI 机柜的十四站</strong> · LearnInvest「3D AI Supply Chain」系列个人整理笔记 · 整理于 2026 年 12 月 11 日。</p>
+  <p>底稿来自 <a href="https://learninvest.co/industry/3d-ai-series">learninvest.co/industry/3d-ai-series</a> 及各集公开预览页。原 12 集全部上线后，作者又补上第 13、14 集，现 14 集已全部上线并整理完毕，全系列收齐；正文以免费公开预览为限，会员全文内容未纳入。原始内容的版权归 LearnInvest 所有；本整理版仅供个人学习阅读，不构成投资建议。</p>
 </footer>
 
 </main>
